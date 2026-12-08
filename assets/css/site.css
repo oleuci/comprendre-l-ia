@@ -899,3 +899,28 @@ body.basic h2 { font-size: 1.6rem; }
 .bquiz-next { margin-top: 1rem; }
 .bfini { border: 2px solid var(--green); background: var(--green-soft); border-radius: var(--radius); padding: 1rem 1.2rem; font-size: 1.1rem; }
 @media (prefers-reduced-motion: reduce) { .bcaret { animation: none; } }
+
+/* Module 11 : mettre l'IA en défaut */
+.defaut-label { font-family: var(--mono); font-size: .74rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-soft); margin: 0 0 .5rem; }
+.bdc { max-height: 32rem; overflow: auto; padding-right: .3rem; }
+.bdc-title { font-weight: 700; margin: 0 0 .2rem; }
+.bdc-meta { margin: 0; font-size: .86rem; color: var(--ink-soft); }
+.bdc-meta + .doc { margin-top: .7rem; }
+.bdc-line { display: block; }
+.bdc-ctx { font-size: .94rem; margin: 0 0 .6rem; }
+.bdc-ask { font-style: italic; font-size: .94rem; margin: 0 0 .3rem; }
+.bdc-say { font-weight: 600; margin: 0 0 .8rem; }
+blockquote.ai-say { border-left: 4px solid var(--violet); background: var(--accent-soft); color: var(--ink); padding: .7rem 1rem; margin: .2rem 0 1rem; border-radius: 8px; }
+.causal-table { margin-top: 1rem; }
+table.recap tr.total td { border-top: 2px solid var(--line); font-weight: 700; }
+.checklist label.check.is-right, .checklist label.check.is-right:has(input:checked) { border-color: var(--green); background: var(--green-soft); }
+.checklist label.check.is-wrong, .checklist label.check.is-wrong:has(input:checked) { border-color: var(--orange); background: var(--warm-soft); }
+.checklist .check small.check-why { display: block; white-space: normal; text-align: left; margin-top: .25rem; }
+.inv-log .inv-done { margin: 0 0 .2rem; font-family: var(--mono); font-size: .76rem; color: var(--ink-soft); }
+.inv-log:not(:empty) { margin: .8rem 0; }
+.q.inv .inv-ai { font-weight: 400; background: var(--accent-soft); border-radius: 8px; padding: .5rem .7rem; margin: 0 0 .8rem; font-size: .94rem; }
+.trace .step.is-ai { border-left-color: var(--violet); }
+.trace .step.is-you { border-left-color: var(--orange); margin-left: 1.5rem; }
+#contredire .trace { margin-bottom: 1rem; }
+#contredire .defaut-label { margin-top: 1rem; }
+@media (min-width: 861px) { .defaut-grid > div:first-child { position: sticky; top: 5rem; align-self: start; } .defaut-grid .bdc { max-height: calc(100vh - 8rem); } }

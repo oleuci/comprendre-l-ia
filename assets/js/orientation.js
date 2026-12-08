@@ -25,7 +25,7 @@
   // Niveau Essentiel terminé : invitation au niveau Approfondi
   (function next() {
     var p = C.progress(), all = true, allA = true;
-    for (var i = 1; i <= 10; i++) {
+    for (var i = 1; i <= 11; i++) {
       if (!(p["m" + i] && p["m" + i].done)) all = false;
       if (!(p["m" + i + "a"] && p["m" + i + "a"].done)) allA = false;
     }

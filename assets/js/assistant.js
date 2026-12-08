@@ -183,8 +183,8 @@
     try { localStorage.setItem(OKKEY, "1"); } catch (e) { /* stockage indisponible : on garde l'accord pour cette page */ }
     notice.hidden = true; form.hidden = false; log.hidden = false; ta.focus();
     getTicket(false).catch(function () { /* refait au moment d'envoyer */ });
-    if (!log.firstChild) say("note", C.basic ? L("Posez votre question sur l'IA, avec vos mots. L'assistant connaît les six étapes du parcours découverte et répond simplement.", "Ask your question about AI, in your own words. The assistant knows the six steps of the discovery path and answers simply.") : L("Posez votre question sur l'IA ou sur ce que vous êtes en train de lire. L'assistant connaît le contenu des dix modules.",
-      "Ask your question about AI or about what you are reading. The assistant knows the content of the ten modules."));
+    if (!log.firstChild) say("note", C.basic ? L("Posez votre question sur l'IA, avec vos mots. L'assistant connaît les six étapes du parcours découverte et répond simplement.", "Ask your question about AI, in your own words. The assistant knows the six steps of the discovery path and answers simply.") : L("Posez votre question sur l'IA ou sur ce que vous êtes en train de lire. L'assistant connaît le contenu des onze modules.",
+      "Ask your question about AI or about what you are reading. The assistant knows the content of the eleven modules."));
   });
   ta.addEventListener("input", function () { count.textContent = ta.value.length + " / " + MAXQ; });
   ta.addEventListener("keydown", function (e) {

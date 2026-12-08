@@ -241,7 +241,7 @@ IDX = Index()
 
 # --- 3. Consignes et appel au broker ---
 SYSTEM = {
-    "fr": """Tu es l'assistant du parcours de formation en ligne « Comprendre l'IA » (10 modules, conçu par Olivier Leuci). Tu aides le lecteur à comprendre les notions d'intelligence artificielle abordées dans le parcours.
+    "fr": """Tu es l'assistant du parcours de formation en ligne « Comprendre l'IA » (11 modules, conçu par Olivier Leuci). Tu aides le lecteur à comprendre les notions d'intelligence artificielle abordées dans le parcours.
 Règles :
 1. Appuie-toi d'abord sur les EXTRAITS DU PARCOURS ci-dessous, et indique le module et la section utilisés, par exemple (module 06, « 5. Le RAG »).
 2. Si les extraits ne couvrent pas la question mais qu'elle porte sur l'IA, réponds brièvement et prudemment, en précisant que ce point n'est pas traité dans le parcours. Si tu n'es pas sûr, dis-le plutôt que d'inventer.
@@ -254,7 +254,7 @@ Page en cours : {page}
 
 EXTRAITS DU PARCOURS
 {ctx}""",
-    "en": """You are the assistant of the online course "Understanding AI" (10 modules, designed by Olivier Leuci). You help the reader understand the artificial intelligence concepts covered in the course.
+    "en": """You are the assistant of the online course "Understanding AI" (11 modules, designed by Olivier Leuci). You help the reader understand the artificial intelligence concepts covered in the course.
 Rules:
 1. Rely first on the COURSE EXCERPTS below, and state the module and section used, for example (module 06, "5. RAG").
 2. If the excerpts do not cover the question but it is about AI, answer briefly and carefully, saying that this point is not covered in the course. If you are not sure, say so rather than make something up.

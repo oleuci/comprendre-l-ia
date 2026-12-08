@@ -1,7 +1,6 @@
 /* Module 10 : déployer l'IA dans l'organisation.
    1. Exercice « vous siégez au comité IA » (trois projets fictifs)
    2. Grille d'évaluation d'un projet d'IA
-   3. Bilan du parcours (lecture de la progression locale)
    Tout est calculé dans le navigateur. */
 (function () {
   "use strict";
@@ -187,81 +186,5 @@
       $("gridverdict").textContent = v;
     }
     update();
-  })();
-
-  /* =====================================================================
-     3. BILAN DU PARCOURS
-     ===================================================================== */
-  (function bilan() {
-    var host = $("bilanlist");
-    if (!host || !window.IACourse) return;
-    var MODS = LG([
-      ["m1", "01. Une brève histoire de l'IA", "01-histoire.html"],
-      ["m2", "02. Apprendre à partir des données", "02-donnees.html"],
-      ["m3", "03. Le neurone artificiel", "03-neurone.html"],
-      ["m4", "04. Les réseaux et l'apprentissage", "04-reseaux.html"],
-      ["m5", "05. Les grandes architectures", "05-architectures.html"],
-      ["m6", "06. Les grands modèles de langage", "06-llm.html"],
-      ["m7", "07. Les agents IA", "07-agents.html"],
-      ["m8", "08. Éthique et réglementation", "08-ethique.html"],
-      ["m9", "09. Cloud, local, edge : la bonne taille", "09-cloud-edge.html"],
-      ["m10", "10. Déployer l'IA dans l'organisation", "10-organisation.html"]
-    ], [
-      ["m1", "01. A brief history of AI", "01-histoire.html"],
-      ["m2", "02. Learning from data", "02-donnees.html"],
-      ["m3", "03. The artificial neuron", "03-neurone.html"],
-      ["m4", "04. Networks and gradient descent", "04-reseaux.html"],
-      ["m5", "05. The main architectures", "05-architectures.html"],
-      ["m6", "06. Large language models", "06-llm.html"],
-      ["m7", "07. AI agents", "07-agents.html"],
-      ["m8", "08. Ethics and regulation", "08-ethique.html"],
-      ["m9", "09. Cloud, local, edge: the right size", "09-cloud-edge.html"],
-      ["m10", "10. Deploying AI in the organisation", "10-organisation.html"]
-    ]);
-    var C = IACourse, LV = C.level();
-    function render() {
-      var p = C.progress();
-      host.textContent = "";
-      var done = 0;
-      MODS.forEach(function (m) {
-        var cur = p[C.key(m[0], LV)], ok = !!(cur && cur.done);
-        if (ok) done++;
-        var row = document.createElement("div");
-        row.className = "check" + (ok ? " is-done" : "");
-        var mark = document.createElement("span");
-        mark.className = "mark"; mark.setAttribute("aria-hidden", "true");
-        mark.textContent = ok ? "✓" : "";
-        var a = document.createElement("a");
-        a.href = m[2]; a.textContent = m[1];
-        var info = document.createElement("small");
-        info.textContent = ["e", "a"].map(function (l) {
-          var st = p[C.key(m[0], l)];
-          return C.levelName(l) + LG(" : ", ": ") + (st && st.done ? (st.score || LG("fait", "done")) : LG("à faire", "to do"));
-        }).join(LG(" ; ", "; "));
-        row.appendChild(mark); row.appendChild(a); row.appendChild(info);
-        host.appendChild(row);
-      });
-      var msg = $("bilanmsg");
-      msg.textContent = "";
-      var n = MODS.length;
-      if (done === n && LV === "e") {
-        msg.appendChild(document.createTextNode(LG("Niveau Essentiel terminé : les 10 quiz sont validés. Merci ! Le niveau Approfondi vous est ouvert : il reprend les mêmes modules avec les mécanismes en détail, les formules et les références.", "Essentials level complete: all 10 quizzes passed. Thank you! The In depth level is now open to you: it covers the same modules with the mechanisms in detail, the formulas and the references.")));
-        var b = document.createElement("button");
-        b.type = "button"; b.className = "btn"; b.textContent = LG("Passer au niveau Approfondi", "Move to the In depth level");
-        b.style.display = "block"; b.style.marginTop = ".8rem";
-        b.addEventListener("click", function () { C.setLevel("a", "01-histoire.html"); });
-        msg.appendChild(b);
-      } else if (done === n) {
-        msg.textContent = LG("Parcours terminé au niveau Approfondi : les 10 quiz sont validés. Merci, et bon usage de l'IA !", "Course completed at the In depth level: all 10 quizzes passed. Thank you, and use AI wisely!");
-      } else {
-        msg.textContent = LG(done + " module" + (done > 1 ? "s" : "") + " sur 10 validé" + (done > 1 ? "s" : "") + " au niveau " + C.levelName(LV) + ". Les quiz manquants se font en fin de chaque module.",
-          done + " module" + (done === 1 ? "" : "s") + " out of 10 passed at the " + C.levelName(LV) + " level. The missing quizzes are at the end of each module.");
-      }
-    }
-    render();
-    // Mise à jour dès que le quiz final de ce module est terminé
-    document.querySelectorAll(".quiz button.opt").forEach(function (b) {
-      b.addEventListener("click", function () { setTimeout(render, 0); });
-    });
   })();
 })();

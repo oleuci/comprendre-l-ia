@@ -11,10 +11,10 @@
 <meta property="og:title" content="About and version history | Understanding AI">
 <meta property="og:description" content="Why this guided tour of AI exists, its principles, how to suggest an idea, and its version history.">
 <meta property="og:url" content="https://ai-course.homelci.fr/en/a-propos.html">
-<meta property="og:image" content="https://ai-course.homelci.fr/assets/img/og-en-2.png">
+<meta property="og:image" content="https://ai-course.homelci.fr/assets/img/og-en-3.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
-<meta property="og:image:alt" content="Understanding AI: ten modules to see how AI really works, by doing rather than reading.">
+<meta property="og:image:alt" content="Understanding AI: eleven modules to see how AI really works, by doing rather than reading.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="fr" href="https://ai-course.homelci.fr/a-propos.html">
 <link rel="alternate" hreflang="en" href="https://ai-course.homelci.fr/en/a-propos.html">
@@ -36,14 +36,14 @@
   <section class="hero">
     <div class="eyebrow"><span class="ps">$</span> cat about.md</div>
     <h1>About<span class="cur few" aria-hidden="true">_</span></h1>
-    <div class="cli" role="img" aria-label="Command: git describe --tags. Output: v0.12.0, public beta, free to reuse."><div aria-hidden="true"><span class="ps">$</span> <span class="cmd" style="--n:19">git describe --tags</span></div><div class="out" aria-hidden="true"><span class="k">v0.12.0</span>   public beta, free to reuse</div></div>
+    <div class="cli" role="img" aria-label="Command: git describe --tags. Output: v0.13.0, public beta, free to reuse."><div aria-hidden="true"><span class="ps">$</span> <span class="cmd" style="--n:19">git describe --tags</span></div><div class="out" aria-hidden="true"><span class="k">v0.13.0</span>   public beta, free to reuse</div></div>
     <p class="lede">Why this course exists, the principles behind it, how it was made, how to suggest an idea for what comes next, and what changes from one version to the next.</p>
   </section>
 
   <div class="prose">
     <h2>1. Why this course</h2>
     <p>AI is making its way into every profession, often faster than people's understanding of what it really does. This course aims to give everyone, with no prerequisites, the keys to using it with discernment: understanding how a model learns, why it can be wrong, what the law says, which model to choose for which use, and how to organise all of this across a team. The examples cover several sectors, with a focus on healthcare.</p>
-    <p>Ten modules, two levels to choose from: <b>Essentials</b> (about 3 h 20) to understand without formulas, <b>In depth</b> (about 5 h 15) for the mechanisms, the calculations and the references. The course is available in French and English. For people not at ease with digital tools, a <a href="decouverte/">discovery path</a> (Basic level, about 1 h 20) presents the main ideas in six guided steps.</p>
+    <p>Eleven modules, two levels to choose from: <b>Essentials</b> (about 3 h 45) to understand without formulas, <b>In depth</b> (about 6 h) for the mechanisms, the calculations and the references. The course is available in French and English. For people not at ease with digital tools, a <a href="decouverte/">discovery path</a> (Basic level, about 1 h 20) presents the main ideas in six guided steps.</p>
 
     <h2>2. The principles</h2>
     <ul>
@@ -67,7 +67,7 @@
     <p>If you spot a mistake, an inaccuracy or a typo, <a href="https://www.linkedin.com/in/oleuci/" target="_blank" rel="noopener" title="LinkedIn (opens in a new tab)">please report it</a>: that is exactly the kind of feedback that will take the course to version 1.0.</p>
 
     <h2 id="assistant">5. The course assistant</h2>
-    <p>The “A question?” button, at the bottom right of every page, opens an assistant that answers questions about AI from the content of the ten modules. It is the only part of the site that sends anything to a server, and only when you use it. Here is the path a question takes:</p>
+    <p>The “A question?” button, at the bottom right of every page, opens an assistant that answers questions about AI from the content of the eleven modules. It is the only part of the site that sends anything to a server, and only when you use it. Here is the path a question takes:</p>
     <ol>
       <li><b>In your browser</b>: if the question contains an identifier (email address, phone number, social security number, IBAN, card number, date of birth), it is refused and nothing is sent.</li>
       <li><b>On our server</b>, hosted in France: a search finds the course passages needed to answer, then a small AI model installed locally classifies the question. If it contains personal, health or confidential data, it is refused and goes no further. A second local filter screens out malicious requests.</li>
@@ -88,7 +88,15 @@
 
     <p class="gitlog"><span class="ps">$</span> git log --tags</p>
     <ol class="releases">
-      <li class="release latest" id="v0.12.0" data-version="0.12.0">
+      <li class="release latest" id="v0.13.0" data-version="0.13.0">
+        <h3><span class="tagv">v0.13.0</span> An eleventh module: catching AI out <time datetime="2026-12-08">8 December 2026</time></h3>
+        <ul>
+          <li><span class="chg chg-add">added</span><a href="modules/11-defaut.html">Module 11</a>: what the course says about the limits of AI, a five-reflex method for checking its answers, a golden rule (an AI does not check an AI), and a real case where the references cited by an AI assistant did not say what it claimed.</li>
+          <li><span class="chg chg-add">added</span>Five exercises to catch AI out: a made-up citation, false causation, flimsy evidence, overconfidence, and an AI that gives in when you insist.</li>
+          <li><span class="chg chg-mod">changed</span>The course summary is now at the end of module 11. Total time: about 3 h 45 at the Essentials level, 6 h at the In depth level.</li>
+        </ul>
+      </li>
+      <li class="release" id="v0.12.0" data-version="0.12.0">
         <h3><span class="tagv">v0.12.0</span> A free course, to install at home <time datetime="2026-12-08">8 December 2026</time></h3>
         <ul>
           <li><span class="chg chg-add">added</span>The course is now free to reuse: content under the CC BY 4.0 licence, code under the Apache 2.0 licence. The only condition: credit the original project and its author.</li>

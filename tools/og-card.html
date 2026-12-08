@@ -7,11 +7,11 @@
    Usage : servir la racine du dépôt en local, ouvrir /tools/og-card.html, puis draw("fr") ou draw("en").
    La fonction envoie le PNG en POST vers /save?n=og-fr (adapter la fin si besoin). */
 const T = {
-  fr: { cmd: "cat parcours.md", t1: "Comprendre", t2: "l'IA", tag: ["10 modules pour voir comment", "l'IA fonctionne vraiment,", "en manipulant."],
-        btn: "./commencer", mods: ["histoire","données","neurone","réseaux","architectures","llm","agents","éthique","cloud-edge","organisation"],
+  fr: { cmd: "cat parcours.md", t1: "Comprendre", t2: "l'IA", tag: ["11 modules pour voir comment", "l'IA fonctionne vraiment,", "en manipulant."],
+        btn: "./commencer", mods: ["histoire","données","neurone","réseaux","architectures","llm","agents","éthique","cloud-edge","organisation","défaut"],
         foot: "gratuit, sans compte" },
-  en: { cmd: "cat course.md", t1: "Understanding", t2: "AI", tag: ["10 modules to see how", "AI really works,", "by doing."],
-        btn: "./start", mods: ["history","data","neuron","networks","architectures","llm","agents","ethics","cloud-edge","organisation"],
+  en: { cmd: "cat course.md", t1: "Understanding", t2: "AI", tag: ["11 modules to see how", "AI really works,", "by doing."],
+        btn: "./start", mods: ["history","data","neuron","networks","architectures","llm","agents","ethics","cloud-edge","organisation","catching-out"],
         foot: "free, no account" } };
 const C = { bg:"#09080f", surf:"#100e1a", line:"#2a2640", ink:"#f3eeff", soft:"#d9d2f2", mute:"#a79fc4", orange:"#ff8a4c", violet:"#c07bff", tree:"#5a5380" };
 let fontsReady = null;
@@ -50,11 +50,11 @@ async function draw(lang){
   const px = 680, py = 48, pw = 472, ph = 446;
   rr(px,py,pw,ph,16); g.fillStyle = C.surf; g.fill(); g.strokeStyle = C.line; g.lineWidth = 2; g.stroke();
   L.mods.forEach((m,i) => {
-    const ry = py + 18 + i*41;
-    if (i === 0) { rr(px+14, ry, pw-28, 38, 8); g.fillStyle = C.orange; g.fill(); }
+    const step = Math.floor(410 / L.mods.length), ry = py + 18 + i*step;
+    if (i === 0) { rr(px+14, ry, pw-28, step-3, 8); g.fillStyle = C.orange; g.fill(); }
     g.font = "500 24px M";
-    g.fillStyle = i === 0 ? C.bg : C.tree; g.fillText(i === 9 ? "└" : "├", px+30, ry+28);
-    g.fillStyle = i === 0 ? C.bg : C.ink; g.fillText(String(i+1).padStart(2,"0") + " " + m, px+66, ry+28);
+    g.fillStyle = i === 0 ? C.bg : C.tree; g.fillText(i === L.mods.length - 1 ? "└" : "├", px+30, ry+step-12);
+    g.fillStyle = i === 0 ? C.bg : C.ink; g.fillText(String(i+1).padStart(2,"0") + " " + m, px+66, ry+step-12);
   });
   // pied : marque OL_ + domaine
   const fy = 627 - 60 - 64;

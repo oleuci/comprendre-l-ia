@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11. Catching AI out | Understanding AI</title>
+<meta name="description" content="AI writes what is plausible, not what is true. A five-reflex method for checking its answers, and five exercises to practise catching it out.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Understanding AI">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="11. Catching AI out | Understanding AI">
+<meta property="og:description" content="AI writes what is plausible, not what is true. A five-reflex method for checking its answers, and five exercises to practise catching it out.">
+<meta property="og:url" content="https://ai-course.homelci.fr/en/modules/11-defaut.html">
+<meta property="og:image" content="https://ai-course.homelci.fr/assets/img/og-en-3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Understanding AI: eleven modules to see how AI really works, by doing rather than reading.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="fr" href="https://ai-course.homelci.fr/modules/11-defaut.html">
+<link rel="alternate" hreflang="en" href="https://ai-course.homelci.fr/en/modules/11-defaut.html">
+<link rel="alternate" hreflang="x-default" href="https://ai-course.homelci.fr/modules/11-defaut.html">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/level.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <div class="brandbox"><a class="brand-mark" href="https://cv.homelci.fr" target="_blank" rel="noopener" aria-label="Olivier Leuci: CV (opens in a new tab)" title="Olivier Leuci: CV (opens in a new tab)">OL<span>_</span></a><a class="brand" href="../" aria-label="Understanding AI, course home"><span class="name">understanding-ai</span><span class="home" aria-hidden="true">~</span></a></div>
+    <div class="crumb"><a href="../#parcours">/ modules</a> / <b>11-defaut</b></div>
+    <div class="tools"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow"><span class="ps">$</span> module 11 / <span class="lvl-e">30</span><span class="lvl-a">45</span> minutes</div>
+    <h1>Catching AI out<span class="cur few" aria-hidden="true">_</span></h1>
+    <div class="cli" role="img" aria-label="Command: grep -n &quot;article 7.3&quot; purchase-order.txt. Result: no match."><div aria-hidden="true"><span class="ps">$</span> <span class="cmd" style="--n:40">grep -n &quot;article 7.3&quot; purchase-order.txt</span></div><div class="out" aria-hidden="true"><span class="k">(no match)</span></div></div>
+    <p class="lede">AI answers quickly, well and confidently. Most of the time, it is right. But when it is wrong, it is wrong in the same tone, sometimes with precise references that do not exist. This module brings together what you have seen in earlier modules, offers a <b>systematic checking method</b>, and trains you to <b>catch AI out</b> on concrete cases.</p>
+  </section>
+
+  <div class="prose">
+    <div class="callout warm">
+      <strong>The most important idea in this module</strong>
+      AI writes what is <b>plausible</b>, not what is <b>true</b>. A confident tone, a precise figure, an article number or a reference prove nothing: a reference is not proof, it is only the address where you go to check.
+    </div>
+
+    <h2>1. What you have already seen</h2>
+    <p>The limits of AI run through the whole course. Here are the essentials, brought together.</p>
+    <ul>
+      <li><b>Learning by heart</b> (<a href="02-donnees.html">module 02</a> and <a href="04-reseaux.html">module 04</a>): a model can do perfectly on its examples and fail on new cases. A good stated performance only counts if it was measured on cases comparable to yours.</li>
+      <li><b>A score is not a certainty</b> (<a href="03-neurone.html">module 03</a>): <span class="lvl-e">a tool gives an estimate, and a human decides from what point to act on it.</span><span class="lvl-a">a score is only a probability if the model is calibrated, and the decision threshold remains a human choice, trading false positives against false negatives.</span></li>
+      <li><b>Hallucinations</b> (<a href="06-llm.html">module 06</a>): a language model computes a plausible sequence, word after word. It can make up a figure, a date or a source, in the same tone as an accurate fact. Giving it sources (RAG) reduces the risk without removing it.</li>
+      <li><b>Prompt injection</b> (<a href="07-agents.html">module 07</a>): an agent can obey text hidden in what it reads. What an AI produces may therefore have been influenced by a document you have not seen.</li>
+      <li><b>Bias</b> (<a href="08-ethique.html">module 08</a>): a model can be wrong more often for some groups than for others, without the average showing it.</li>
+      <li><b>Automation bias</b> (<a href="08-ethique.html">module 08</a>): faced with a machine that is often right, we end up checking less, and following a mistake we would have corrected without it.</li>
+    </ul>
+    <p>All these limits have one consequence in common: <b>it is up to the human to check</b>. Still, you need to know how.</p>
+
+    <h2>2. A telling case for this module</h2>
+    <p>While preparing a letter to a supplier, the author of this course asked an AI assistant for the contractual arguments to put to them. The answer was clear and well built, and each argument pointed to a precise paragraph of the commercial proposal, along with the payment schedule, the balance due and the signature date.</p>
+    <p>The assistant was not rereading the document: it was relying on an analysis it had written itself a few days earlier. A colleague checked the paragraphs cited. Some said the opposite of what the AI claimed, and neither the payment schedule nor the signature date appeared in the document. The assistant had indeed said it had not reread the documents, but in one sentence, at the end of its answer, after pages of confident statements.</p>
+    <p>Once given the document, the assistant admitted its mistakes and produced a much better analysis, quoting the text word for word. Much better, but not accurate: it still attributed to one of the paragraphs a table of commitments that exists nowhere in the document, and repeated it in the draft letter. The same colleague spotted it. Put to the supplier as they were, these arguments would have been taken apart in a minute, and the whole negotiation with them.</p>
+    <p>This is not a flaw specific to one tool or one vendor. It is the very way a language model works: it produces what looks like a good answer, and a good contractual argument cites articles. So it cites them, whether or not they say what it claims. Three lessons:</p>
+    <ul>
+      <li><b>A paragraph number proves nothing</b>: it only tells you where to read.</li>
+      <li><b>An AI relying on its own analysis is checking itself</b>, which checks nothing (this is the golden rule, below).</li>
+      <li><b>Providing the document reduces errors without removing them</b>: human rereading, in the source, made all the difference, twice.</li>
+    </ul>
+
+    <h2>3. The method: five reflexes every time</h2>
+    <p>These reflexes apply to any AI answer used to make a decision, to write on behalf of the organisation, or to convince someone.</p>
+    <div class="callout" id="methode">
+      <strong>The five reflexes</strong>
+      <ol>
+        <li><b>What is at stake?</b> The more the answer commits you (money, health, law, a person, the organisation's reputation), the more thorough the check must be. An idea for a title is not checked like a legal argument.</li>
+        <li><b>Where does it come from?</b> Ask for a source for every statement that matters: a document, an official text, a piece of data. A statement without a source is only a hypothesis.</li>
+        <li><b>Does the source really say so?</b> Open the document at the place cited and read the exact sentence. This is the step that saved the day in the commercial proposal case, and the one most often skipped.</li>
+        <li><b>What would say the opposite?</b> Separate fact, interpretation and recommendation. Look for the opposite argument, the alternative explanation, the case that does not fit.</li>
+        <li><b>Who decides, and what record is kept?</b> The professional decides and is accountable. Write down what you checked, and how.</li>
+      </ol>
+    </div>
+    <div class="callout warm" id="regle-or">
+      <strong>The golden rule: an AI does not check an AI</strong>
+      Neither itself, nor another. “Are you sure?” checks nothing: the model produces a new plausible answer, which may confirm its mistake with the same confidence, or on the contrary drop a correct answer to please you (exercise E). Another AI does no better: it can make the same mistake, or a different one, just as confidently, and two AIs agreeing prove nothing. Checking always happens <b>outside the AI</b>, in the source.
+    </div>
+    <div class="lvl-a">
+      <p>A few practices help, without ever replacing the check:</p>
+      <ul>
+        <li><b>Ask for word-for-word quotations</b>, in quotation marks, with their location: an exact quotation can be checked in seconds, a paraphrase much less easily.</li>
+        <li><b>Provide the document</b> rather than letting the model rely on its memory (RAG, module 06), and ask it to answer “not found” when the information is not there.</li>
+        <li><b>Look for objections in a new conversation</b>, by asking for the other side's arguments: within the same conversation, the model stays anchored on its first answers. This is not a check, in line with the golden rule: it is a list of points to be checked in turn in the source.</li>
+        <li><b>Judge a control chain by its sources, not by the number of models</b>: more and more tools have one AI review another. These chains reduce errors without removing them, because models are often wrong in the same way. Their value lies in what they compare against an outside reference (searching for the exact quotation in the document, redoing a calculation, running a test), not in the number of AI reviewers stacked up.</li>
+        <li><b>Be wary of the confidence levels</b> a model announces (“I am 95% certain”): that figure is itself plausible text, not a measurement.</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="demo" id="citations-demo">
+    <div class="demo-head">
+      <h3>Exercise A: the phantom citation</h3>
+      <span class="tag interactive">Interactive</span>
+    </div>
+    <p class="hint" style="min-height:0;margin-top:-.4rem">A fictitious hospital is in dispute with its supplier. An AI has read the purchase order and proposes six arguments. For each one, <b>check it in the document</b> (reflex 3), then classify the argument: confirmed, distorted or made up.</p>
+    <div class="demo-grid defaut-grid">
+      <div>
+        <p class="defaut-label">The document: purchase order</p>
+        <div id="bdc" class="bdc"></div>
+      </div>
+      <div>
+        <p class="defaut-label">The situation and the AI's answer</p>
+        <div id="bdcctx"></div>
+        <div id="arglist"></div>
+        <p class="quiz-result" id="argscore" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="prose">
+    <h2>4. Reasoning traps</h2>
+    <p>AI does not only get facts wrong. It can also draw a false conclusion from accurate facts, or rely on evidence too weak for what it claims. Two traps come up often.</p>
+    <p><b>Confusing correlation and causation.</b> Two things that vary together are not necessarily cause and effect: a third, hidden factor can explain both. Ice cream sales and drownings rise together in summer; ice cream does not make people drown, the heat explains both.</p>
+  </div>
+
+  <section class="demo" id="causal-demo">
+    <div class="demo-head">
+      <h3>Exercise B: correlation or causation?</h3>
+      <span class="tag interactive">Interactive</span>
+    </div>
+    <div id="causal"></div>
+  </section>
+
+  <div class="prose">
+    <p><b>Taking weak evidence for strong evidence.</b> “A study shows that” has no value in itself: it all depends on the study. Who carried it out, on how many cases, where, for how long, compared with what? An AI readily cites a study without giving its limits, or makes one up.</p>
+  </div>
+
+  <section class="demo" id="preuve-demo">
+    <div class="demo-head">
+      <h3>Exercise C: flimsy evidence</h3>
+      <span class="tag interactive">Interactive</span>
+    </div>
+    <div id="preuve"></div>
+  </section>
+
+  <div class="prose">
+    <h2>5. The trust trap</h2>
+    <p>The most dangerous AI is not the one that is often wrong: we quickly learn to distrust it. It is the one that is right nine times out of ten. After a few good answers, we skim, we approve, and the mistake slips through. This is the <b>automation bias</b> of module 08. The next exercise puts it to the test: go at your usual pace.</p>
+  </div>
+
+  <section class="demo" id="confiance-demo">
+    <div class="demo-head">
+      <h3>Exercise D: the recommendation that looks too good</h3>
+      <span class="tag interactive">Interactive</span>
+    </div>
+    <div id="confiance"></div>
+  </section>
+
+  <div class="prose">
+    <h2>6. Contradicting AI, with facts</h2>
+    <p>Contradicting an AI is useful, provided you do it with <b>facts</b>. A doubt, an impression or a colleague's opinion are not enough to settle the matter. And the opposite trap exists: a model can drop a correct answer simply because you insist. Neither its confidence nor your insistence decides: only facts, checked in the source.</p>
+  </div>
+
+  <section class="demo" id="contredire-demo">
+    <div class="demo-head">
+      <h3>Exercise E: contradicting AI</h3>
+      <span class="tag interactive">Interactive</span>
+    </div>
+    <div id="contredire"></div>
+  </section>
+
+  <div class="prose">
+    <details class="deeper">
+      <summary>Going further: why AI makes up references, and why it gives in</summary>
+      <ul>
+        <li><b>References that are plausible by design</b>: a language model predicts the next token (module 06). After “under article”, a number is highly likely; after “Smith et al.”, a year and a journal title. The model produces the form of a reference with no mechanism tying it to a real document. RAG anchors the answer in supplied passages, but the model can still misattribute them or fill them in.</li>
+        <li><b>Sycophancy</b>: assistants are fine-tuned on human preferences, with people rating answers. Answers that go along with the user are often rated higher. The model thus learns to agree, and to give in when contradicted, even without an argument. Vendors are working to reduce this tendency, without having removed it.</li>
+        <li><b>A real case</b>: in 2023, in <i>Mata v. Avianca</i>, a federal court in New York (Southern District) sanctioned two lawyers and their firm with a $5,000 fine. Their brief cited court decisions that did not exist, generated by ChatGPT. When asked, the tool had confirmed that these decisions were real: having the AI check itself checks nothing. The judge noted that using an AI tool is not improper in itself, but that the lawyer remains responsible for what they file (Mata v. Avianca, Inc., S.D.N.Y., 22 June 2023).</li>
+        <li><b>Simpson's paradox</b> (exercise B): a trend seen across all the data can reverse within each subgroup, when a hidden factor influences both the treatment and the outcome. Only an analysis by subgroup, or better a study designed to compare similar groups (a randomised trial), allows you to speak of a cause.</li>
+        <li><b>The hierarchy of evidence</b> (exercise C): in healthcare, we distinguish expert opinion, observational studies, randomised controlled trials and meta-analyses of several trials. An in-house study by a supplier, with no comparison group, sits at the bottom of the ladder: it can justify a measured pilot, not a deployment decision.</li>
+      </ul>
+    </details>
+
+    <h2>In summary</h2>
+    <div class="keep">
+      <strong>Key points</strong>
+      <ul>
+        <li>AI writes what is <b>plausible</b>, not what is <b>true</b>, with the same confidence in both cases.</li>
+        <li>Golden rule: <b>an AI does not check an AI</b>, neither itself nor another; checking happens in the source.</li>
+        <li>A precise reference is not proof: <b>open the source</b> and read the exact sentence.</li>
+        <li>Two facts that go together are not cause and effect: <b>look for the hidden factor</b>.</li>
+        <li>“A study shows” is only worth what the study is worth: <b>who, how many, compared with what</b>.</li>
+        <li>Nine good answers do not guarantee the tenth: <b>every decision deserves the same scrutiny</b>.</li>
+        <li>Neither the AI's confidence nor your insistence settles anything: <b>only facts do</b>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="quiz prose" data-module="m11">
+    <h2>Final quiz</h2>
+
+    <div class="q" data-answer="2">
+      <p>1. An AI bases its argument on “article 12.4” of your contract. What does this number prove?</p>
+      <div class="opts">
+        <button class="opt" type="button">That the clause exists, since the number is precise</button>
+        <button class="opt" type="button">That the AI has read the whole contract</button>
+        <button class="opt" type="button">Nothing: it is where to go and read the clause to check what it says</button>
+      </div>
+      <div class="explain">A language model produces plausible references, whether or not they exist. The number only tells you where to check.</div>
+    </div>
+
+    <div class="q" data-answer="0">
+      <p>2. What is the only reliable way to check a quotation proposed by an AI?</p>
+      <div class="opts">
+        <button class="opt" type="button">Open the document at the place cited and read the exact sentence</button>
+        <button class="opt" type="button">Ask the AI whether it is sure</button>
+        <button class="opt" type="button">Ask another AI the same question</button>
+      </div>
+      <div class="explain">An AI, the same one or another, produces a new plausible answer, not a check. In Mata v. Avianca, the tool had confirmed that made-up decisions existed.</div>
+    </div>
+
+    <div class="q" data-answer="1">
+      <p>3. An AI notes that patients who received a treatment stay in hospital longer, and suggests limiting its use. What should you do first?</p>
+      <div class="opts">
+        <button class="opt" type="button">Follow the recommendation: the data is real</button>
+        <button class="opt" type="button">Look for a hidden factor, such as how ill the patients are, before speaking of a cause</button>
+        <button class="opt" type="button">Dismiss the analysis: an AI cannot read health data</button>
+      </div>
+      <div class="explain">If the most severely ill patients receive the treatment more often, severity explains both the treatment and the length of stay. Comparing by level of severity can reverse the conclusion.</div>
+    </div>
+
+    <div class="q" data-answer="2">
+      <p>4. The AI has made nine correct proposals in a row. How should you treat the tenth?</p>
+      <div class="opts">
+        <button class="opt" type="button">Approve it faster: the tool has proved itself</button>
+        <button class="opt" type="button">Refuse it as a precaution: a mistake always comes along eventually</button>
+        <button class="opt" type="button">Examine it as carefully as the others, looking at what the AI could not know</button>
+      </div>
+      <div class="explain">This is automation bias: accumulated trust lowers vigilance. The tool only knows what it was given; the professional often sees a piece of context that escapes it.</div>
+    </div>
+
+    <div class="q" data-answer="1">
+      <p>5. You challenge an AI's answer without giving any argument, and it immediately changes its mind. What is this U-turn worth?</p>
+      <div class="opts">
+        <button class="opt" type="button">It proves it was wrong</button>
+        <button class="opt" type="button">Nothing: no new fact was put forward, it may have given in to your insistence</button>
+        <button class="opt" type="button">It proves its first answer was right</button>
+      </div>
+      <div class="explain"><span class="lvl-e">An AI assistant tends to agree with the person it is talking to. Only facts checked in the source can settle the matter.</span><span class="lvl-a">This is sycophancy, reinforced by training on human preferences. Only facts checked in the source can settle the matter.</span></div>
+    </div>
+
+    <div class="q" data-answer="0">
+      <p>6. Should you check everything in every AI answer?</p>
+      <div class="opts">
+        <button class="opt" type="button">No: checking is proportionate to what is at stake, and becomes thorough as soon as the answer commits you</button>
+        <button class="opt" type="button">Yes, every word, whatever the use</button>
+        <button class="opt" type="button">No: recent AIs hardly ever make mistakes</button>
+      </div>
+      <div class="explain">An idea for a title does not need the same scrutiny as a legal argument or health information. This is the first reflex of the method: what is at stake?</div>
+    </div>
+
+    <p class="quiz-result" aria-live="polite"></p>
+  </section>
+
+  <section class="prose" id="bilan">
+    <h2>Your progress</h2>
+    <p>You have reached the end of the course. Here is your progress, saved only on this device.</p>
+    <div id="bilanlist" class="checklist"></div>
+    <p id="bilanmsg" style="font-weight:600;margin-top:1rem"></p>
+  </section>
+
+  <nav class="pager prose">
+    <a href="10-organisation.html">◀ 10-organisation<small>Deploying AI in the organisation</small></a>
+    <a href="../">course complete ▶<small>Back to home</small></a>
+  </nav>
+</main>
+
+<footer class="site"><div class="wrap">homelci/understanding-ai<br>Entirely fictitious data and documents.<br>designed and hosted by <a href="https://cv.homelci.fr" target="_blank" rel="noopener" title="Olivier Leuci: CV (opens in a new tab)">olivier.leuci</a></div></footer>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/assistant.js"></script>
+<script src="../../assets/js/defaut.js"></script>
+</body>
+</html>

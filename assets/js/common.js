@@ -130,7 +130,7 @@
   /* --- Langues : chemin de la page par rapport à la racine du site, page équivalente dans l'autre langue ---
      Pages déjà traduites en anglais. Tant que la traduction n'est pas complète, le sélecteur n'apparaît
      que sur ces pages, et les liens des pages anglaises vers une page non traduite mènent à la version française. */
-  var EN_PAGES = ["", "index.html", "modules/01-histoire.html", "modules/02-donnees.html", "modules/03-neurone.html", "modules/04-reseaux.html", "modules/05-architectures.html", "modules/06-llm.html", "modules/07-agents.html", "modules/08-ethique.html", "modules/09-cloud-edge.html", "modules/10-organisation.html", "a-propos.html",
+  var EN_PAGES = ["", "index.html", "modules/01-histoire.html", "modules/02-donnees.html", "modules/03-neurone.html", "modules/04-reseaux.html", "modules/05-architectures.html", "modules/06-llm.html", "modules/07-agents.html", "modules/08-ethique.html", "modules/09-cloud-edge.html", "modules/10-organisation.html", "modules/11-defaut.html", "a-propos.html",
                   "decouverte/", "decouverte/index.html", "decouverte/01-quotidien.html", "decouverte/02-exemples.html", "decouverte/03-chatgpt.html",
                   "decouverte/04-demander.html", "decouverte/05-precautions.html", "decouverte/06-vous.html", "decouverte/fiches.html"];
   var SITE = new URL(LANG === "en" ? ROOT + "../" : ROOT, location.href).pathname;
@@ -159,7 +159,7 @@
      l'historique (a-propos.html, en français et en anglais). Le point orange s'allume pour un visiteur
      qui a déjà vu une version précédente, jusqu'à ce qu'il ouvre la page « À propos ». Tout reste
      dans le navigateur (localStorage). */
-  var VERSION = "0.12.0", VKEY = "iacourse.seen.v1";
+  var VERSION = "0.13.0", VKEY = "iacourse.seen.v1";
   (function versionBadge() {
     var about = ROOT + "a-propos.html#v" + VERSION, onAbout = REL === "a-propos.html", seen = null;
     try { seen = localStorage.getItem(VKEY); } catch (e) { /* navigation privée */ }
@@ -272,12 +272,12 @@
     addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd();
   })();
 
-  /* --- Accueil : progression façon entraînement (epoch n/10), arborescence et bouton de reprise --- */
+  /* --- Accueil : progression façon entraînement (epoch n/11), arborescence et bouton de reprise --- */
   (function homeProgress() {
     var ep = document.getElementById("epochs");
     if (!ep) return;
     var p = load(), done = 0, sum = 0, cnt = 0, next = null, ids = [];
-    for (var i = 1; i <= 10; i++) ids.push("m" + i);
+    for (var i = 1; i <= 11; i++) ids.push("m" + i);
     ids.forEach(function (id, i) {
       var st = p[key(id)];
       var li = document.querySelector('.tree li[data-m="' + id + '"]'), stEl = li && li.querySelector(".st");
@@ -299,7 +299,7 @@
       var card = document.querySelector('.mod[data-module="m' + (next + 1) + '"]');
       if (card) card.classList.add("is-next");
     }
-    var nn = ("0" + ((next === null ? 9 : next) + 1)).slice(-2);
+    var nn = ("0" + ((next === null ? 10 : next) + 1)).slice(-2);
     var res = document.getElementById("resume");
     if (res) {
       if (next === null) { res.firstChild.nodeValue = L("./revoir", "./review") + " --module 01 "; res.href = "modules/01-histoire.html"; }
@@ -309,16 +309,16 @@
         if (a) res.href = a.getAttribute("href");
       }
     }
-    var tc = document.getElementById("tree-count"); if (tc) tc.textContent = done + "/10";
-    document.getElementById("ep-n").textContent = done + "/10";
+    var tc = document.getElementById("tree-count"); if (tc) tc.textContent = done + "/11";
+    document.getElementById("ep-n").textContent = done + "/11";
     var bar = document.getElementById("ep-bar"); bar.textContent = "";
     function seg(cls, n) { if (n <= 0) return; var s = document.createElement("span"); s.className = cls; s.textContent = new Array(n + 1).join(cls === "d" ? "░" : "█"); bar.appendChild(s); }
-    seg("g", done); seg("o", next === null ? 0 : 1); seg("d", 10 - done - (next === null ? 0 : 1));
+    seg("g", done); seg("o", next === null ? 0 : 1); seg("d", 11 - done - (next === null ? 0 : 1));
     var loss = cnt ? 1 - sum / cnt : 1;
     document.getElementById("ep-loss").textContent = L(loss.toFixed(2).replace(".", ","), loss.toFixed(2));
     ep.setAttribute("aria-label", L(
-      "Commande : python apprendre.py --epochs 10. Votre progression : " + done + " module" + (done > 1 ? "s" : "") + " terminé" + (done > 1 ? "s" : "") + " sur 10 au niveau " + LNAME[level()] + ".",
-      "Command: python learn.py --epochs 10. Your progress: " + done + " module" + (done === 1 ? "" : "s") + " completed out of 10 at the " + LNAME[level()] + " level."));
+      "Commande : python apprendre.py --epochs 11. Votre progression : " + done + " module" + (done > 1 ? "s" : "") + " terminé" + (done > 1 ? "s" : "") + " sur 11 au niveau " + LNAME[level()] + ".",
+      "Command: python learn.py --epochs 11. Your progress: " + done + " module" + (done === 1 ? "" : "s") + " completed out of 11 at the " + LNAME[level()] + " level."));
   })();
 
   // Au niveau Approfondi, les encarts « Pour aller plus loin » sont ouverts d'office

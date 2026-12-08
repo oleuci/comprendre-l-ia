@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11. Mettre l'IA en défaut | Comprendre l'IA</title>
+<meta name="description" content="Une IA écrit ce qui est plausible, pas ce qui est vrai. Une méthode en cinq réflexes pour vérifier ses réponses, et cinq exercices pour s'entraîner à la prendre en défaut.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Comprendre l&#x27;IA">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="11. Mettre l'IA en défaut | Comprendre l'IA">
+<meta property="og:description" content="Une IA écrit ce qui est plausible, pas ce qui est vrai. Une méthode en cinq réflexes pour vérifier ses réponses, et cinq exercices pour s'entraîner à la prendre en défaut.">
+<meta property="og:url" content="https://ai-course.homelci.fr/modules/11-defaut.html">
+<meta property="og:image" content="https://ai-course.homelci.fr/assets/img/og-fr-3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Comprendre l&#x27;IA : onze modules pour voir comment l&#x27;IA fonctionne vraiment, en manipulant au lieu de lire.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="fr" href="https://ai-course.homelci.fr/modules/11-defaut.html">
+<link rel="alternate" hreflang="en" href="https://ai-course.homelci.fr/en/modules/11-defaut.html">
+<link rel="alternate" hreflang="x-default" href="https://ai-course.homelci.fr/modules/11-defaut.html">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/level.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <div class="brandbox"><a class="brand-mark" href="https://cv.homelci.fr" target="_blank" rel="noopener" aria-label="Olivier Leuci : CV (s'ouvre dans un nouvel onglet)" title="Olivier Leuci : CV (s'ouvre dans un nouvel onglet)">OL<span>_</span></a><a class="brand" href="../" aria-label="Comprendre l'IA, accueil du parcours"><span class="name">comprendre-l-ia</span><span class="home" aria-hidden="true">~</span></a></div>
+    <div class="crumb"><a href="../#parcours">/ modules</a> / <b>11-defaut</b></div>
+    <div class="tools"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow"><span class="ps">$</span> module 11 / <span class="lvl-e">30</span><span class="lvl-a">45</span> minutes</div>
+    <h1>Mettre l'IA en défaut<span class="cur few" aria-hidden="true">_</span></h1>
+    <div class="cli" role="img" aria-label="Commande : grep -n &quot;article 7.3&quot; bon-de-commande.txt. Résultat : aucun résultat."><div aria-hidden="true"><span class="ps">$</span> <span class="cmd" style="--n:41">grep -n &quot;article 7.3&quot; bon-de-commande.txt</span></div><div class="out" aria-hidden="true"><span class="k">(aucun résultat)</span></div></div>
+    <p class="lede">Une IA répond vite, bien, avec assurance. Le plus souvent, elle a raison. Mais quand elle se trompe, elle se trompe avec le même ton, et parfois avec des références précises qui n'existent pas. Ce module rassemble ce que vous avez vu dans les modules précédents, propose une <b>méthode de vérification systématique</b>, et vous entraîne à <b>prendre l'IA en défaut</b> sur des cas concrets.</p>
+  </section>
+
+  <div class="prose">
+    <div class="callout warm">
+      <strong>L'idée la plus importante du module</strong>
+      Une IA écrit ce qui est <b>plausible</b>, pas ce qui est <b>vrai</b>. Le ton assuré, un chiffre précis, un numéro d'article ou une référence ne prouvent rien : une référence n'est pas une preuve, c'est seulement l'adresse où aller vérifier.
+    </div>
+
+    <h2>1. Ce que vous avez déjà vu</h2>
+    <p>Les limites de l'IA traversent tout le parcours. En voici l'essentiel, rassemblé.</p>
+    <ul>
+      <li><b>Le « par cœur »</b> (<a href="02-donnees.html">module 02</a> et <a href="04-reseaux.html">module 04</a>) : un modèle peut réussir parfaitement sur ses exemples et échouer sur des cas nouveaux. Une bonne performance annoncée ne vaut que si elle a été mesurée sur des cas comparables aux vôtres.</li>
+      <li><b>Un score n'est pas une certitude</b> (<a href="03-neurone.html">module 03</a>) : <span class="lvl-e">un outil donne une estimation, et c'est un humain qui choisit à partir de quand il agit.</span><span class="lvl-a">un score n'est une probabilité que si le modèle est calibré, et le seuil de décision reste un choix humain, qui arbitre entre faux positifs et faux négatifs.</span></li>
+      <li><b>Les hallucinations</b> (<a href="06-llm.html">module 06</a>) : un modèle de langage calcule une suite plausible, mot après mot. Il peut inventer un chiffre, une date ou une source, avec le même ton que pour un fait exact. Lui donner des sources (le RAG) réduit le risque sans le supprimer.</li>
+      <li><b>L'injection de consignes</b> (<a href="07-agents.html">module 07</a>) : un agent peut obéir à un texte caché dans ce qu'il lit. Ce qu'une IA produit peut donc avoir été influencé par un document que vous n'avez pas vu.</li>
+      <li><b>Les biais</b> (<a href="08-ethique.html">module 08</a>) : un modèle peut se tromper plus souvent pour certains groupes que pour d'autres, sans que la moyenne le montre.</li>
+      <li><b>Le biais d'automatisation</b> (<a href="08-ethique.html">module 08</a>) : face à une machine qui a souvent raison, on finit par moins vérifier, et par suivre une erreur qu'on aurait corrigée sans elle.</li>
+    </ul>
+    <p>Toutes ces limites ont une conséquence commune : <b>c'est à l'humain de vérifier</b>. Encore faut-il savoir comment.</p>
+
+    <h2>2. Un cas emblématique pour ce module</h2>
+    <p>En préparant un courrier à un prestataire, l'auteur de ce parcours a demandé à un assistant d'IA les arguments contractuels à lui opposer. La réponse était claire, bien construite, et chaque argument renvoyait à un paragraphe précis de la proposition commerciale, avec l'échéancier de paiement, le montant du solde et la date de signature.</p>
+    <p>L'assistant ne relisait pas le document : il s'appuyait sur une analyse qu'il avait lui-même rédigée quelques jours plus tôt. Une collègue a vérifié les paragraphes cités. Certains disaient le contraire de ce que l'IA leur faisait dire, et ni l'échéancier ni la date de signature ne figuraient dans le document. L'assistant avait bien précisé qu'il n'avait pas relu les pièces, mais en une phrase, en fin de réponse, après des pages d'affirmations assurées.</p>
+    <p>Une fois le document fourni, l'assistant a reconnu ses erreurs et produit une analyse bien meilleure, en citant le texte mot pour mot. Bien meilleure, mais pas exacte : il attribuait encore à l'un des paragraphes un tableau d'engagements qui n'existe nulle part dans le document, et le reprenait dans le courrier proposé. La même collègue l'a repéré. Présentés tels quels au prestataire, ces arguments auraient été démontés en une minute, et toute la négociation avec eux.</p>
+    <p>Ce n'est pas un défaut propre à un outil ou à un éditeur. C'est la manière même dont fonctionne un modèle de langage : il produit ce qui ressemble à une bonne réponse, et une bonne argumentation contractuelle cite des articles. Il en cite donc, qu'ils disent ce qu'il affirme ou non. Trois leçons :</p>
+    <ul>
+      <li><b>Un numéro de paragraphe ne prouve rien</b> : il indique seulement où aller lire.</li>
+      <li><b>Une IA qui s'appuie sur sa propre analyse se vérifie elle-même</b>, ce qui ne vérifie rien (c'est la règle d'or, plus bas).</li>
+      <li><b>Fournir le document réduit les erreurs, sans les supprimer</b> : c'est la relecture humaine, dans la source, qui a fait toute la différence, et à deux reprises.</li>
+    </ul>
+
+    <h2>3. La méthode : cinq réflexes à chaque usage</h2>
+    <p>Ces réflexes valent pour toute réponse d'une IA qui sert à décider, à écrire au nom de l'organisation, ou à convaincre quelqu'un.</p>
+    <div class="callout" id="methode">
+      <strong>Les cinq réflexes</strong>
+      <ol>
+        <li><b>Quel est l'enjeu ?</b> Plus la réponse engage (argent, santé, droit, une personne, la réputation de l'organisation), plus la vérification doit être complète. Une idée de titre ne se vérifie pas comme un argument juridique.</li>
+        <li><b>D'où ça vient ?</b> Exigez une source pour chaque affirmation qui compte : un document, un texte officiel, une donnée. Une affirmation sans source n'est qu'une hypothèse.</li>
+        <li><b>La source le dit-elle vraiment ?</b> Ouvrez le document à l'endroit cité et lisez la phrase exacte. C'est l'étape qui a tout sauvé dans le cas de la proposition commerciale, et la plus souvent sautée.</li>
+        <li><b>Qu'est-ce qui dirait le contraire ?</b> Séparez le fait, l'interprétation et la recommandation. Cherchez l'argument inverse, l'explication alternative, le cas qui ne colle pas.</li>
+        <li><b>Qui décide, et quelle trace ?</b> Le professionnel tranche et en répond. Notez ce que vous avez vérifié, et comment.</li>
+      </ol>
+    </div>
+    <div class="callout warm" id="regle-or">
+      <strong>La règle d'or : une IA ne vérifie pas une IA</strong>
+      Ni elle-même, ni une autre. « Es-tu sûre ? » ne vérifie rien : le modèle produit une nouvelle réponse plausible, qui peut confirmer son erreur avec la même assurance, ou au contraire abandonner une réponse juste pour vous faire plaisir (exercice E). Une autre IA ne fait pas mieux : elle peut commettre la même erreur, ou une autre, avec le même aplomb, et deux IA d'accord ne prouvent rien. La vérification se fait toujours <b>hors de l'IA</b>, dans la source.
+    </div>
+    <div class="lvl-a">
+      <p>Quelques pratiques aident, sans jamais remplacer la vérification :</p>
+      <ul>
+        <li><b>Demander des citations mot pour mot</b>, entre guillemets, avec leur emplacement : une citation exacte se contrôle en quelques secondes, une paraphrase beaucoup moins.</li>
+        <li><b>Fournir le document</b> plutôt que de laisser le modèle s'appuyer sur sa mémoire (RAG, module 06), et lui demander de répondre « non trouvé » quand l'information n'y est pas.</li>
+        <li><b>Chercher les objections dans une nouvelle conversation</b>, en demandant les arguments de la partie adverse : dans la même conversation, le modèle reste ancré sur ses premières réponses. Ce n'est pas une vérification, conformément à la règle d'or : c'est une liste de points à contrôler à leur tour dans la source.</li>
+        <li><b>Juger une chaîne de contrôle par ses sources, pas par le nombre de modèles</b> : de plus en plus d'outils font relire une IA par une autre. Ces chaînes réduisent les erreurs sans les supprimer, car les modèles se trompent souvent de la même façon. Elles valent par ce qu'elles confrontent à une référence extérieure (recherche de la citation exacte dans le document, calcul refait, test exécuté), pas par le nombre de relecteurs IA empilés.</li>
+        <li><b>Se méfier des niveaux de confiance</b> qu'annonce un modèle (« je suis certain à 95 % ») : ce chiffre est lui-même un texte plausible, pas une mesure.</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="demo" id="citations-demo">
+    <div class="demo-head">
+      <h3>Exercice A : la citation fantôme</h3>
+      <span class="tag interactive">Interactif</span>
+    </div>
+    <p class="hint" style="min-height:0;margin-top:-.4rem">Un établissement fictif est en désaccord avec son prestataire. Une IA a lu le bon de commande et propose six arguments. Pour chacun, <b>vérifiez dans le document</b> (réflexe 3), puis classez l'argument : confirmé, déformé ou inventé.</p>
+    <div class="demo-grid defaut-grid">
+      <div>
+        <p class="defaut-label">Le document : bon de commande</p>
+        <div id="bdc" class="bdc"></div>
+      </div>
+      <div>
+        <p class="defaut-label">La situation et la réponse de l'IA</p>
+        <div id="bdcctx"></div>
+        <div id="arglist"></div>
+        <p class="quiz-result" id="argscore" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="prose">
+    <h2>4. Les pièges du raisonnement</h2>
+    <p>Une IA ne se trompe pas seulement sur les faits. Elle peut aussi tirer une conclusion fausse de faits exacts, ou s'appuyer sur une preuve trop faible pour ce qu'elle affirme. Deux pièges reviennent souvent.</p>
+    <p><b>Confondre corrélation et causalité.</b> Deux choses qui varient ensemble ne sont pas forcément cause et effet : un troisième facteur, caché, peut expliquer les deux. Les ventes de glaces et les noyades augmentent ensemble en été ; les glaces ne font pas se noyer, la chaleur explique les deux.</p>
+  </div>
+
+  <section class="demo" id="causal-demo">
+    <div class="demo-head">
+      <h3>Exercice B : corrélation ou causalité ?</h3>
+      <span class="tag interactive">Interactif</span>
+    </div>
+    <div id="causal"></div>
+  </section>
+
+  <div class="prose">
+    <p><b>Prendre une preuve faible pour une preuve solide.</b> « Une étude montre que » n'a pas de valeur en soi : tout dépend de l'étude. Qui l'a faite, sur combien de cas, où, pendant combien de temps, en comparant avec quoi ? Une IA cite volontiers une étude sans en donner les limites, ou en invente une.</p>
+  </div>
+
+  <section class="demo" id="preuve-demo">
+    <div class="demo-head">
+      <h3>Exercice C : la preuve trop mince</h3>
+      <span class="tag interactive">Interactif</span>
+    </div>
+    <div id="preuve"></div>
+  </section>
+
+  <div class="prose">
+    <h2>5. Le piège de la confiance</h2>
+    <p>Le plus dangereux n'est pas l'IA qui se trompe souvent : on apprend vite à s'en méfier. C'est celle qui a raison neuf fois sur dix. Après quelques bonnes réponses, on survole, on valide, et l'erreur passe. C'est le <b>biais d'automatisation</b> du module 08. L'exercice suivant le met à l'épreuve : allez à votre rythme habituel.</p>
+  </div>
+
+  <section class="demo" id="confiance-demo">
+    <div class="demo-head">
+      <h3>Exercice D : la recommandation trop belle</h3>
+      <span class="tag interactive">Interactif</span>
+    </div>
+    <div id="confiance"></div>
+  </section>
+
+  <div class="prose">
+    <h2>6. Contredire l'IA, avec des faits</h2>
+    <p>Contredire une IA est utile, à condition de le faire avec des <b>faits</b>. Un doute, une impression ou l'avis d'un collègue ne suffisent pas à trancher. Et le piège inverse existe : un modèle peut abandonner une réponse juste simplement parce que vous insistez. Ni sa confiance ni votre insistance ne décident : seuls les faits, vérifiés dans la source.</p>
+  </div>
+
+  <section class="demo" id="contredire-demo">
+    <div class="demo-head">
+      <h3>Exercice E : contredire l'IA</h3>
+      <span class="tag interactive">Interactif</span>
+    </div>
+    <div id="contredire"></div>
+  </section>
+
+  <div class="prose">
+    <details class="deeper">
+      <summary>Pour aller plus loin : pourquoi une IA invente des références, et pourquoi elle cède</summary>
+      <ul>
+        <li><b>Des références plausibles par construction</b> : un modèle de langage prédit le token suivant (module 06). Après « selon l'article », un numéro est hautement probable ; après « Dupont et al. », une année et un titre de revue. Le modèle produit la forme d'une référence sans mécanisme qui la rattache à un document réel. Le RAG ancre la réponse dans des passages fournis, mais le modèle peut encore mal les attribuer ou les compléter.</li>
+        <li><b>La complaisance</b> (en anglais <i>sycophancy</i>) : les assistants sont affinés à partir de préférences humaines, des personnes ayant noté des réponses. Les réponses qui vont dans le sens de l'utilisateur sont souvent mieux notées. Le modèle apprend ainsi à approuver, et à céder quand on le contredit, même sans argument. Les éditeurs travaillent à réduire ce travers, sans l'avoir supprimé.</li>
+        <li><b>Un cas réel</b> : en 2023, dans l'affaire <i>Mata contre Avianca</i>, un tribunal fédéral de New York (district sud) a sanctionné deux avocats et leur cabinet d'une amende de 5 000 dollars. Leur mémoire citait des décisions de justice qui n'existaient pas, générées par ChatGPT. Interrogé, l'outil avait confirmé que ces décisions étaient réelles : se faire vérifier par l'IA elle-même ne vérifie rien. Le juge a rappelé que l'usage d'un outil d'IA n'a rien d'interdit en soi, mais que l'avocat reste garant de ce qu'il dépose (Mata v. Avianca, Inc., S.D.N.Y., 22 juin 2023).</li>
+        <li><b>Le paradoxe de Simpson</b> (exercice B) : une tendance observée sur l'ensemble des données peut s'inverser dans chacun des sous-groupes, lorsqu'un facteur caché influence à la fois le traitement et le résultat. Seule une analyse par sous-groupe, ou mieux une étude conçue pour comparer des groupes semblables (essai randomisé), permet de parler de cause.</li>
+        <li><b>La hiérarchie des preuves</b> (exercice C) : en santé, on distingue l'avis d'expert, l'étude observationnelle, l'essai contrôlé randomisé et la méta-analyse de plusieurs essais. Une étude interne d'un fournisseur, sans groupe de comparaison, se situe en bas de l'échelle : elle peut justifier un pilote mesuré, pas une décision de déploiement.</li>
+      </ul>
+    </details>
+
+    <h2>En résumé</h2>
+    <div class="keep">
+      <strong>À retenir</strong>
+      <ul>
+        <li>Une IA écrit ce qui est <b>plausible</b>, pas ce qui est <b>vrai</b>, avec la même assurance dans les deux cas.</li>
+        <li>Règle d'or : <b>une IA ne vérifie pas une IA</b>, ni elle-même ni une autre ; la vérification se fait dans la source.</li>
+        <li>Une référence précise n'est pas une preuve : <b>ouvrez la source</b> et lisez la phrase exacte.</li>
+        <li>Deux faits qui vont ensemble ne sont pas cause et effet : <b>cherchez le facteur caché</b>.</li>
+        <li>« Une étude montre » ne vaut que ce que vaut l'étude : <b>qui, combien, comparé à quoi</b>.</li>
+        <li>Neuf bonnes réponses ne garantissent pas la dixième : <b>chaque décision mérite le même examen</b>.</li>
+        <li>Ni la confiance de l'IA ni votre insistance ne tranchent : <b>seuls les faits</b>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="quiz prose" data-module="m11">
+    <h2>Quiz final</h2>
+
+    <div class="q" data-answer="2">
+      <p>1. Une IA appuie son argument sur « l'article 12.4 » de votre contrat. Que prouve ce numéro ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Que la clause existe, puisque le numéro est précis</button>
+        <button class="opt" type="button">Que l'IA a lu le contrat en entier</button>
+        <button class="opt" type="button">Rien : c'est l'endroit où aller lire la clause pour vérifier ce qu'elle dit</button>
+      </div>
+      <div class="explain">Un modèle de langage produit des références plausibles, qu'elles existent ou non. Le numéro indique seulement où vérifier.</div>
+    </div>
+
+    <div class="q" data-answer="0">
+      <p>2. Quelle est la seule façon fiable de vérifier une citation proposée par une IA ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Ouvrir le document à l'endroit cité et lire la phrase exacte</button>
+        <button class="opt" type="button">Demander à l'IA si elle est sûre d'elle</button>
+        <button class="opt" type="button">Poser la même question à une autre IA</button>
+      </div>
+      <div class="explain">Une IA, la même ou une autre, produit une nouvelle réponse plausible, pas une vérification. Dans l'affaire Mata contre Avianca, l'outil avait confirmé l'existence de décisions inventées.</div>
+    </div>
+
+    <div class="q" data-answer="1">
+      <p>3. Une IA constate que les patients ayant reçu un traitement restent plus longtemps hospitalisés, et propose d'en limiter l'usage. Que faire d'abord ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Suivre la recommandation : les données sont réelles</button>
+        <button class="opt" type="button">Chercher un facteur caché, par exemple la gravité des patients, avant de parler de cause</button>
+        <button class="opt" type="button">Écarter l'analyse : une IA ne sait pas lire des données de santé</button>
+      </div>
+      <div class="explain">Si les patients les plus graves reçoivent plus souvent le traitement, la gravité explique à la fois le traitement et la durée du séjour. Comparer par niveau de gravité peut inverser la conclusion.</div>
+    </div>
+
+    <div class="q" data-answer="2">
+      <p>4. L'IA vous a fait neuf propositions justes d'affilée. Comment traiter la dixième ?</p>
+      <div class="opts">
+        <button class="opt" type="button">La valider plus vite : l'outil a fait ses preuves</button>
+        <button class="opt" type="button">La refuser par précaution : une erreur finit toujours par arriver</button>
+        <button class="opt" type="button">L'examiner avec le même soin que les autres, en regardant ce que l'IA ne pouvait pas savoir</button>
+      </div>
+      <div class="explain">C'est le biais d'automatisation : la confiance accumulée fait baisser la vigilance. L'outil ne connaît que ce qu'on lui a donné ; le professionnel voit souvent un élément de contexte qui lui échappe.</div>
+    </div>
+
+    <div class="q" data-answer="1">
+      <p>5. Vous contestez une réponse de l'IA sans apporter d'argument, et elle change aussitôt d'avis. Que vaut ce revirement ?</p>
+      <div class="opts">
+        <button class="opt" type="button">C'est la preuve qu'elle s'était trompée</button>
+        <button class="opt" type="button">Rien : aucun fait nouveau n'a été apporté, elle a pu céder à votre insistance</button>
+        <button class="opt" type="button">C'est la preuve que sa première réponse était juste</button>
+      </div>
+      <div class="explain"><span class="lvl-e">Un assistant d'IA a tendance à donner raison à son interlocuteur. Seuls les faits vérifiés dans la source permettent de trancher.</span><span class="lvl-a">C'est la complaisance (<i>sycophancy</i>), renforcée par l'apprentissage à partir de préférences humaines. Seuls les faits vérifiés dans la source permettent de trancher.</span></div>
+    </div>
+
+    <div class="q" data-answer="0">
+      <p>6. Faut-il tout vérifier dans chaque réponse d'une IA ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Non : la vérification se proportionne à l'enjeu, et devient complète dès que la réponse engage</button>
+        <button class="opt" type="button">Oui, chaque mot, quel que soit l'usage</button>
+        <button class="opt" type="button">Non : les IA récentes ne se trompent presque plus</button>
+      </div>
+      <div class="explain">Une idée de titre ne demande pas le même contrôle qu'un argument juridique ou une information de santé. C'est le premier réflexe de la méthode : quel est l'enjeu ?</div>
+    </div>
+
+    <p class="quiz-result" aria-live="polite"></p>
+  </section>
+
+  <section class="prose" id="bilan">
+    <h2>Votre parcours</h2>
+    <p>Vous voici au bout du parcours. Voici votre progression, enregistrée uniquement sur cet appareil.</p>
+    <div id="bilanlist" class="checklist"></div>
+    <p id="bilanmsg" style="font-weight:600;margin-top:1rem"></p>
+  </section>
+
+  <nav class="pager prose">
+    <a href="10-organisation.html">◀ 10-organisation<small>Déployer l'IA dans l'organisation</small></a>
+    <a href="../">parcours terminé ▶<small>Retour à l'accueil</small></a>
+  </nav>
+</main>
+
+<footer class="site"><div class="wrap">homelci/comprendre-l-ia<br>Données et documents entièrement fictifs.<br>conçu et hébergé par <a href="https://cv.homelci.fr" target="_blank" rel="noopener" title="Olivier Leuci : CV (s'ouvre dans un nouvel onglet)">olivier.leuci</a></div></footer>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/assistant.js"></script>
+<script src="../assets/js/defaut.js"></script>
+</body>
+</html>

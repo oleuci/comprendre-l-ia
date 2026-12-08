@@ -2,7 +2,7 @@
 
 *Understanding AI: a free, bilingual (French and English) course on artificial intelligence, with interactive demos, quizzes, three levels and an optional AI assistant. A static site that runs on any web server, including an intranet. Content under CC BY 4.0, code under Apache 2.0: reuse it freely, crediting the original project and its author.*
 
-Parcours de formation à l'intelligence artificielle : histoire, principes de l'apprentissage, réseaux de neurones, grands modèles de langage, agents, éthique et réglementation, IA cloud, locale et frugale, déploiement dans les organisations, avec un focus santé. Chaque module dure de 15 minutes à une heure selon le niveau (environ 3 h 20 en tout pour l'Essentiel, 5 h 15 pour l'Approfondi), comporte des démonstrations interactives et se termine par un quiz.
+Parcours de formation à l'intelligence artificielle : histoire, principes de l'apprentissage, réseaux de neurones, grands modèles de langage, agents, éthique et réglementation, IA cloud, locale et frugale, déploiement dans les organisations, esprit critique face aux réponses de l'IA, avec un focus santé. Chaque module dure de 15 minutes à une heure selon le niveau (environ 3 h 45 en tout pour l'Essentiel, 6 h pour l'Approfondi), comporte des démonstrations interactives et se termine par un quiz.
 
 **Deux niveaux** : *Essentiel* (idées clés, sans formules) et *Approfondi* (mécanismes, formules, familles de modèles moins connues, références). Un questionnaire d'orientation sur la page d'accueil conseille un niveau ; on en change à tout moment par le bandeau sous l'en-tête, et le niveau Approfondi reste ouvert à tous après l'Essentiel. Les quiz ne comptent que les questions du niveau en cours, et la progression est enregistrée par niveau (`m3` pour l'Essentiel, `m3a` pour l'Approfondi). Le détail est dans la section « Les niveaux Essentiel et Approfondi » ci-dessous. Un troisième niveau, **Basique**, est un parcours court à part : voir « Le parcours découverte ». Le questionnaire y renvoie d'emblée (phrase d'aiguillage en tête) et le conseille quand trois signes se cumulent : attente « l'essentiel », formule décourageante, aucune bonne réponse aux trois questions de connaissance.
 
@@ -119,7 +119,7 @@ Le cours et le CV (cv.homelci.fr) partagent la même identité : une esthétique
 - **Couleurs** (sombre / clair) : orange `#FF8A4C` / `#C2501A` pour la direction et l'action en cours, violet `#C07BFF` / `#7B3FD6` pour l'IA et l'interactif, bleu `#8FA4FF` / `#3B55D9` pour la santé, vert `#5BD69A` / `#1E7A4A` pour ce qui est terminé. Fonds `#09080F` / `#FAF8FF`, texte `#F3EEFF` / `#141026`. Toutes les valeurs sont des variables CSS en tête de `site.css`.
 - **Thème** : par défaut, le site suit le réglage clair ou sombre du système (`prefers-color-scheme`). Le bouton `◐` de l'en-tête permet de forcer clair ou sombre ; le choix est enregistré dans `localStorage` (`iacourse.theme.v1`) et appliqué par `level.js` avant l'affichage. Les démos dessinent avec leur palette claire d'origine ; en thème sombre, `common.js` traduit chaque couleur passée au canevas ou aux schémas SVG vers son équivalent sombre (table `HEX` et `TRIP`), et les cartes de chaleur choisissent leurs teintes selon `IACourse.dark()`. Une nouvelle couleur dans une démo doit donc être ajoutée à cette table. Changer de thème recharge les pages qui contiennent des démos, pour les redessiner.
 - **Signature** : monogramme `ol_`, curseur `_` clignotant après le titre (en continu sur l'accueil, cinq fois sur les pages de module, jamais si le système demande de réduire les animations).
-- **Une ligne de commande par page**, tapée sous le titre puis suivie de son résultat. Sur l'accueil, `python apprendre.py --epochs 10` affiche la progression réelle du lecteur (modules terminés, barre de 10 segments, « loss » égale à 1 moins le score moyen aux quiz). Pour les modules :
+- **Une ligne de commande par page**, tapée sous le titre puis suivie de son résultat. Sur l'accueil, `python apprendre.py --epochs 11` affiche la progression réelle du lecteur (modules terminés, barre de 10 segments, « loss » égale à 1 moins le score moyen aux quiz). Pour les modules :
 
 | Module | Commande |
 |---|---|
@@ -156,7 +156,7 @@ Pour ajouter une ligne : un bloc `<div class="cli">` sous le `<h1>`, avec la com
 
 ## Aperçu des liens partagés
 
-- Chaque page porte une description (`<meta name="description">`) et les balises Open Graph et Twitter Card : titre, description, URL, image `assets/img/og-fr-2.png` ou `og-en-2.png` (1200 x 627, format attendu par LinkedIn ; gros caractères pour rester lisible une fois réduite dans le fil ; changer le nom du fichier à chaque nouvelle version, LinkedIn gardant les images en cache par adresse).
+- Chaque page porte une description (`<meta name="description">`) et les balises Open Graph et Twitter Card : titre, description, URL, image `assets/img/og-fr-3.png` ou `og-en-3.png` (1200 x 627, format attendu par LinkedIn ; gros caractères pour rester lisible une fois réduite dans le fil ; changer le nom du fichier à chaque nouvelle version, LinkedIn gardant les images en cache par adresse).
 - L'image est dessinée sur un canvas avec les polices du site par `tools/og-card.html` : ouvrir la page via un petit serveur local à la racine du dépôt (`python3 -m http.server`, puis `/tools/og-card.html`), appeler `draw("fr")` ou `draw("en")` dans la console, puis enregistrer le canvas (la fonction l'envoie en POST vers `/save?n=og-fr` : il faut un serveur qui accepte ce POST, ou adapter la fin de la fonction).
 - LinkedIn garde l'aperçu en cache : après un changement, le rafraîchir avec le Post Inspector (https://www.linkedin.com/post-inspector/).
 
@@ -165,7 +165,7 @@ Pour ajouter une ligne : un bloc `<div class="cli">` sous le `<h1>`, avec la com
 - Les pages anglaises sont sous `en/`, avec les mêmes noms de fichiers que les pages françaises (`en/modules/01-histoire.html`). Elles sont adaptées plutôt que traduites mot à mot, avec les mêmes règles typographiques.
 - Un seul jeu de scripts : les textes affichés par le JavaScript sont choisis selon la langue de la page (`<html lang>`, fonction `IACourse.L(fr, en)`).
 - Le sélecteur `fr | en` de l'en-tête ouvre la même page, au même endroit, dans l'autre langue. Niveau, thème et progression sont communs aux deux langues. Le français reste la version par défaut, sans redirection automatique.
-- Les 10 modules, l'accueil et la page À propos sont traduits. La liste `EN_PAGES` de `common.js` recense les pages traduites : le sélecteur n'apparaît que sur ces pages, et un lien d'une page anglaise vers une page non traduite mènerait à la version française (utile pour une future page ajoutée d'abord en français). Chaque page déclare ses deux versions (`hreflang`), le français restant la version par défaut (`x-default`).
+- Les 11 modules, l'accueil et la page À propos sont traduits. La liste `EN_PAGES` de `common.js` recense les pages traduites : le sélecteur n'apparaît que sur ces pages, et un lien d'une page anglaise vers une page non traduite mènerait à la version française (utile pour une future page ajoutée d'abord en français). Chaque page déclare ses deux versions (`hreflang`), le français restant la version par défaut (`x-default`).
 - `check-i18n.py` vérifie que chaque page anglaise a la même structure que la page française (identifiants, sections, questions et bonnes réponses, blocs par niveau, scripts, versions de l'historique) et contrôle la typographie et la cohérence du numéro de version. `deploy.sh` le lance et s'arrête en cas d'écart.
 
 ## Version et historique
@@ -203,7 +203,8 @@ assets/js/llm.js        démos du module 06
 assets/js/agents.js     démo simulée du module 07
 assets/js/ethique.js    démo et exercices du module 08
 assets/js/frugalite.js  démos mémoire et leviers d'efficacité du module 09
-assets/js/organisation.js exercices, grille et bilan du module 10
+assets/js/organisation.js exercices et grille du module 10
+assets/js/defaut.js     exercices du module 11 et bilan du parcours
 assistant/              service de l'assistant (server.py) et construction de son index
 tools/build.py          construction d'une copie prête à servir (intranet, avec ou sans assistant)
 tools/og-card.html      dessin des images de partage
