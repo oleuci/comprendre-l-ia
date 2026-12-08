@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02. Apprendre à partir de données | Comprendre l'IA</title>
+<meta name="description" content="Comment une machine apprend à partir d&#x27;exemples plutôt que de règles : les façons d&#x27;apprendre, le piège du « par cœur », les groupes trouvés sans corrigé et le rôle des données.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Comprendre l&#x27;IA">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="02. Apprendre à partir de données | Comprendre l'IA">
+<meta property="og:description" content="Comment une machine apprend à partir d&#x27;exemples plutôt que de règles : les façons d&#x27;apprendre, le piège du « par cœur », les groupes trouvés sans corrigé et le rôle des données.">
+<meta property="og:url" content="https://ai-course.homelci.fr/modules/02-donnees.html">
+<meta property="og:image" content="https://ai-course.homelci.fr/assets/img/og-fr-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Comprendre l&#x27;IA : dix modules pour voir comment l&#x27;IA fonctionne vraiment, en manipulant au lieu de lire.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="fr" href="https://ai-course.homelci.fr/modules/02-donnees.html">
+<link rel="alternate" hreflang="en" href="https://ai-course.homelci.fr/en/modules/02-donnees.html">
+<link rel="alternate" hreflang="x-default" href="https://ai-course.homelci.fr/modules/02-donnees.html">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/level.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <div class="brandbox"><a class="brand-mark" href="https://cv.homelci.fr" target="_blank" rel="noopener" aria-label="Olivier Leuci : CV (s'ouvre dans un nouvel onglet)" title="Olivier Leuci : CV (s'ouvre dans un nouvel onglet)">OL<span>_</span></a><a class="brand" href="../" aria-label="Comprendre l'IA, accueil du parcours"><span class="name">comprendre-l-ia</span><span class="home" aria-hidden="true">~</span></a></div>
+    <div class="crumb"><a href="../#parcours">/ modules</a> / <b>02-donnees</b></div>
+    <div class="tools"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow"><span class="ps">$</span> module 02 / <span class="lvl-e">15</span><span class="lvl-a">20</span> minutes</div>
+    <h1>Apprendre à partir de données<span class="cur few" aria-hidden="true">_</span></h1>
+    <div class="cli" role="img" aria-label="Commande : head -n 3 logements.csv. Résultat : trois lignes d&#x27;un fichier de logements fictifs : surface, année de construction, consommation annuelle."><div aria-hidden="true"><span class="ps">$</span> <span class="cmd" style="--n:23">head -n 3 logements.csv</span></div><div class="out" aria-hidden="true">surface;annee;conso_kwh</div><div class="out" aria-hidden="true">95;1975;14200</div><div class="out" aria-hidden="true">120;2012;7800</div></div>
+    <p class="lede">Un programme classique applique des règles écrites par un humain. Un modèle d'apprentissage automatique <b>déduit</b> ses règles à partir d'exemples. Ce module explique ce que veut dire « entraîner » un modèle, et pourquoi un modèle peut très bien réussir à l'entraînement puis échouer en situation réelle.</p>
+  </section>
+
+  <div class="prose">
+    <h2 style="margin-top:0">Programmer ou apprendre ?</h2>
+    <p>Imaginons un outil qui repère les courriels d'hameçonnage, ces faux messages qui cherchent à voler un mot de passe.</p>
+    <ul>
+      <li><b>Approche classique</b> : des experts décrivent les signes à rechercher (un expéditeur inconnu, un lien suspect, un ton d'urgence), et un développeur les traduit en règles. C'est lisible, mais il faut tout prévoir, et les fraudeurs changent de méthode dès qu'une règle les bloque.</li>
+      <li><b>Approche par apprentissage</b> : on fournit des centaines de milliers de courriels <b>déjà classés</b> « frauduleux » ou « légitimes ». Le modèle ajuste ses <span class="lvl-e">réglages internes</span><span class="lvl-a">paramètres</span> jusqu'à reproduire au mieux ce classement, et on le réentraîne quand les fraudes évoluent.</li>
+    </ul>
+    <p>Le même principe vaut pour reconnaître une pièce défectueuse sur une chaîne de production, une transaction bancaire suspecte ou une radiographie anormale : tout ce qui se décrit mal en règles mais se montre bien par des exemples.</p>
+    <div class="callout">
+      <strong>L'idée centrale</strong>
+      Programme classique : <b>données + règles → réponses</b>.<br>
+      Apprentissage automatique : <b>données + réponses → règles</b>. Le modèle apprend les règles, puis les applique à de nouvelles données.
+    </div>
+
+    <h2>Quatre façons d'apprendre</h2>
+    <h3>1. L'apprentissage supervisé : apprendre avec un corrigé</h3>
+    <p>Chaque exemple est accompagné de la bonne réponse, appelée <b>étiquette</b> : courriel + « frauduleux / légitime », photo d'une pièce + « conforme / défectueuse », logement + consommation d'énergie, radio + diagnostic. Le modèle apprend à prédire l'étiquette. C'est l'approche de loin la plus répandue.</p>
+    <p class="lvl-e">Le modèle peut prédire une catégorie, par exemple « frauduleux » ou non : on parle de <b>classification</b>. Il peut aussi prédire un nombre, comme une consommation, un délai ou un risque en % : c'est une <b>régression</b>.</p>
+    <p class="lvl-a">On distingue la <b>classification</b>, qui prédit une catégorie (« frauduleux » ou non, « à surveiller » ou non comme dans le module 03), et la <b>régression</b>, qui prédit une valeur (une consommation, un délai, un risque en %).</p>
+
+    <h3>2. L'apprentissage non supervisé : trouver des structures sans corrigé</h3>
+    <p>Les exemples n'ont pas d'étiquette. Le modèle cherche des régularités par lui-même, par exemple des <b>groupes</b> de clients aux habitudes semblables, des profils de consommation électrique, ou des parcours de soins atypiques. Il trouve des groupes, mais ne sait pas ce qu'ils signifient : c'est à l'humain de les interpréter.</p>
+
+    <h3>3. L'apprentissage par renforcement : apprendre par essais et récompenses</h3>
+    <p>Le modèle agit, observe le résultat et reçoit une récompense ou une pénalité. C'est ainsi qu'AlphaGo, après avoir imité des parties humaines, a progressé en jouant des millions de parties contre lui-même. C'est aussi une étape de l'entraînement des assistants comme ChatGPT : des humains comparent des réponses, <span class="lvl-e">et le modèle apprend à produire celles qui sont préférées</span><span class="lvl-a">un second modèle (le « modèle de récompense ») apprend à prédire leurs préférences, et l'assistant est entraîné à obtenir la meilleure note de ce juge</span>.</p>
+
+    <h3>4. L'apprentissage auto-supervisé : se fabriquer son propre corrigé</h3>
+    <p>Annoter des millions d'exemples coûte cher. L'astuce consiste à cacher une partie de la donnée et à demander au modèle de la retrouver : le mot suivant d'un texte, un mot masqué, un morceau d'image effacé. Le corrigé est dans la donnée elle-même, aucun humain n'a besoin d'étiqueter. C'est ainsi que sont pré-entraînés les grands modèles de langage (module 06) et, de plus en plus, des modèles d'images (satellite, industrie, médecine), ensuite spécialisés avec peu d'exemples annotés.</p>
+  </div>
+
+  <div class="prose">
+    <h2>Le piège du « par cœur »</h2>
+    <p>Un modèle qui apprend parfaitement ses exemples n'est pas forcément un bon modèle. Comme un étudiant qui apprend les annales par cœur sans comprendre, il peut <b>surapprendre</b> : il retient le bruit et les cas particuliers au lieu de la tendance générale, et se trompe sur les cas nouveaux.</p>
+    <p>Pour le détecter, on garde de côté une partie des données que le modèle ne voit jamais pendant l'entraînement : le <b>jeu de test</b>. Seule l'erreur sur ces données inconnues dit si le modèle a vraiment appris.</p>
+  </div>
+
+  <section class="demo" id="fit-demo">
+    <div class="demo-head">
+      <h3>Démo : trop simple, juste ce qu'il faut, ou par cœur ?</h3>
+      <span class="tag interactive">Interactif</span>
+    </div>
+    <p class="hint" style="min-height:0;margin-top:-.4rem">Données fictives : le score obtenu à un examen selon le nombre d'heures de révision. Au-delà de la tendance, chaque résultat varie d'une personne à l'autre. Le modèle doit retrouver la tendance à partir des exemples d'entraînement.</p>
+
+    <div class="demo-grid">
+      <div>
+        <canvas class="plot" id="fitplot" width="560" height="420" style="aspect-ratio:4/3" aria-label="Résultats fictifs et courbe apprise par le modèle"></canvas>
+        <div class="legend" style="margin-top:.6rem">
+          <span><i style="background:var(--viz-ink)"></i>Exemples d'entraînement</span>
+          <span id="lg-test"><i style="background:var(--paper);border:2px solid var(--viz-pos)"></i>Exemples de test (jamais vus)</span>
+          <span><i style="background:var(--viz-neg);border-radius:2px;height:4px;width:16px;vertical-align:3px"></i>Courbe apprise</span>
+          <span id="lg-true"><i style="background:var(--viz-gold);border-radius:2px;height:3px;width:16px;vertical-align:3px"></i>Vraie relation</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="ctrl"><label for="deg">Complexité du modèle <output id="degv"></output></label><input type="range" id="deg" min="1" max="14" step="1" value="1"></div>
+        <div class="ctrl"><label for="ntrain">Exemples d'entraînement <output id="ntrainv"></output></label><input type="range" id="ntrain" min="8" max="80" step="1" value="14"></div>
+
+        <div class="stats">
+          <div class="stat"><b id="etrain">-</b><span>erreur à l'entraînement</span></div>
+          <div class="stat"><b id="etest">-</b><span>erreur sur les exemples de test</span></div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" type="button" id="resample">↺ Nouveaux exemples</button>
+          <button class="btn ghost" type="button" id="showtest" aria-pressed="false">Afficher le test</button>
+          <button class="btn ghost" type="button" id="showtrue" aria-pressed="false">Vraie relation</button>
+        </div>
+        <p class="hint" id="fithint" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:1.2rem">Erreur selon la complexité <span style="font-family:var(--sans);font-size:.85rem;font-weight:400;color:var(--ink-soft)">(cliquez sur une colonne pour choisir la complexité)</span></h3>
+    <svg class="neuron-svg" id="errchart" viewBox="0 0 820 230" role="img" aria-label="Erreur d'entraînement et erreur de test pour chaque niveau de complexité"></svg>
+    <div class="legend">
+      <span><i style="background:var(--viz-ink);border-radius:2px"></i>Erreur à l'entraînement</span>
+      <span><i style="background:var(--viz-pos);border-radius:2px"></i>Erreur sur le test</span>
+    </div>
+  </section>
+
+  <div class="prose">
+    <h3>Ce qu'il faut retenir</h3>
+    <ul>
+      <li><b>Trop simple (sous-apprentissage)</b> : une droite ne peut pas suivre une courbe en S. Le modèle se trompe partout, à l'entraînement comme au test.</li>
+      <li><b>Trop complexe (surapprentissage)</b> : la courbe passe par chaque point d'entraînement, son erreur d'entraînement tombe presque à zéro, mais l'erreur de test explose. Le modèle a appris le bruit des données.</li>
+      <li><b>Le bon compromis</b> est au creux de la courbe orange. On le trouve sur des données mises de côté (ici le test ; en pratique un jeu de validation, voir plus bas), jamais sur l'erreur d'entraînement.</li>
+      <li><b>Plus de données</b> aide : avec 80 exemples, même un modèle complexe surapprend beaucoup moins. C'est l'une des raisons pour lesquelles les grands modèles ont besoin d'énormément d'exemples.</li>
+    </ul>
+
+    <details class="deeper">
+      <summary>Pour aller plus loin : entraînement, validation, test</summary>
+      <p>En pratique, on découpe les données en <b>trois</b> parts :</p>
+      <ul>
+        <li><b>Entraînement</b> (souvent 70 à 80 %) : le modèle ajuste ses paramètres dessus.</li>
+        <li><b>Validation</b> : on s'en sert pour choisir les réglages, comme la complexité dans la démo. À force de choisir en la regardant, on finit par s'y adapter un peu.</li>
+        <li><b>Test</b> : consulté <b>une seule fois</b>, à la fin, pour annoncer la performance. Si on l'utilise pour faire des choix, il n'est plus un juge impartial.</li>
+      </ul>
+      <p>Quand les données sont rares, on pratique la <b>validation croisée</b> : on découpe les données en 5 ou 10 parts, chacune sert tour à tour de validation, et l'on fait la moyenne. Le découpage doit toujours se faire <b>par individu</b> (par patient plutôt que par image, par client plutôt que par transaction), et toute préparation des données (normalisation, sélection de variables) doit être apprise sur l'entraînement seul. Sinon, des informations du test « fuient » dans le modèle et la performance annoncée est trop belle.</p>
+      <p>La démo utilise des modèles <b>polynomiaux</b> : la complexité est le degré du polynôme (1 = droite, 2 = parabole, etc.). Ils sont ajustés par la méthode des moindres carrés, qui minimise la moyenne des carrés des écarts. L'erreur affichée est la racine de cette moyenne (RMSE), dans l'unité du score (des points). On parle de <b>compromis biais-variance</b> : un modèle trop simple a un biais élevé (il se trompe de façon systématique), un modèle trop complexe a une variance élevée (cliquez sur « Nouveaux exemples » avec une complexité de 14 : la courbe change du tout au tout à chaque tirage).</p>
+    </details>
+  </div>
+
+  <div class="prose">
+    <h2>Trouver des groupes sans corrigé</h2>
+    <p class="lvl-e">Changeons de situation. Cette fois, on ne dispose d'aucune étiquette : seulement deux informations sur chaque client d'une banque : son âge et le nombre de ses visites en agence par an. Existe-t-il des profils types ? La méthode la plus classique s'appelle les <b>k-moyennes</b>. On lui dit combien de groupes chercher (c'est le « k »), puis elle répète deux étapes jusqu'à ce que plus rien ne bouge :</p>
+    <p class="lvl-a">Changeons de situation. Cette fois, on ne dispose d'aucune étiquette : seulement deux informations sur chaque client d'une banque : son âge et le nombre de ses visites en agence par an. Existe-t-il des profils types ? L'algorithme le plus classique pour répondre s'appelle <b>k-moyennes</b> (<i>k-means</i>). On choisit un nombre de groupes k, puis l'algorithme répète deux étapes jusqu'à stabilisation :</p>
+    <ol>
+      <li>chaque client rejoint le <b>centre</b> le plus proche ;</li>
+      <li>chaque centre se déplace au <b>milieu</b> de ses clients.</li>
+    </ol>
+  </div>
+
+  <section class="demo" id="km-demo">
+    <div class="demo-head">
+      <h3>Démo : laisser la machine regrouper les clients</h3>
+      <span class="tag interactive">Interactif</span>
+    </div>
+    <div class="demo-grid">
+      <div>
+        <canvas class="plot" id="kmplot" width="560" height="560" aria-label="Clients fictifs regroupés par l'algorithme des k-moyennes"></canvas>
+      </div>
+      <div class="controls">
+        <div class="ctrl"><label for="k">Nombre de groupes k <output id="kv"></output></label><input type="range" id="k" min="2" max="6" step="1" value="3"></div>
+        <div class="btn-row">
+          <button class="btn" type="button" id="kmstep">Étape suivante</button>
+          <button class="btn ghost" type="button" id="kmrun">▶ Jusqu'au bout</button>
+          <button class="btn ghost" type="button" id="kmreset">↺ Recommencer</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="kmiter">0</b><span><span class="lvl-e">tours</span><span class="lvl-a">itérations</span></span></div>
+          <div class="stat"><b id="kminertia">-</b><span>dispersion dans les groupes (à minimiser)</span></div>
+        </div>
+        <button class="btn ghost" type="button" id="kmtruth" aria-pressed="false">Révéler les vrais profils</button>
+        <p class="hint" id="kmhint" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="prose">
+    <h3>Ce qu'il faut retenir</h3>
+    <ul>
+      <li><span class="lvl-e">La méthode</span><span class="lvl-a">L'algorithme</span> trouve <b>toujours</b> des groupes, même quand il n'y en a pas vraiment : demandez-lui 6 groupes, il en fera 6.</li>
+      <li>Le résultat dépend du <b>point de départ</b> (essayez « Recommencer ») et du choix de k, qui reste une décision humaine.</li>
+      <li>Les groupes n'ont <b>pas de nom</b>. Dire « ce groupe correspond à des clients âgés attachés au contact humain » est un travail d'interprétation par des personnes qui connaissent le métier, pas une sortie de l'algorithme.</li>
+    </ul>
+
+    <h2>Des données, avant tout</h2>
+    <p>Quel que soit l'algorithme, un modèle n'est jamais meilleur que ses données. Quatre questions à poser à tout projet d'IA :</p>
+    <ol>
+      <li><b>Les étiquettes sont-elles fiables ?</b> Un modèle entraîné sur des diagnostics erronés, ou sur des courriels mal classés, apprendra les erreurs, avec une grande assurance.</li>
+      <li><b>Les données ressemblent-elles à la réalité du terrain ?</b> Un modèle entraîné dans un CHU universitaire peut se dégrader dans un hôpital de proximité : autre population, autres appareils d'imagerie, autres pratiques de codage. Un modèle de prévision des ventes appris avant une crise se trompe après. On parle de <b>décalage de distribution</b>.</li>
+      <li><b>Le modèle apprend-il ce qu'on croit ?</b> Un cas souvent cité : un modèle de détection de pneumonie sur radiographies s'appuyait en partie sur des indices propres à l'hôpital d'origine des images (marquages, type d'appareil) plutôt que sur les poumons. Il réussissait au test, mais échouait ailleurs.</li>
+      <li><b>Le test est-il vraiment indépendant ?</b> Si les images d'un même patient se retrouvent à la fois dans l'entraînement et dans le test, le modèle reconnaît le patient plutôt que la maladie, et sa performance est surestimée. Cette <b>fuite de données</b> est l'une des erreurs les plus fréquentes dans les publications en imagerie médicale : on découpe donc les données <b>par patient</b>, et idéalement on teste sur un autre établissement ou une autre période.</li>
+    </ol>
+    <div class="callout warm">
+      <strong>À retenir</strong>
+      Une performance annoncée n'a de sens que si l'on sait <b>sur quelles données</b> elle a été mesurée. Demandez toujours : testé où, sur quels cas, à quelle date, et ces cas ressemblent-ils aux nôtres ?
+    </div>
+  </div>
+
+  <section class="quiz prose" data-module="m2">
+    <h2>Quiz : vérifiez vos acquis</h2>
+
+    <div class="q" data-answer="1">
+      <p>1. Un modèle apprend à prédire le diagnostic à partir de radios déjà interprétées par des radiologues. De quel type d'apprentissage s'agit-il ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Non supervisé</button>
+        <button class="opt" type="button">Supervisé</button>
+        <button class="opt" type="button">Par renforcement</button>
+      </div>
+      <div class="explain">Chaque exemple est accompagné de sa bonne réponse (l'étiquette) : c'est de l'apprentissage supervisé.</div>
+    </div>
+
+    <div class="q" data-answer="2">
+      <p>2. Un modèle a 0 % d'erreur sur ses données d'entraînement et 35 % sur des données nouvelles. Que se passe-t-il ?</p>
+      <div class="opts">
+        <button class="opt" type="button">C'est un excellent modèle</button>
+        <button class="opt" type="button">Il est trop simple</button>
+        <button class="opt" type="button">Il a surappris : il a mémorisé ses exemples au lieu d'apprendre la tendance générale</button>
+      </div>
+      <div class="explain">Un grand écart entre l'erreur d'entraînement et l'erreur de test est la signature du surapprentissage.</div>
+    </div>
+
+    <div class="q" data-answer="0">
+      <p>3. Pourquoi garde-t-on un jeu de test que le modèle ne voit jamais pendant l'entraînement ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Pour mesurer honnêtement sa performance sur des cas nouveaux</button>
+        <button class="opt" type="button">Pour accélérer l'entraînement</button>
+        <button class="opt" type="button">Parce que ces données sont de moins bonne qualité</button>
+      </div>
+      <div class="explain">L'erreur sur les données d'entraînement est toujours trop optimiste. Seules des données jamais vues reflètent ce qui se passera en situation réelle.</div>
+    </div>
+
+    <div class="q" data-answer="1">
+      <p>4. Les k-moyennes ont trouvé 4 groupes de clients. Que peut-on en conclure ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Qu'il existe 4 types de clients bien distincts</button>
+        <button class="opt" type="button">Rien de plus sans interprétation experte : l'algorithme trouve toujours le nombre de groupes qu'on lui demande</button>
+        <button class="opt" type="button">Que les données sont de bonne qualité</button>
+      </div>
+      <div class="explain">Le nombre de groupes est un choix humain et l'algorithme ne nomme rien. Leur sens doit être établi par des personnes qui connaissent le métier.</div>
+    </div>
+
+    <p class="quiz-result" aria-live="polite"></p>
+  </section>
+
+  <nav class="pager prose">
+    <a href="01-histoire.html">◀ 01-histoire<small>Une brève histoire de l'IA</small></a>
+    <a href="03-neurone.html">03-neurone ▶<small>Le neurone artificiel</small></a>
+  </nav>
+</main>
+
+<footer class="site"><div class="wrap">homelci/comprendre-l-ia<br>Données entièrement fictives.<br>conçu et hébergé par <a href="https://cv.homelci.fr" target="_blank" rel="noopener" title="Olivier Leuci : CV (s'ouvre dans un nouvel onglet)">olivier.leuci</a></div></footer>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/assistant.js"></script>
+<script src="../assets/js/data-demos.js"></script>
+</body>
+</html>

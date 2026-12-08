@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09. Cloud, local, edge : la bonne taille | Comprendre l'IA</title>
+<meta name="description" content="Cloud, serveur local ou appareil : choisir où faire tourner une IA selon la confidentialité, le coût, la vitesse et l&#x27;empreinte environnementale.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Comprendre l&#x27;IA">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="09. Cloud, local, edge : la bonne taille | Comprendre l'IA">
+<meta property="og:description" content="Cloud, serveur local ou appareil : choisir où faire tourner une IA selon la confidentialité, le coût, la vitesse et l&#x27;empreinte environnementale.">
+<meta property="og:url" content="https://ai-course.homelci.fr/modules/09-cloud-edge.html">
+<meta property="og:image" content="https://ai-course.homelci.fr/assets/img/og-fr-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Comprendre l&#x27;IA : dix modules pour voir comment l&#x27;IA fonctionne vraiment, en manipulant au lieu de lire.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="fr" href="https://ai-course.homelci.fr/modules/09-cloud-edge.html">
+<link rel="alternate" hreflang="en" href="https://ai-course.homelci.fr/en/modules/09-cloud-edge.html">
+<link rel="alternate" hreflang="x-default" href="https://ai-course.homelci.fr/modules/09-cloud-edge.html">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/level.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <div class="brandbox"><a class="brand-mark" href="https://cv.homelci.fr" target="_blank" rel="noopener" aria-label="Olivier Leuci : CV (s'ouvre dans un nouvel onglet)" title="Olivier Leuci : CV (s'ouvre dans un nouvel onglet)">OL<span>_</span></a><a class="brand" href="../" aria-label="Comprendre l'IA, accueil du parcours"><span class="name">comprendre-l-ia</span><span class="home" aria-hidden="true">~</span></a></div>
+    <div class="crumb"><a href="../#parcours">/ modules</a> / <b>09-cloud-edge</b></div>
+    <div class="tools"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow"><span class="ps">$</span> module 09 / <span class="lvl-e">20</span><span class="lvl-a">30</span> minutes</div>
+    <h1>Cloud, local, edge : la bonne taille<span class="cur few" aria-hidden="true">_</span></h1>
+    <div class="cli" role="img" aria-label="Commande : python taille.py --params 70e9 --bits 4. Résultat : environ 42 Go, ne tient pas sur une carte de 32 Go."><div aria-hidden="true"><span class="ps">$</span> <span class="cmd" style="--n:39">python taille.py --params 70e9 --bits 4</span></div><div class="out" aria-hidden="true"><span class="k">≈ 42 Go</span> : <span class="o">ne tient pas</span> sur une carte de 32 Go</div></div>
+    <p class="lede">Un même service d'IA peut tourner dans un centre de données à l'autre bout du monde, sur un serveur de votre organisation, sur votre ordinateur ou dans un capteur. Ce choix décide de la confidentialité, du coût, de la vitesse et de l'empreinte environnementale. Ce module montre qu'on n'a pas toujours besoin du plus gros modèle, et qu'en empilant quelques techniques on divise la facture de calcul par dix, par cent, parfois davantage.</p>
+  </section>
+
+  <div class="prose">
+    <h2 style="margin-top:0">1. Quatre façons d'utiliser un modèle</h2>
+    <p>Derrière le mot « IA », il y a toujours un modèle qui calcule quelque part. Selon l'endroit où il tourne, on distingue quatre situations :</p>
+    <table class="recap">
+      <thead><tr><th>Où tourne le modèle</th><th>Les données</th><th>Atouts</th><th>Limites</th><th>Exemples</th></tr></thead>
+      <tbody>
+        <tr><td><b>Une application en ligne</b> (assistant conversationnel, outil bureautique avec IA intégrée)</td><td>Partent chez l'éditeur</td><td>Rien à installer, les modèles les plus puissants</td><td>Peu de maîtrise sur les données, le modèle et son évolution</td><td>Rédiger, résumer, traduire des documents non sensibles</td></tr>
+        <tr><td><b>Une API</b> (on parle aussi d'<i>endpoint</i>) : un programme envoie ses demandes à un modèle hébergé par un fournisseur</td><td>Partent chez le fournisseur, dans un cadre fixé par contrat</td><td>Choix du modèle, paiement à l'usage, intégration dans vos logiciels</td><td>Dépendance au fournisseur et à son droit, coût qui grimpe avec l'usage</td><td>Un logiciel métier qui classe des demandes ou extrait des informations</td></tr>
+        <tr><td><b>En local, sur un serveur de l'organisation</b>, avec ou sans carte graphique</td><td>Restent chez vous</td><td>Confidentialité, coût prévisible, modèles ouverts au choix</td><td>Matériel, exploitation et compétences à prévoir ; les plus grands modèles hors de portée</td><td>Un assistant interne sur la documentation, une transcription de réunions</td></tr>
+        <tr><td><b>En <i>edge</i></b>, c'est-à-dire sur l'appareil lui-même : poste de travail, téléphone, capteur, machine</td><td>Ne quittent pas l'appareil</td><td>Fonctionne sans réseau, réponse immédiate, très sobre</td><td>Seuls de petits modèles, puissance limitée</td><td>Dictée hors ligne, tri de photos, détection de pannes sur une machine</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:1rem">Ces solutions se combinent. Un même service peut traiter localement tout ce qui est sensible ou simple, et n'envoyer à un grand modèle externe que les demandes qui le justifient, une fois les informations personnelles retirées.</p>
+
+    <h3>Carte graphique ou processeur ?</h3>
+    <p class="lvl-e">Un modèle, c'est des milliards de multiplications. Une <b>carte graphique</b> (GPU) les fait par milliers en parallèle : elle est indispensable pour entraîner un modèle et très utile pour le faire répondre vite à beaucoup d'utilisateurs. Mais un petit modèle tourne correctement sur le <b>processeur</b> (CPU) d'un ordinateur récent, et les téléphones intègrent désormais des puces dédiées à l'IA (NPU). Pour un usage individuel ou un petit service, une carte graphique n'est pas toujours nécessaire.</p>
+    <p class="lvl-a">Un modèle, c'est des milliards de multiplications. Une <b>carte graphique</b> (GPU) les exécute massivement en parallèle : elle est indispensable pour l'entraînement et pour servir beaucoup d'utilisateurs à la fois. Mais quand un modèle génère du texte pour un seul utilisateur, le facteur limitant n'est souvent pas le calcul : c'est la <b>vitesse de la mémoire</b>. Pour produire chaque token, il faut relire l'ensemble des poids. D'où une règle approximative : <b>tokens par seconde ≈ bande passante mémoire ÷ taille du modèle</b>. Un modèle de 2,5 Go sur un portable dont la mémoire débite 100 Go/s plafonne autour de 40 tokens par seconde, ce qui est confortable. Un modèle de 40 Go sur le même portable tomberait à 2 ou 3 tokens par seconde. Les processeurs récents, les puces à mémoire unifiée et les NPU des téléphones rendent ainsi les petits modèles très utilisables sans carte graphique.</p>
+
+    <h2>2. Ce qui décide de tout : la mémoire</h2>
+    <p>Pour qu'un modèle tourne, ses paramètres doivent tenir en mémoire. Le calcul est simple :</p>
+    <p class="formula">mémoire ≈ nombre de paramètres × octets par paramètre</p>
+    <p>Un paramètre stocké en 16 bits occupe 2 octets. La <b>quantification</b> consiste à le coder sur moins de bits (8, 4, parfois moins) en acceptant une petite perte de précision, souvent à peine mesurable en 8 bits et modérée en 4 bits. Il faut ajouter environ 20 % pour le contexte et le fonctionnement, davantage avec de longs documents. Essayez :</p>
+  </div>
+
+  <section class="demo" id="mem-demo">
+    <div class="demo-head">
+      <h3>Démo : ce modèle tient-il sur ma machine ?</h3>
+      <span class="tag interactive">Interactif</span>
+    </div>
+    <p class="hint" style="min-height:0;margin-top:-.4rem">Choisissez la taille du modèle et sa précision. Les capacités des machines sont des ordres de grandeur : la mémoire réellement disponible pour le modèle, une fois le système et les autres logiciels servis. Les vitesses supposent un modèle classique, dont tous les paramètres travaillent à chaque token ; un mélange d'experts (plus bas) va nettement plus vite à taille égale.</p>
+    <div class="ctrl"><label>Taille du modèle (en milliards de paramètres)</label></div>
+    <div class="seg seg-wrap" id="memsize" role="group" aria-label="Taille du modèle" style="margin-bottom:.8rem"></div>
+    <div class="ctrl"><label>Précision de chaque paramètre</label></div>
+    <div class="seg seg-wrap" id="membits" role="group" aria-label="Précision" style="margin-bottom:1rem"></div>
+    <div class="stats">
+      <div class="stat"><b id="memweights">-</b><span>pour les seuls paramètres</span></div>
+      <div class="stat"><b id="memtotal">-</b><span>avec le contexte et le fonctionnement (+20 %)</span></div>
+    </div>
+    <div class="hwlist" id="memhw" aria-live="polite"></div>
+    <p class="hint" id="memhint" aria-live="polite"></p>
+  </section>
+
+  <div class="prose">
+    <h3>Ce que montre la démo</h3>
+    <ul>
+      <li>Un modèle de 4 milliards de paramètres quantifié en 4 bits occupe environ 2,5 Go : il tient sur un portable, voire sur un téléphone.</li>
+      <li>Un modèle de 70 milliards, même en 4 bits, demande une quarantaine de gigaoctets : plus que la mémoire des cartes graphiques grand public les plus haut de gamme (32 Go).</li>
+      <li>Les modèles les plus puissants comptent plusieurs centaines de milliards, voire plus de mille milliards de paramètres : ils ne tournent que sur des serveurs à plusieurs cartes, dans des centres de données. <b>Acheter une carte plus chère ne change pas cette frontière</b> ; choisir un modèle adapté à la tâche, si.</li>
+    </ul>
+    <p class="lvl-a">Cas particulier, le <b>mélange d'experts</b> (module 05) : un modèle de 120 milliards de paramètres peut n'en activer que 5 milliards pour chaque token. Il calcule vite, comme un petit modèle, mais doit tout de même garder ses 120 milliards de paramètres en mémoire.</p>
+
+    <h2>3. Les petits modèles rendent déjà beaucoup de services</h2>
+    <p>Une devinette publiée sur LinkedIn par Christophe Nicolle résume bien l'idée : un panier de fruits décrits par leur taille, leur poids et leur couleur, et un réseau de neurones sans pré-entraînement ni étiquettes, qui les regroupe pourtant correctement. La réponse, une carte auto-organisatrice<span class="lvl-a"> (que vous pouvez voir apprendre dans la <a href="05-architectures.html#som-demo">démo du module 05</a>)</span>, compte quelques dizaines de neurones et apprend en quelques secondes sur n'importe quel ordinateur. Beaucoup de besoins réels ressemblent davantage à ce panier de fruits qu'à une conversation avec un assistant universel.</p>
+    <p>Quelques tâches qu'un petit modèle, ou même une méthode classique sans réseau géant, fait très bien :</p>
+    <ul>
+      <li><b>Classer</b> : orienter les courriers des usagers d'une collectivité vers le bon service, trier les demandes d'un support client, filtrer le spam.</li>
+      <li><b>Extraire</b> : lire les montants et les dates d'une facture dans une PME, reconnaître le texte d'un document numérisé (OCR).</li>
+      <li><b>Transcrire et traduire</b> : dicter hors ligne, sous-titrer une réunion, traduire un mode d'emploi.</li>
+      <li><b>Chercher</b> : retrouver le bon passage dans une documentation interne grâce aux embeddings et au RAG (module 06).</li>
+      <li><b>Surveiller</b> : détecter une vibration anormale sur une machine industrielle, une consommation électrique inhabituelle, une fraude à la carte bancaire.</li>
+      <li><b>Protéger</b> : repérer et masquer localement les noms, adresses ou numéros d'un document <i>avant</i> qu'il parte vers un service externe. En santé, cette pseudonymisation locale permet par exemple de ne jamais exposer l'identité d'un patient.</li>
+    </ul>
+    <p>Leurs limites sont réelles : un petit modèle connaît moins de choses, raisonne moins bien sur des problèmes longs ou inédits, et invente plus volontiers un fait qu'il ignore. On compense en le spécialisant (fine-tuning léger, module 06), en lui donnant les bons documents (RAG), et en réservant les cas difficiles à un modèle plus grand.</p>
+
+    <div class="callout">
+      <strong>Le bon réflexe : partir de la tâche, pas du modèle</strong>
+      Avant de choisir un modèle, se demander dans l'ordre : faut-il vraiment de l'IA (une règle, un formulaire, une recherche suffiraient-ils) ? Une méthode classique d'apprentissage (module 02) suffit-elle ? Un petit modèle local fait-il le travail, vérifié sur de vrais cas ? Ce n'est qu'ensuite qu'on monte en taille, pour les seuls cas qui le justifient.
+    </div>
+
+    <h2>4. Empiler les leviers</h2>
+    <p>Les techniques d'efficacité ne s'additionnent pas : elles <b>se multiplient</b>. Un modèle dix fois plus petit, quantifié, qui ne traite que les demandes qui lui reviennent, avec un cache pour les questions répétées : chaque levier divise la facture, et les divisions s'enchaînent.</p>
+    <ul class="lvl-e">
+      <li><b>Un modèle plus petit, spécialisé</b> pour la tâche, souvent obtenu par <b>distillation</b> : un grand modèle sert de professeur à un petit (module 06).</li>
+      <li><b>La quantification</b> : des paramètres codés sur moins de bits.</li>
+      <li><b>Le routage en cascade</b> : un petit modèle traite les demandes simples et ne passe la main au grand que lorsqu'il n'est pas sûr de lui.</li>
+      <li><b>Le mélange d'experts</b> : seule une partie du modèle travaille pour chaque mot.</li>
+      <li><b>Le RAG</b> : donner au modèle les quelques passages utiles plutôt que des documents entiers.</li>
+      <li><b>La sobriété d'usage</b> : le mode « réflexion » seulement quand il apporte quelque chose, des réponses courtes, un cache des réponses déjà calculées.</li>
+    </ul>
+    <ul class="lvl-a">
+      <li><b>Distillation</b> : un modèle « élève » apprend à reproduire les sorties d'un modèle « professeur ». DistilBERT (2019) conservait l'essentiel des performances de BERT avec 40 % de paramètres en moins et 60 % de vitesse en plus.</li>
+      <li><b>Quantification</b> : 8 bits, 4 bits, et jusqu'à des modèles entraînés directement avec des poids à trois valeurs (-1, 0, +1), comme BitNet b1.58 (Microsoft, 2025), qui remplacent l'essentiel des multiplications par des additions.</li>
+      <li><b>Élagage</b> : supprimer les connexions ou les blocs qui contribuent peu, puis réentraîner brièvement.</li>
+      <li><b>Mélange d'experts</b> : seuls quelques « experts » sont activés pour chaque token ; le coût de calcul suit les paramètres actifs, pas le total.</li>
+      <li><b>Routage et cascades</b> : l'étude FrugalGPT (Stanford, 2023) montrait qu'une cascade de modèles bien réglée pouvait égaler le meilleur modèle de l'époque en réduisant le coût jusqu'à 98 % sur certaines tâches.</li>
+      <li><b>Décodage spéculatif</b> : un petit modèle propose plusieurs tokens d'avance, le grand les vérifie d'un seul coup ; la réponse est identique, obtenue deux à trois fois plus vite.</li>
+      <li><b>Gestion du contexte</b> : RAG ciblé, cache des calculs d'attention (cache KV) réutilisé entre requêtes, compression de ce cache.</li>
+      <li><b>Sobriété d'usage</b> : le mode « réflexion » peut produire des milliers de tokens invisibles avant la réponse ; le réserver aux problèmes qui en ont besoin est souvent le levier le plus simple.</li>
+    </ul>
+  </div>
+
+  <section class="demo" id="stack-demo">
+    <div class="demo-head">
+      <h3>Démo : divisez la facture de calcul</h3>
+      <span class="tag interactive">Interactif</span>
+    </div>
+    <p class="hint" style="min-height:0;margin-top:-.4rem">Un service fictif reçoit 1 000 demandes par jour (questions, résumés, classement de courriers). Au départ, tout est envoyé à un très grand modèle, mode « réflexion » activé. Cochez les leviers : les facteurs sont des <b>ordres de grandeur illustratifs</b>, à mesurer dans chaque contexte.</p>
+    <div class="toggles" id="stacklist"></div>
+    <div class="stats">
+      <div class="stat"><b id="stackval">100</b><span>énergie consommée, en indice (100 au départ)</span></div>
+      <div class="stat"><b id="stackdiv">÷ 1</b><span>facture divisée par</span></div>
+    </div>
+    <div class="ebar" aria-hidden="true"><i id="stackbar"></i></div>
+    <p class="hint mono" id="stackcalc" style="margin-top:.6rem"></p>
+    <div class="toggles" style="margin-top:.8rem">
+      <label><input type="checkbox" id="stackrebound"> <span><b>Effet rebond</b> : devenu rapide et presque gratuit, le service est utilisé dix fois plus</span></label>
+    </div>
+    <p class="hint" id="stackhint" aria-live="polite"></p>
+  </section>
+
+  <div class="prose">
+    <h3>Ce que montre la démo</h3>
+    <ul>
+      <li>Aucun levier n'est miraculeux, mais trois ou quatre leviers modestes, combinés, divisent la facture par cent ou plus.</li>
+      <li>Chaque levier a un prix : un petit modèle se trompe plus sur les cas difficiles, une quantification trop forte dégrade les réponses. On vérifie toujours la qualité sur un échantillon de vrais cas avant et après.</li>
+      <li>L'<b>effet rebond</b> peut tout annuler : quand un service devient bon marché, on s'en sert davantage. La sobriété, c'est aussi décider de ne pas utiliser l'IA quand elle n'apporte rien.</li>
+    </ul>
+
+    <h2>5. Mesurer l'empreinte</h2>
+    <p>Les ordres de grandeur se précisent, même si les méthodes diffèrent encore d'un acteur à l'autre :</p>
+    <ul>
+      <li>Selon l'Agence internationale de l'énergie, les centres de données ont consommé environ <b>415 TWh</b> d'électricité en 2024, soit 1,5 % de la consommation mondiale ; ce chiffre pourrait plus que doubler d'ici 2030, l'IA étant le premier moteur de cette hausse.</li>
+      <li>Google a estimé en 2025 qu'une requête texte médiane à son assistant consomme environ <b>0,24 Wh</b>, moins que neuf secondes de télévision. Le chiffre est déclaré par l'entreprise, sans vérification indépendante, et ne vaut que pour une courte question.</li>
+      <li>Mistral AI a publié en 2025 une analyse de cycle de vie de son modèle Mistral Large 2, selon une méthode inspirée du référentiel français sur l'IA frugale : environ <b>1,14 g de CO<sub>2</sub>e et 45 mL d'eau</b> pour une réponse de 400 tokens : c'est l'impact de l'utilisation, l'entraînement du modèle étant chiffré à part (environ 20 400 tonnes de CO2e).</li>
+    </ul>
+    <p>Ces chiffres par requête paraissent faibles. Ce qui pèse, c'est leur <b>multiplication</b> : par des milliards de requêtes, par les longs contextes, par le mode « réflexion », par la génération d'images et de vidéos, qui coûtent des dizaines à des milliers de fois plus qu'une courte question.</p>
+    <p class="lvl-a">Pour comparer des modèles, des classements publics mesurent l'énergie consommée sur des tâches identiques : l'<b>AI Energy Score</b> (Hugging Face et partenaires, 2025) attribue une note de une à cinq étoiles, le <b>ML.ENERGY Leaderboard</b> (université du Michigan) mesure l'énergie par réponse. En France, l'AFNOR a publié en 2024 un <b>référentiel général pour l'IA frugale</b> (AFNOR Spec 2314), qui propose une méthode pour mesurer et réduire l'impact d'un service d'IA et pour justifier son usage. L'indicateur qui monte est simple : combien de <b>tokens utiles par joule</b>.</p>
+
+    <h2>6. Ce que prépare la recherche</h2>
+    <p class="lvl-e">L'efficacité énergétique est devenue un axe de recherche majeur. Parmi les pistes : des modèles dont les poids ne prennent que trois valeurs, des architectures qui lisent un long texte sans que le coût explose avec sa longueur, des modèles qui s'arrêtent plus tôt quand la question est facile, des puces inspirées du cerveau qui ne calculent que lorsqu'un signal change, et des petits modèles entraînés sur des données de meilleure qualité, qui rivalisent avec des modèles bien plus gros. Le cerveau humain fonctionne avec une vingtaine de watts : la marge de progrès reste immense.</p>
+    <ul class="lvl-a">
+      <li><b>Moins de bits</b> : modèles ternaires ou binaires entraînés comme tels (BitNet), avec du matériel adapté.</li>
+      <li><b>Au-delà de l'attention</b> : le coût de l'attention croît avec le carré de la longueur du texte. Les modèles à espace d'états (Mamba, 2023) et les architectures hybrides traitent de longues séquences avec un coût linéaire, et retrouvent une idée proche des réseaux récurrents et du reservoir computing du module 05.</li>
+      <li><b>Calcul adaptatif</b> : sortie anticipée quand les premières couches suffisent, mélange de profondeurs, raisonnement dont la longueur s'ajuste à la difficulté.</li>
+      <li><b>Données plutôt que taille</b> : des petits modèles entraînés sur des données soigneusement choisies ou générées rivalisent avec des modèles dix fois plus grands sur certaines tâches.</li>
+      <li><b>Matériel</b> : puces neuromorphiques à impulsions, calcul en mémoire, qui évitent les allers-retours coûteux entre mémoire et processeur.</li>
+    </ul>
+    <p class="lvl-a">Le cerveau humain fonctionne avec une vingtaine de watts : la marge de progrès reste immense, et elle relève autant de l'ingéniosité des architectures que de la puissance du matériel.</p>
+
+    <h2>7. Une responsabilité, pas seulement une contrainte</h2>
+    <p>Choisir la bonne taille de modèle n'est pas qu'une affaire de budget. C'est un engagement de responsabilité sociétale et environnementale (RSE), et il rejoint d'autres exigences : un modèle qui tourne chez soi protège mieux les données, dépend moins d'un fournisseur étranger, et reste accessible aux organisations qui n'ont pas les moyens des plus grands.</p>
+    <ol>
+      <li><b>Partir de la tâche</b> et de la qualité attendue, mesurée sur de vrais cas.</li>
+      <li><b>Essayer d'abord le plus simple</b> : pas d'IA, une méthode classique, un petit modèle local.</li>
+      <li><b>Empiler les leviers</b> : spécialisation, quantification, routage, RAG, cache.</li>
+      <li><b>Réserver les grands modèles</b> aux demandes qui le justifient.</li>
+      <li><b>Mesurer</b> la consommation et l'usage, et surveiller l'effet rebond.</li>
+      <li><b>Demander des comptes aux fournisseurs</b> : énergie par requête, localisation et mix électrique des centres de données, eau, durée de vie du matériel.</li>
+    </ol>
+
+    <details class="deeper">
+      <summary>Pour aller plus loin : références</summary>
+      <ul>
+        <li>Agence internationale de l'énergie, <i>Energy and AI</i> (2025).</li>
+        <li>Google, <i>Measuring the environmental impact of delivering AI at Google Scale</i> (2025).</li>
+        <li>Mistral AI, analyse de cycle de vie de Mistral Large 2 (juillet 2025).</li>
+        <li>AFNOR Spec 2314, <i>Référentiel général pour l'IA frugale</i> (2024).</li>
+        <li>L. Chen, M. Zaharia, J. Zou, <i>FrugalGPT</i> (2023).</li>
+        <li>V. Sanh et al., <i>DistilBERT</i> (2019) ; S. Ma et al., <i>BitNet b1.58</i> (2024, 2025) ; A. Gu et T. Dao, <i>Mamba</i> (2023) ; Y. Leviathan et al., décodage spéculatif (2023).</li>
+        <li>Hugging Face, <i>AI Energy Score</i> ; université du Michigan, <i>ML.ENERGY Leaderboard</i>.</li>
+      </ul>
+    </details>
+  </div>
+
+  <section class="quiz prose" data-module="m9">
+    <h2>Quiz : vérifiez vos acquis</h2>
+
+    <div class="q" data-answer="1">
+      <p>1. Qu'est-ce qui détermine en premier si un modèle peut tourner sur une machine ?</p>
+      <div class="opts">
+        <button class="opt" type="button">La marque du processeur</button>
+        <button class="opt" type="button">La mémoire disponible, comparée au nombre de paramètres multiplié par leur taille en octets</button>
+        <button class="opt" type="button">La vitesse de la connexion internet</button>
+      </div>
+      <div class="explain">Les paramètres doivent tenir en mémoire : environ deux octets par paramètre en 16 bits, un demi-octet en 4 bits, plus le contexte.</div>
+    </div>
+
+    <div class="q" data-answer="2">
+      <p>2. Un modèle de 70 milliards de paramètres, quantifié en 4 bits, tient-il sur une carte graphique de 32 Go ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Oui, largement</button>
+        <button class="opt" type="button">Oui, la quantification résout tout</button>
+        <button class="opt" type="button">Non : il faut environ 35 Go pour les seuls paramètres, plus le contexte</button>
+      </div>
+      <div class="explain">70 milliards × 0,5 octet = 35 Go, auxquels s'ajoute le contexte. Les plus grands modèles, plusieurs centaines de milliards de paramètres, sont encore bien plus loin.</div>
+    </div>
+
+    <div class="q" data-answer="0">
+      <p>3. Pourquoi des leviers d'efficacité modestes peuvent-ils diviser la facture par cent ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Parce que leurs effets se multiplient</button>
+        <button class="opt" type="button">Parce qu'ils suppriment l'entraînement</button>
+        <button class="opt" type="button">Parce qu'ils rendent le modèle plus intelligent</button>
+      </div>
+      <div class="explain">Diviser par 4, puis par 2, puis par 3, puis par 4 revient à diviser par près de 100. C'est l'intérêt de les empiler.</div>
+    </div>
+
+    <div class="q" data-answer="1">
+      <p>4. Qu'est-ce que le routage en cascade ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Envoyer chaque demande à plusieurs modèles et garder la plus longue réponse</button>
+        <button class="opt" type="button">Confier les demandes simples à un petit modèle et ne passer au grand que lorsque c'est nécessaire</button>
+        <button class="opt" type="button">Répartir un modèle sur plusieurs serveurs</button>
+      </div>
+      <div class="explain">La plupart des demandes sont simples. Un petit modèle les traite pour une fraction du coût, et le grand modèle reste disponible pour les cas difficiles.</div>
+    </div>
+
+    <div class="q" data-answer="2">
+      <p>5. Qu'est-ce que l'effet rebond ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Un modèle qui répète la même réponse</button>
+        <button class="opt" type="button">La chaleur renvoyée par les serveurs</button>
+        <button class="opt" type="button">Un usage qui augmente parce que le service est devenu moins cher, au point d'annuler les gains d'efficacité</button>
+      </div>
+      <div class="explain">Les gains par requête ne suffisent pas si le nombre de requêtes explose. Mesurer l'usage et se demander si l'IA est utile fait partie de la sobriété.</div>
+    </div>
+
+    <div class="q lvl-a" data-answer="0">
+      <p>6. Pour un seul utilisateur, qu'est-ce qui limite le plus souvent la vitesse de génération d'un modèle local ?</p>
+      <div class="opts">
+        <button class="opt" type="button">La bande passante de la mémoire, car chaque token demande de relire tous les poids</button>
+        <button class="opt" type="button">La taille de l'écran</button>
+        <button class="opt" type="button">Le nombre de couches d'attention uniquement</button>
+      </div>
+      <div class="explain">Tokens par seconde ≈ bande passante ÷ taille du modèle. Un modèle quatre fois plus petit va donc environ quatre fois plus vite sur la même machine.</div>
+    </div>
+
+    <p class="quiz-result" aria-live="polite"></p>
+  </section>
+
+  <nav class="pager prose">
+    <a href="08-ethique.html">◀ 08-ethique<small>Éthique et réglementation</small></a>
+    <a href="10-organisation.html">10-organisation ▶<small>Déployer l'IA dans l'organisation</small></a>
+  </nav>
+</main>
+
+<footer class="site"><div class="wrap">homelci/comprendre-l-ia<br>Ordres de grandeur pédagogiques : les chiffres réels dépendent du modèle, du matériel et de l'usage.<br>conçu et hébergé par <a href="https://cv.homelci.fr" target="_blank" rel="noopener" title="Olivier Leuci : CV (s'ouvre dans un nouvel onglet)">olivier.leuci</a></div></footer>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/assistant.js"></script>
+<script src="../assets/js/frugalite.js"></script>
+</body>
+</html>

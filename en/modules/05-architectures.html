@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05. The main architectures | Understanding AI</title>
+<meta name="description" content="Convolutional, recurrent and graph networks and Transformers: why each form of data (images, signals, text) called for its own architecture.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Understanding AI">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="05. The main architectures | Understanding AI">
+<meta property="og:description" content="Convolutional, recurrent and graph networks and Transformers: why each form of data (images, signals, text) called for its own architecture.">
+<meta property="og:url" content="https://ai-course.homelci.fr/en/modules/05-architectures.html">
+<meta property="og:image" content="https://ai-course.homelci.fr/assets/img/og-en-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Understanding AI: ten modules to see how AI really works, by doing rather than reading.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="fr" href="https://ai-course.homelci.fr/modules/05-architectures.html">
+<link rel="alternate" hreflang="en" href="https://ai-course.homelci.fr/en/modules/05-architectures.html">
+<link rel="alternate" hreflang="x-default" href="https://ai-course.homelci.fr/modules/05-architectures.html">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/level.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <div class="brandbox"><a class="brand-mark" href="https://cv.homelci.fr" target="_blank" rel="noopener" aria-label="Olivier Leuci: CV (opens in a new tab)" title="Olivier Leuci: CV (opens in a new tab)">OL<span>_</span></a><a class="brand" href="../" aria-label="Understanding AI, course home"><span class="name">understanding-ai</span><span class="home" aria-hidden="true">~</span></a></div>
+    <div class="crumb"><a href="../#parcours">/ modules</a> / <b>05-architectures</b></div>
+    <div class="tools"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow"><span class="ps">$</span> module 05 / <span class="lvl-e">20</span><span class="lvl-a">60</span> minutes</div>
+    <h1>The main architectures<span class="cur few" aria-hidden="true">_</span></h1>
+    <div class="cli" role="img" aria-label="Command: ls architectures/. Output: three folders: cnn, rnn, transformer."><div aria-hidden="true"><span class="ps">$</span> <span class="cmd" style="--n:17">ls architectures/</span></div><div class="out" aria-hidden="true"><span class="v">cnn/</span>  <span class="v">rnn/</span>  <span class="v">transformer/</span></div></div>
+    <p class="lede">The network in module 04 connects each neuron to all those in the next layer. That works for two indicators, but not for an X-ray with several million pixels, an electrocardiogram or a thousand-word text. Researchers have therefore designed <b>architectures</b>: ways of wiring neurons that suit the shape of the data.</p>
+  </section>
+
+  <div class="prose">
+    <h2 style="margin-top:0">An architecture for each shape of data</h2>
+    <p>The same building block (the neuron) and the same learning method (gradient descent) are used everywhere. What changes is how the neurons are connected. It reflects what we know about the structure of the data:</p>
+    <ul>
+      <li>an <b>image</b> is a grid: a pixel is linked to its neighbours, hence <b>convolutional networks (CNNs)</b>;</li>
+      <li>a <b>signal</b> or a <b>text</b> is a sequence: order matters, hence <b>recurrent networks (RNNs)</b>;</li>
+      <li>a <b>molecule</b>, a <b>social network</b>, a transport network or a <b>care network</b> is a graph: elements linked in an irregular way, hence <b>graph neural networks (GNNs)</b>;</li>
+      <li>and a more general architecture, which lets each element decide which others to pay attention to: <b>Transformers</b>.</li>
+    </ul>
+    <p class="lvl-a">Another family does not try to predict a known answer, but to <b>organise unlabelled data on its own</b>: these are <b>self-organising networks</b> (Kohonen maps, neural gases), presented in section 5.</p>
+  </div>
+
+  <!-- ============ CNN ============ -->
+  <div class="prose">
+    <h2>1. Convolutional networks (CNNs): seeing</h2>
+    <p class="lvl-e">To spot a shape in an image, there is no need to look at the whole image at once: an outline, a texture, a corner can be spotted <b>locally</b>. A CNN moves a small magnifying glass, called a <b>filter</b>, over the image; it reacts to a specific pattern: a vertical edge, an outline, a blurry area. The same magnifying glass is used over the whole image, which is very economical. This sweep of the magnifying glass is called <b>convolution</b>.</p>
+    <p class="lvl-a">To recognise a shape in an image, there is no need to look at all the pixels at once: an outline, a texture, a corner can be spotted <b>locally</b>. A CNN slides a small 3 × 3 pixel magnifying glass, called a <b>filter</b> (or kernel), over the image. At each position, it multiplies the pixels by the filter's 9 weights and adds them up: this is <b>convolution</b>. The same filter is reused over the whole image, which saves an enormous number of parameters.</p>
+  </div>
+
+  <section class="demo" id="cnn-demo">
+    <div class="demo-head">
+      <h3>Demo: run a filter over an image</h3>
+      <span class="tag interactive">Interactive</span>
+    </div>
+    <p class="hint lvl-e" style="min-height:0;margin-top:-.4rem"><b>Draw</b> in the left-hand image (or choose an example), then choose a filter: the right-hand image shows what it brings out.</p>
+    <p class="hint lvl-a" style="min-height:0;margin-top:-.4rem"><b>Draw</b> in the left-hand image, choose a filter, then <b>hover</b> over an image to see the calculation at that spot.</p>
+    <div class="cnn-grid">
+      <div>
+        <div class="cnn-label">Input image</div>
+        <canvas class="plot" id="cnnin" width="320" height="320" aria-label="Input image, which you can draw on"></canvas>
+        <div class="btn-row" style="margin-top:.6rem">
+          <button class="btn ghost" type="button" id="cnnshapes">Shapes</button>
+          <button class="btn ghost" type="button" id="cnnscan">Pseudo X-ray</button>
+          <button class="btn ghost" type="button" id="cnnclear">Clear</button>
+        </div>
+      </div>
+      <div class="cnn-mid">
+        <div class="cnn-label">3 × 3 filter</div>
+        <div class="seg seg-wrap" id="cnnkernel">
+          <button type="button" data-k="vert" aria-pressed="true">Vertical edges</button>
+          <button type="button" data-k="horiz">Horizontal edges</button>
+          <button type="button" data-k="edges">All outlines</button>
+          <button type="button" data-k="blur">Blur</button>
+          <button type="button" data-k="sharp">Sharpen</button>
+        </div>
+        <div class="kernel" id="kernelview" aria-label="Filter weights"></div>
+        <div class="cnn-calc lvl-a" id="cnncalc" aria-live="polite"></div>
+      </div>
+      <div>
+        <div class="cnn-label">Map produced by the filter</div>
+        <canvas class="plot" id="cnnout" width="320" height="320" aria-label="Result of the convolution"></canvas>
+        <p class="hint" id="cnnhint" style="margin-top:.6rem"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="prose">
+    <h3>From convolution to recognition</h3>
+    <p class="lvl-e">In a real CNN, <b>nobody chooses the filters</b>: the network learns them by itself, from examples. And it rediscovers on its own edge detectors like those in the demo. The following tiers assemble these edges into shapes (corners, curves, textures), then into more and more meaningful elements (a rib, a nodule, a lesion). Like an eye that would go from strokes to objects.</p>
+    <p class="lvl-a">In a real CNN, <b>nobody chooses the filters</b>: they are weights like any others, learned by gradient descent. And it turns out that the first layers learn on their own edge detectors very close to those in the demo. The following layers combine these edges into patterns (corners, textures, curves), then into more and more abstract elements (a rib, a nodule, a lesion). Between layers, a <b>pooling</b> operation shrinks the image so that the next filters “see” an ever larger area.</p>
+    <div class="callout">
+      <strong>Where are they found?</strong>
+      Wherever there are images: quality control on production lines, address reading by postal services, road sign recognition by cars, satellite image analysis for agriculture or forest monitoring, unlocking a phone with your face. In healthcare, they underpin most medical image analysis tools: lung nodule detection, diabetic retinopathy (the IDx-DR from module 01), dermatology, digital pathology, mammography.
+    </div>
+    <p>In image analysis, there are three tasks: <b>classifying</b> a whole image (“compliant part or not”, “retinopathy or not”), <b>detecting</b> and locating objects (boxing a pedestrian, a nodule), and <b>segmenting</b>, that is, outlining a contour precisely, pixel by pixel: the fields in a satellite image, or an organ to be protected before radiotherapy. For segmentation, the reference architecture is called <b>U-Net</b> (2015): <span class="lvl-e">it first summarises the image by going down the tiers, then climbs back up to an image of the same size where each pixel receives its label.</span><span class="lvl-a">a descending branch summarises the image like a classic CNN, an ascending branch rebuilds a map of the same size, and direct links between the two branches preserve fine details.</span></p>
+    <p class="lvl-a">Another decisive advance from 2015: <b>residual connections</b> (ResNet). Each block adds its contribution to its input instead of replacing it, which lets the error travel back without vanishing during backpropagation (module 04). Networks with more than a hundred layers can thus be trained, and these shortcuts are now found in almost every architecture, Transformers included.</p>
+  </div>
+
+  <!-- ============ RNN ============ -->
+  <div class="prose">
+    <h2>2. Recurrent networks (RNNs): remembering</h2>
+    <p class="lvl-e">An electrocardiogram, a vital signs curve or a sentence is read <b>in order</b>: the meaning of an element depends on what comes before. A recurrent network reads the sequence element by element, as you read a sentence, and keeps a <b>memory</b> of what it has already read, which it updates at each step.</p>
+    <p class="lvl-a">An electrocardiogram, a vital signs curve or a sentence is read <b>in order</b>, and the meaning of an element depends on what comes before. A recurrent network reads the sequence element by element and maintains a <b>memory</b> (a “hidden state”) that it updates at each step and passes on to the next.</p>
+    <svg viewBox="0 0 700 170" role="img" aria-label="Diagram of a recurrent network unrolled over time: at each step, the same block reads an element and passes its memory on to the next step" style="width:100%;height:auto;margin:.5rem 0 1rem">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#17233b"/></marker></defs>
+      <g font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">
+        <g><rect x="40" y="55" width="100" height="56" rx="10" fill="#17233b"/><text x="90" y="88" fill="#fff" font-weight="600">memory</text>
+           <text x="90" y="160" fill="#4a5670">“The”</text><line x1="90" y1="140" x2="90" y2="114" stroke="#17233b" stroke-width="2" marker-end="url(#ar)"/></g>
+        <g><rect x="210" y="55" width="100" height="56" rx="10" fill="#17233b"/><text x="260" y="88" fill="#fff" font-weight="600">memory</text>
+           <text x="260" y="160" fill="#4a5670">“patient”</text><line x1="260" y1="140" x2="260" y2="114" stroke="#17233b" stroke-width="2" marker-end="url(#ar)"/></g>
+        <g><rect x="380" y="55" width="100" height="56" rx="10" fill="#17233b"/><text x="430" y="88" fill="#fff" font-weight="600">memory</text>
+           <text x="430" y="160" fill="#4a5670">“keeps”</text><line x1="430" y1="140" x2="430" y2="114" stroke="#17233b" stroke-width="2" marker-end="url(#ar)"/></g>
+        <g><rect x="550" y="55" width="100" height="56" rx="10" fill="#0f7c78"/><text x="600" y="88" fill="#fff" font-weight="600">memory</text>
+           <text x="600" y="160" fill="#4a5670">“coughing”</text><line x1="600" y1="140" x2="600" y2="114" stroke="#17233b" stroke-width="2" marker-end="url(#ar)"/>
+           <line x1="600" y1="52" x2="600" y2="24" stroke="#0f7c78" stroke-width="2" marker-end="url(#ar)"/><text x="600" y="16" fill="#0f7c78" font-weight="600">output</text></g>
+        <line x1="140" y1="83" x2="206" y2="83" stroke="#d9663f" stroke-width="3" marker-end="url(#ar)"/>
+        <line x1="310" y1="83" x2="376" y2="83" stroke="#d9663f" stroke-width="3" marker-end="url(#ar)"/>
+        <line x1="480" y1="83" x2="546" y2="83" stroke="#d9663f" stroke-width="3" marker-end="url(#ar)"/>
+      </g>
+    </svg>
+    <p class="lvl-e">Two flaws limited these networks. Their memory <b>fades</b>: by the end of the sentence, the beginning is forgotten (improved versions, LSTMs, partly fixed this problem). And they <b>have to read in order</b>, one element after another: it is impossible to spread the work over thousands of processors in parallel. It is this second flaw that Transformers removed.</p>
+    <p class="lvl-a">Two flaws limited RNNs. First, memory <b>fades</b> over the steps: by the end of the sentence, the beginning is forgotten. <b>LSTMs</b> (1997) partly solved this problem by adding “gates” that decide what to keep and what to forget. Second, reading is <b>necessarily sequential</b>: word 100 cannot be processed before word 99, so GPUs cannot be fully exploited. It is this second flaw that Transformers removed.</p>
+    <p><i>Uses</i>: forecasting electricity consumption or sales, detecting faults from a machine's vibrations, and for a long time speech recognition and machine translation. In healthcare: signal analysis (ECG, EEG), prediction from series of measurements in intensive care.</p>
+
+    <h3 class="lvl-a">A frugal variant: <i>reservoir computing</i></h3>
+    <p class="lvl-a">Training a recurrent network is difficult and costly. In the early 2000s, two teams (Herbert Jaeger with <i>echo state networks</i>, Wolfgang Maass with <i>liquid state machines</i>) proposed a radical idea: <b>do not train the recurrent network at all</b>. You create a “reservoir” of randomly connected neurons that is never touched again. The signal passes through it and leaves echoes, a bit like a stone thrown into water. Each neuron reacts differently to the recent history of the signal. All that is then needed is to learn a simple <b>output layer</b>, which reads the state of the reservoir: it is a linear regression, computed in a fraction of a second.</p>
+  </div>
+
+  <section class="demo lvl-a" id="rc-demo">
+    <div class="demo-head">
+      <h3>Demo: a random reservoir predicts a pressure curve</h3>
+      <span class="tag interactive">Interactive</span>
+    </div>
+    <p class="hint" style="min-height:0;margin-top:-.4rem">A <b>fictitious</b> blood pressure curve passes through the reservoir. The output layer learns to predict the future value on the first 36 seconds; it is then tested on the rest of the signal, which it has never seen.</p>
+    <div class="demo-grid">
+      <div>
+        <canvas id="rcplot" width="560" height="330" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:var(--paper)" aria-label="Activity of a few reservoir neurons, and comparison between the real signal and the prediction"></canvas>
+        <div class="legend" style="margin-top:.6rem">
+          <span><i style="background:var(--viz-ink)"></i>Real signal</span>
+          <span><i style="background:var(--viz-pos)"></i>Prediction</span>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="ctrl"><label for="rcn">Neurons in the reservoir <output id="rcnv"></output></label><input type="range" id="rcn" min="10" max="200" step="10" value="100"></div>
+        <div class="ctrl"><label for="rch">Predict ahead by <output id="rchv"></output></label><input type="range" id="rch" min="1" max="15" step="1" value="10"></div>
+        <div class="btn-row"><button class="btn ghost" type="button" id="rcnew">↻ Draw another random reservoir</button></div>
+        <div class="stats" style="grid-template-columns:1fr">
+          <div class="stat"><b id="rcr2">-</b><span>of the signal's variation correctly predicted (test period)</span></div>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="rcfixed">-</b><span>weights drawn at random, never trained</span></div>
+          <div class="stat"><b id="rctrained">-</b><span>weights learned (the output only)</span></div>
+        </div>
+        <p class="hint" id="rchint" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="prose lvl-a">
+    <p>Reservoir computing is less powerful than large networks trained end to end, but it learns <b>fast</b>, with <b>little data</b> and <b>little energy</b>. It therefore interests embedded devices (industrial sensors, connected objects, wearable health devices) and new kinds of computers: the “reservoir” can be an electronic circuit, an optical device, or even a physical material, as long as it reacts richly to the signal.</p>
+    <details class="deeper">
+      <summary>Going further: why can a random network be of any use?</summary>
+      <p>The state of the reservoir is a non-linear transformation of the whole recent history of the input. With enough varied neurons, this transformation contains “by chance” the necessary ingredients, and a well-chosen linear combination is enough to extract the prediction from it. One condition: the reservoir must gradually forget the distant past (the “echo” property), which is achieved by setting the strength of the internal connections (their <i>spectral radius</i>, usually set around 1; here 1.1, which stays stable thanks to the leak rate that damps the dynamics and to the saturation of the neurons). Too weak, and the reservoir forgets immediately; too strong, and it becomes chaotic.</p>
+      <p>In the demo, increasing the size of the reservoir improves the prediction, and aiming further ahead degrades it: a reservoir's memory is limited. Drawing another random reservoir changes the result a little, but not the order of magnitude.</p>
+    </details>
+  </div>
+
+  <!-- ============ GNN ============ -->
+  <div class="prose">
+    <h2>3. Graph neural networks (GNNs): connecting</h2>
+    <p class="lvl-e">A lot of data is neither images nor sequences, but <b>networks of linked elements</b>, called <b>graphs</b>: the atoms of a molecule, the people in a social network, the stations of a rail network, the facilities between which patients move. Each element can have one neighbour or fifty.</p>
+    <p class="lvl-e">A graph neural network works by <b>passing messages</b>: at each step, each element collects information from its direct neighbours. After one step, it knows its neighbours; after two, its neighbours' neighbours, and so on, like information spreading step by step.</p>
+    <p class="lvl-a">A lot of data is neither grids nor sequences, but <b>graphs</b>: elements (the <i>nodes</i>) linked by connections (the <i>edges</i>). A molecule is a graph of atoms. A social network, transfers between bank accounts, a power grid, patients' journeys between facilities are also graphs. Their shape is irregular: a node can have one neighbour or fifty.</p>
+    <p class="lvl-a">A GNN works by <b>passing messages</b>: at each layer, each node collects information from its direct neighbours and updates its own state. After one layer, a node knows its neighbours; after two layers, its neighbours' neighbours; and so on.</p>
+  </div>
+
+  <section class="demo" id="gnn-demo">
+    <div class="demo-head">
+      <h3>Demo: information flows through a care network</h3>
+      <span class="tag interactive">Interactive</span>
+    </div>
+    <p class="hint" style="min-height:0;margin-top:-.4rem">A fictitious area: the links represent the usual transfers of patients. <b>Click a facility</b> to place a signal there (for example an infection outbreak), then apply the GNN layers one by one.</p>
+    <div class="demo-grid">
+      <div>
+        <svg id="gnnsvg" viewBox="0 0 560 440" class="gnn-svg" role="img" aria-label="Graph of fictitious facilities and spread of the signal"></svg>
+      </div>
+      <div class="controls">
+        <div class="stats">
+          <div class="stat"><b id="gnnlayers">0</b><span>GNN layers applied</span></div>
+          <div class="stat"><b id="gnnreach">1</b><span>facilities reached by the signal</span></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" type="button" id="gnnstep">+ 1 layer</button>
+          <button class="btn ghost" type="button" id="gnnreset">↺ Reset</button>
+        </div>
+        <p class="hint" id="gnnhint" aria-live="polite"></p>
+        <details class="deeper" style="margin:0">
+          <summary>The rule used here</summary>
+          <p>At each layer, each facility takes as its new value half of its own plus half of its neighbours' average. In a real GNN, this mix is weighted by <b>learned weights</b>, and each node carries not a single value but a vector of features (size, activity, specialities).</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="prose">
+    <div class="callout">
+      <strong>Where are they found?</strong>
+      Detecting fraud rings among bank transfers, recommending products or content, forecasting road traffic, optimising a power grid. In healthcare and chemistry: predicting the properties of candidate molecules and drug discovery, detecting drug interactions, analysing care pathways or the spread of resistant bacteria between facilities. AlphaFold (module 01) also relies on graph-like reasoning between the amino acids of a protein.
+    </div>
+  </div>
+
+  <!-- ============ TRANSFORMERS ============ -->
+  <div class="prose">
+    <h2>4. Transformers: paying attention</h2>
+    <p>In 2017, Transformers asked a simple question: what if, instead of reading in order, each word could <b>look directly at all the others</b> and decide which ones matter to it? This is the <b>attention</b> mechanism. To understand “she” in a sentence, the model looks for the noun it refers to, whether that noun is just before or thirty words earlier.</p>
+    <p class="lvl-e">Two decisive advantages: within the text it can read, nothing fades with distance, and all the words are processed <b>at the same time</b>, which makes it possible to spread the computation over graphics cards (GPUs). This is what made it possible to train gigantic models on enormous amounts of text.</p>
+    <p class="lvl-a">Two decisive advantages: within the context window, nothing fades with distance, and all the words are processed <b>at the same time</b>, which makes full use of GPUs. This is what made it possible to train gigantic models on enormous amounts of text.</p>
+    <p class="lvl-a">The downside of this simultaneous processing: attention alone ignores word order (“the dog bites the man” and “the man bites the dog” would look identical to it). So each word is given information about its position in the sentence, the <b>positional encoding</b>.</p>
+  </div>
+
+  <section class="demo" id="att-demo">
+    <div class="demo-head">
+      <h3>Demo: what does each word pay attention to?</h3>
+      <span class="tag interactive">Interactive</span>
+    </div>
+    <p class="hint" style="min-height:0;margin-top:-.4rem"><b>Click a word</b>: the colour intensity of the other words shows the attention it pays to them. <b>Illustrative</b> weights, chosen by hand for the example.</p>
+    <div class="seg seg-wrap" id="attsent" style="margin-bottom:1rem">
+      <button type="button" data-s="0" aria-pressed="true">The pronoun “she”</button>
+      <button type="button" data-s="1">“It”: the X-ray or the shadow?</button>
+      <button type="button" data-s="2">Two pronouns</button>
+    </div>
+    <div class="tokens" id="atttokens"></div>
+    <p class="hint" id="atthint" aria-live="polite" style="margin-top:1rem"></p>
+  </section>
+
+  <div class="prose">
+    <p class="lvl-e">In a real Transformer, these links are not chosen by hand: the model learns by itself what to pay attention to, and does so in several ways at once (some seem to follow pronouns, others grammar, but their roles are rarely so clear-cut). <a href="06-llm.html">Module 06</a> shows how this architecture becomes a large language model. It is not limited to text: it is also applied to images, sound, DNA or patient records.</p>
+    <p class="lvl-a">A real Transformer does not compute a single attention but dozens in parallel (the “heads”). Some seem to specialise (following pronouns, syntax), but most play diffuse roles that are hard to interpret. It then stacks dozens of layers. The attention weights are not written by hand: they <b>derive from parameters learned</b> by gradient descent. <a href="06-llm.html">Module 06</a> shows how this architecture becomes a large language model.</p>
+    <p class="lvl-a">Transformers are not limited to text: cut into small squares, an image becomes a sequence of “visual words” (<i>Vision Transformers</i>), and the same principle is applied to sound, DNA sequences or patient records.</p>
+
+    <details class="deeper">
+      <summary>Going further: how attention is computed</summary>
+      <p>Each word is represented by a vector (its <i>embedding</i>, see module 06). The model derives three vectors from it by multiplying with learned matrices: a <b>query</b> Q (“what I am looking for”), a <b>key</b> K (“what I offer”) and a <b>value</b> V (“what I pass on”). The attention of word i to word j is the dot product of i's query and j's key, normalised so that the weights add up to 100%:</p>
+      <p class="formula">Attention(Q, K, V) = softmax(Q·Kᵀ / √d) · V</p>
+      <p>The new representation of each word is the average of the values of all the words (itself included), weighted by these attention weights. In a model that generates text, a word can only look at those that precede it (“causal” attention). The cost of this computation grows with the square of the text length, hence the notion of a maximum “context window” for LLMs.</p>
+    </details>
+
+  </div>
+
+  <section class="demo lvl-a" id="attcalc-demo">
+    <div class="demo-head">
+      <h3>Demo: computing attention, step by step</h3>
+      <span class="tag interactive">Interactive</span>
+    </div>
+    <p class="hint" style="min-height:0;margin-top:-.4rem">A five-word sentence, with 4-dimensional vectors <b>chosen by hand</b> for the example (in a real model, they are computed from learned parameters, and in much higher dimensions). Choose the word that “asks the question”.</p>
+    <div class="seg seg-wrap" id="acword" style="margin-bottom:1rem"></div>
+    <div class="table-wrap">
+      <table class="recap ac-table">
+        <thead><tr><th>Word j</th><th>Key K<sub>j</sub></th><th>Q·K<sub>j</sub></th><th>÷ √d</th><th>Attention weight (softmax)</th></tr></thead>
+        <tbody id="acbody"></tbody>
+      </table>
+    </div>
+    <div class="btn-row" style="margin-top:.8rem;align-items:center">
+      <label class="ac-toggle"><input type="checkbox" id="acscale" checked> <span>Divide the scores by √d (here √4 = 2)</span></label>
+    </div>
+    <p class="hint" id="achint" aria-live="polite"></p>
+  </section>
+
+  <div class="prose lvl-a">
+    <h2>5. Networks that organise themselves: SOM and GNG</h2>
+    <p>CNNs, RNNs, GNNs and Transformers learn by gradient descent, correcting an error relative to an expected answer (reservoir computing, for its part, settles for a regression on its output). There is another, older family that learns <b>without an expected answer and without labels</b>: it is shown examples, and its neurons spread themselves over the data. This is <b>competitive learning</b>: for each example, the neurons “compete” for it, the closest one wins and moves towards it.</p>
+    <ul>
+      <li>Teuvo Kohonen's <b>self-organising map</b> (SOM, 1982) arranges its neurons on a grid. The winner pulls its neighbours on the grid along with it, so that neighbouring neurons end up representing similar data. The result is a <b>two-dimensional map</b> of data that has many more dimensions: a tool for visualisation and exploration.</li>
+      <li>Bernd Fritzke's <b>growing neural gas</b> (GNG, 1995) has no grid: it starts with two neurons, <b>adds</b> more where the data is poorly represented, creates links between neurons that win together and removes those that are no longer used. The network hugs the shape of the data and splits into pieces, as many groups found without their number being set.</li>
+    </ul>
+    <p>A point that often comes up: these networks really do <b>learn</b>, their weights change with each example. What they lack are labels, and prior training on other data.</p>
+  </div>
+
+  <section class="demo lvl-a" id="som-demo">
+    <div class="demo-head">
+      <h3>Demo: a basket of fruit sorted without labels</h3>
+      <span class="tag interactive">Interactive</span>
+    </div>
+    <p class="hint" style="min-height:0;margin-top:-.4rem">240 <b>fictitious</b> fruits, described by their diameter, weight and colour. The network does not know their names. The chart only shows 2 of the 3 features: apples and oranges overlap on it, but their colour sets them apart.</p>
+    <div class="demo-grid">
+      <div>
+        <canvas class="plot" id="sominplot" width="440" height="440" aria-label="Fruits by diameter and weight, and position of the network's neurons"></canvas>
+      </div>
+      <div class="controls">
+        <div class="seg" id="somalgo">
+          <button type="button" data-a="som" aria-pressed="true">Kohonen map (SOM)</button>
+          <button type="button" data-a="gng">Neural gas (GNG)</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn" type="button" id="somplay">▶ Learn</button>
+          <button class="btn ghost" type="button" id="somstep">+500 fruits</button>
+          <button class="btn ghost" type="button" id="somreset">↺ Start again</button>
+        </div>
+        <button class="btn ghost" type="button" id="somreveal">Reveal the real fruits</button>
+        <div class="stats" style="grid-template-columns:1fr 1fr 1fr">
+          <div class="stat"><b id="somseen">0</b><span>fruits shown</span></div>
+          <div class="stat"><b id="somneurons">-</b><span>neurons</span></div>
+          <div class="stat"><b id="somthird">-</b><span id="somthirdlbl"></span></div>
+        </div>
+        <div id="sommapwrap">
+          <div style="font-size:.85rem;font-weight:600;margin-bottom:.35rem">The map: 8 × 8 neurons, coloured by the colour they represent</div>
+          <canvas id="sommap" width="240" height="240" style="width:100%;max-width:240px;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:var(--paper)" aria-label="Kohonen map: each square is a neuron, the thick lines mark the boundaries between groups"></canvas>
+        </div>
+        <div id="gnglist" class="grplist" hidden></div>
+        <p class="hint" id="somhint" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="prose lvl-a">
+    <p>Compare with the k-means in <a href="02-donnees.html">module 02</a>: they too group unlabelled data, but they have to be told how many groups to look for. The SOM adds a readable map of similarities, the GNG finds the number of groups and their shape by itself, even when irregular.</p>
+    <p><i>Uses</i>: segmenting a customer base, visualising data with many variables, monitoring a machine by spotting measurements that resemble no known state. In healthcare: exploring a cohort to bring out patient profiles, identifying subtypes of a disease from biomarkers, visualising gene expression data, detecting atypical measurements from sensors. As always in unsupervised learning, the groups found are <b>hypotheses</b> to be interpreted and validated by experts, not diagnoses.</p>
+    <details class="deeper">
+      <summary>Going further: the learning rules</summary>
+      <p><b>SOM</b>: for an example x, the winning neuron b (the closest) is found. Each neuron i moves towards x by a fraction η × h(i, b), where h is a bell curve centred on b <i>in the grid</i> (not in the data space):</p>
+      <p class="formula">wᵢ ← wᵢ + η · exp(−d²grid(i, b) / 2σ²) · (x − wᵢ)</p>
+      <p>The rate η and the width σ decrease as learning proceeds: the map first unfolds roughly, then adjusts locally. On the map, the distance between neighbouring neurons (thick lines in the demo) forms what is called the <i>U-matrix</i>, which reveals the boundaries between groups.</p>
+      <p><b>GNG</b>: for each example, the winner and the second closest are linked; the winner moves strongly towards the example, its neighbours weakly; links age and disappear if they are not refreshed. Every λ examples (here 100), a neuron is inserted between the neuron that accumulates the most error and its worst neighbour. In the demo, the network is limited to 40 neurons.</p>
+    </details>
+  </div>
+
+  <div class="prose">
+    <h2>And also: generative architectures</h2>
+    <p class="lvl-e">The previous architectures <i>analyse</i> data. Others learn to <b>produce</b> it: images, sounds, texts. Generators of images from a sentence are among them. In healthcare, they are used for example to create synthetic medical images that help research without exposing real patients, provided they are checked for fidelity. Some of these models are also used to spot the unusual: what they struggle to reproduce is probably abnormal.</p>
+    <p class="lvl-a">The previous architectures <i>analyse</i> data. Others learn to <b>produce</b> it:</p>
+    <ul class="lvl-a">
+      <li><b>autoencoders</b> compress a piece of data into a small summary and then rebuild it. They are used in particular to detect anomalies: what is poorly rebuilt is unusual;</li>
+      <li><b>GANs</b> (2014) pit a forger against an expert who improve together;</li>
+      <li><b>diffusion models</b> learn to gradually remove noise from an image. They are the ones that generate images from text. In healthcare, they are used to create synthetic medical images for research, with precautions about their fidelity.</li>
+    </ul>
+
+    <p class="lvl-note lvl-e">The In depth level also presents other families: <i>reservoir computing</i> (a random network that is hardly trained at all), networks that organise themselves (Kohonen maps, neural gases), and recent research directions.</p>
+
+    <div class="lvl-a">
+    <h2>And also: lesser-known families, and recent directions</h2>
+    <p>The landscape is not limited to the main architectures. A few families worth knowing, from oldest to most recent:</p>
+    <ul>
+      <li><b>Hopfield networks and Boltzmann machines</b> (1982, 1985) <span class="tag">Foundational</span>: <b>associative memories</b>, able to recover a complete memory from a fragment or a noisy version. Inspired by physics, they earned John Hopfield and Geoffrey Hinton the 2024 Nobel Prize in Physics. Recent work has even shown a mathematical kinship between Transformer attention and modern versions of Hopfield networks.</li>
+      <li><b>Self-supervised learning and foundation models</b> <span class="tag">In use</span>: rather than labelling millions of examples, the model is made to learn a task it can check by itself (guessing a masked part of an image, the next word of a text). This is how LLMs are pre-trained, and more and more <b>foundation models</b> in medical imaging or pathology, which are then specialised with few labelled examples. The most recent ones are <b>multimodal</b>: a single model reads images, text, or even signals.</li>
+      <li><b>Mixture of experts</b> <span class="tag">In use</span>: a large model split into “experts”, only a few of which work for each token; many recent large LLMs use it (module 06).</li>
+      <li><b>State space models</b> (for example Mamba, 2023) <span class="tag">Emerging</span>: a return of the recurrent idea, redesigned to train in parallel. Their cost grows only in proportion to the length of the sequence, whereas attention grows with its square: a promising route for very long sequences (genome, recordings lasting several hours). Some recent models combine them with attention.</li>
+      <li><b>Physics-informed networks</b> and neural differential equations <span class="tag">Emerging</span>: the network learns while respecting known laws (blood flow, diffusion of a drug in the body). It needs less data, and its predictions remain physically consistent.</li>
+      <li><b>Spiking networks and neuromorphic chips</b> <span class="tag">Research</span>: neurons that communicate, like biological neurons, through brief pulses, and only compute when something happens. On dedicated chips, they consume very little: a promising route for implants and wearable sensors. Reservoir computing also finds natural ground there.</li>
+      <li><b>Kolmogorov-Arnold networks</b> (KAN, 2024) <span class="tag">Research</span>: instead of fixed activation functions in the neurons, they learn a function on each connection. The promise: more compact and more readable models; their practical value is still debated.</li>
+    </ul>
+    </div>
+
+    <h2>Summary</h2>
+    <div class="table-wrap">
+      <table class="recap">
+        <thead><tr><th>Shape of the data</th><th>Architecture</th><th>Key idea</th><th>Examples of use</th></tr></thead>
+        <tbody>
+          <tr><td>Table of a few variables</td><td>Dense network (module 04)</td><td>Each neuron sees everything</td><td>Risk score, consumption forecast</td></tr>
+          <tr><td>Image (grid)</td><td>CNN, U-Net to segment</td><td>Local filters reused everywhere</td><td>Quality control, satellite images, radiology, contouring in radiotherapy</td></tr>
+          <tr><td>Sequence</td><td>RNN / LSTM</td><td>Memory passed on step by step</td><td>Sales forecasting, machine vibrations, ECG</td></tr>
+          <tr><td>Graph</td><td>GNN</td><td>Messages passed between neighbours</td><td>Bank fraud, traffic, molecules, care pathways</td></tr>
+          <tr><td>Text, and almost everything</td><td>Transformer</td><td>Attention of each element to all the others</td><td>LLMs, translation, reports, recent imaging</td></tr>
+          <tr class="lvl-a"><td>Signal, with little data or compute</td><td>Reservoir computing</td><td>Frozen random reservoir, only the output is learned</td><td>Sensors, embedded devices</td></tr>
+          <tr class="lvl-a"><td>Unlabelled data</td><td>SOM, GNG</td><td>Competing neurons that spread over the data</td><td>Customer segments, patient profiles</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <section class="quiz prose" data-module="m5">
+    <h2>Quiz: check what you have learned</h2>
+
+    <div class="q" data-answer="1">
+      <p>1. What is the principle of a convolution layer?</p>
+      <div class="opts">
+        <button class="opt" type="button">Connecting each pixel to all the neurons of the next layer</button>
+        <button class="opt" type="button">Sliding a small filter over the whole image to spot local patterns</button>
+        <button class="opt" type="button">Reading the image line by line while keeping a memory</button>
+      </div>
+      <div class="explain">The same small filter is applied at each position: it detects a local pattern (an edge, a texture) wherever it is in the image.</div>
+    </div>
+
+    <div class="q" data-answer="2">
+      <p>2. In a real CNN, who chooses the values of the filters?</p>
+      <div class="opts">
+        <button class="opt" type="button">Image processing experts</button>
+        <button class="opt" type="button">Radiologists</button>
+        <button class="opt" type="button">Nobody: they are weights learned by gradient descent</button>
+      </div>
+      <div class="explain">Filters are parameters like any others. The first layers actually end up learning edge detectors.</div>
+    </div>
+
+    <div class="q" data-answer="0">
+      <p>3. After 3 layers of a GNN, from which nodes has a facility received information?</p>
+      <div class="opts">
+        <button class="opt" type="button">From those 3 links away or fewer</button>
+        <button class="opt" type="button">From all the nodes in the graph</button>
+        <button class="opt" type="button">Only from its direct neighbours</button>
+      </div>
+      <div class="explain">Each layer extends the reach by one link. It is the graph equivalent of the field of view that widens layer after layer in a CNN.</div>
+    </div>
+
+    <div class="q" data-answer="1">
+      <p>4. What decisive advantage do Transformers have over recurrent networks?</p>
+      <div class="opts">
+        <button class="opt" type="button">They do not need training data</button>
+        <button class="opt" type="button">Each word directly accesses all the others, without forgetting due to distance, and all are processed in parallel</button>
+        <button class="opt" type="button">They have fewer parameters</button>
+      </div>
+      <div class="explain">Attention removes the gradual fading of memory and allows massively parallel computation on GPUs.</div>
+    </div>
+
+    <div class="q" data-answer="2">
+      <p>5. To predict a property of a candidate molecule, which architecture is the most natural?</p>
+      <div class="opts">
+        <button class="opt" type="button">A CNN</button>
+        <button class="opt" type="button">An RNN</button>
+        <button class="opt" type="button">A GNN</button>
+      </div>
+      <div class="explain">A molecule is a graph of atoms linked by chemical bonds: this is the natural ground of graph neural networks.</div>
+    </div>
+
+    <div class="q lvl-a" data-answer="1">
+      <p>6. In a Kohonen map, what happens when an example is shown?</p>
+      <div class="opts">
+        <button class="opt" type="button">All the weights are corrected by backpropagating an error</button>
+        <button class="opt" type="button">The closest neuron and its neighbours on the grid move towards the example</button>
+        <button class="opt" type="button">Nothing: the map does not learn, it only measures distances</button>
+      </div>
+      <div class="explain">It is competitive learning, without labels: the weights do change with each example. Pulling the neighbours along with the winner is what makes the map “ordered”.</div>
+    </div>
+
+    <div class="q lvl-a" data-answer="0">
+      <p>7. What advantage does the growing neural gas (GNG) have over k-means?</p>
+      <div class="opts">
+        <button class="opt" type="button">It does not need to be given the number of groups to look for</button>
+        <button class="opt" type="button">It knows the names of the groups</button>
+        <button class="opt" type="button">It does not need data</button>
+      </div>
+      <div class="explain">The GNG adds neurons where useful and removes unneeded links: the pieces that stay connected form the groups, free in number and shape.</div>
+    </div>
+
+    <div class="q lvl-a" data-answer="2">
+      <p>8. In reservoir computing, which weights are learned?</p>
+      <div class="opts">
+        <button class="opt" type="button">All of them, by gradient descent</button>
+        <button class="opt" type="button">Only those of the reservoir</button>
+        <button class="opt" type="button">Only those of the output layer; the reservoir stays random</button>
+      </div>
+      <div class="explain">The reservoir is drawn at random and then frozen. Only the output is learned, by a simple regression: this is what makes it fast and frugal.</div>
+    </div>
+
+    <p class="quiz-result" aria-live="polite"></p>
+  </section>
+
+  <nav class="pager prose">
+    <a href="04-reseaux.html">◀ 04-networks<small>Networks and gradient descent</small></a>
+    <a href="06-llm.html">06-llm ▶<small>Large language models</small></a>
+  </nav>
+</main>
+
+<footer class="site"><div class="wrap">homelci/understanding-ai<br>Entirely fictitious data.<br>designed and hosted by <a href="https://cv.homelci.fr" target="_blank" rel="noopener" title="Olivier Leuci: CV (opens in a new tab)">olivier.leuci</a></div></footer>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/assistant.js"></script>
+<script src="../../assets/js/architectures.js"></script>
+<script src="../../assets/js/som-rc.js"></script>
+<script src="../../assets/js/attention-calc.js"></script>
+</body>
+</html>

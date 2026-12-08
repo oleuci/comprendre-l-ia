@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01. A brief history of AI | Understanding AI</title>
+<meta name="description" content="Seventy years of AI history, from Turing to ChatGPT: the enthusiasm, the winters and the breakthroughs that explain today&#x27;s AI.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Understanding AI">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="01. A brief history of AI | Understanding AI">
+<meta property="og:description" content="Seventy years of AI history, from Turing to ChatGPT: the enthusiasm, the winters and the breakthroughs that explain today&#x27;s AI.">
+<meta property="og:url" content="https://ai-course.homelci.fr/en/modules/01-histoire.html">
+<meta property="og:image" content="https://ai-course.homelci.fr/assets/img/og-en-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Understanding AI: ten modules to see how AI really works, by doing rather than reading.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="fr" href="https://ai-course.homelci.fr/modules/01-histoire.html">
+<link rel="alternate" hreflang="en" href="https://ai-course.homelci.fr/en/modules/01-histoire.html">
+<link rel="alternate" hreflang="x-default" href="https://ai-course.homelci.fr/modules/01-histoire.html">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/level.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <div class="brandbox"><a class="brand-mark" href="https://cv.homelci.fr" target="_blank" rel="noopener" aria-label="Olivier Leuci: CV (opens in a new tab)" title="Olivier Leuci: CV (opens in a new tab)">OL<span>_</span></a><a class="brand" href="../" aria-label="Understanding AI, course home"><span class="name">understanding-ai</span><span class="home" aria-hidden="true">~</span></a></div>
+    <div class="crumb"><a href="../#parcours">/ modules</a> / <b>01-history</b></div>
+    <div class="tools"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow"><span class="ps">$</span> module 01 / <span class="lvl-e">15</span><span class="lvl-a">20</span> minutes</div>
+    <h1>A brief history of AI<span class="cur few" aria-hidden="true">_</span></h1>
+    <div class="cli" role="img" aria-label="Command: git log --reverse --oneline ai/. Output: first commit in 1950: “Can machines think?”."><div aria-hidden="true"><span class="ps">$</span> <span class="cmd" style="--n:31">git log --reverse --oneline ai/</span></div><div class="out" aria-hidden="true"><span class="k">1950</span>  first commit: “Can machines think?”</div></div>
+    <p class="lede">Artificial intelligence was not born with ChatGPT. It is a story of more than seventy years, made of enthusiasm, disappointment (the “winters”) and breakthroughs. Knowing it helps you keep a cool head in the face of today's promises.</p>
+  </section>
+
+  <div class="prose">
+    <h2 style="margin-top:0">Two families of ideas</h2>
+    <p>From the very start, two approaches have competed:</p>
+    <ul>
+      <li><b>Symbolic AI</b>: rules are written explicitly, by hand (“<i>if</i> fever <i>and</i> stiff neck, <i>then</i> consider meningitis”). The reasoning is readable, but everything has to be anticipated.</li>
+      <li><b>Connectionist AI</b>: inspired (loosely) by the brain. A network of artificial “neurons” <b>learns the rules itself</b> from examples. It is powerful, but harder to explain.</li>
+    </ul>
+    <p>The history of AI is largely the story of the pendulum swinging between these two families. Today connectionism dominates: all recent systems (image recognition, translation, ChatGPT) are neural networks.</p>
+  </div>
+
+  <h2>The timeline</h2>
+  <p class="prose">Filter by period or browse the whole story. Filled dots mark a milestone related to healthcare.</p>
+
+  <div class="eras" role="group" aria-label="Filter by period">
+    <button type="button" data-era="all" aria-pressed="true">All</button>
+    <button type="button" data-era="pionniers">The pioneers</button>
+    <button type="button" data-era="hiver1">1st winter</button>
+    <button type="button" data-era="experts">Expert systems</button>
+    <button type="button" data-era="hiver2">2nd winter</button>
+    <button type="button" data-era="stat">Statistical learning</button>
+    <button type="button" data-era="deep">Deep learning</button>
+    <button type="button" data-era="gen">Generative AI</button>
+  </div>
+
+  <ol class="timeline" id="timeline">
+    <!-- PIONEERS -->
+    <li class="era-band" data-era="pionniers">The pioneers<small>1943 to 1969: early optimism</small></li>
+
+    <li class="event" data-era="pionniers"><div class="year">1943</div><div class="card">
+      <h3>The formal neuron</h3>
+      <p>Warren McCulloch (a neurologist) and Walter Pitts (a logician) propose a very simplified mathematical model of the neuron: it receives signals, adds them up and “fires” if the sum exceeds a threshold.</p>
+      <p class="why"><b>Why it matters:</b> it is the direct ancestor of every neuron in today's networks. You will work with it in module 03.</p>
+    </div></li>
+
+    <li class="event" data-era="pionniers"><div class="year">1950</div><div class="card">
+      <h3>Alan Turing: “Can machines think?”</h3>
+      <p>In a famous paper, Turing replaces this overly vague question with a concrete test, the “imitation game”: a machine is judged intelligent if a human interlocutor cannot tell it apart from a person in a written conversation.</p>
+      <p class="why"><b>Why it matters:</b> in 2025, a study found that people took a recent chatbot for a human in about three short conversations out of four. The result is still debated, but it is a reminder that imitating a conversation and understanding are two different things: the test measures the illusion produced, not intelligence.</p>
+    </div></li>
+
+    <li class="event" data-era="pionniers"><div class="year">1956</div><div class="card">
+      <h3>The Dartmouth conference: AI gets its name</h3>
+      <p>John McCarthy, Marvin Minsky, Claude Shannon and Nathaniel Rochester bring researchers together for the summer. Their proposal states that every aspect of intelligence can, in principle, be described precisely enough for a machine to simulate it.</p>
+      <p class="why"><b>Why it matters:</b> it is the birth certificate of the field, and of its tendency to overpromise: the organisers expected significant progress within a single summer.</p>
+    </div></li>
+
+    <li class="event" data-era="pionniers"><div class="year">1958</div><div class="card">
+      <h3>Frank Rosenblatt's perceptron</h3>
+      <p>The first artificial neuron <b>able to learn</b>: it adjusts <span class="lvl-e">its own settings</span><span class="lvl-a">its own weights</span> from examples. Rosenblatt builds a dedicated machine that learns to recognise simple shapes. The press gets carried away.</p>
+      <p class="why"><b>Why it matters:</b> for the first time, a machine learns from examples instead of applying rules written by hand.</p>
+    </div></li>
+
+    <li class="event health" data-era="pionniers"><div class="year">1966</div><div class="card">
+      <h3>ELIZA, the paper psychotherapist</h3>
+      <p>Joseph Weizenbaum (MIT) creates a program that imitates a psychotherapist by rephrasing the user's sentences with simple rules. Some users grow attached to it and confide their private lives, much to its creator's unease.</p>
+      <p class="why"><b>Why it matters:</b> the “ELIZA effect”, our tendency to credit a machine that produces plausible text with understanding, is more relevant than ever with LLMs.</p>
+      <div class="tags"><span class="tag health">Healthcare</span></div>
+    </div></li>
+
+    <li class="event" data-era="pionniers"><div class="year">1969</div><div class="card">
+      <h3><i>Perceptrons</i>: Minsky and Papert call time on the party</h3>
+      <p class="lvl-e">Their book proves that a single artificial neuron cannot learn certain problems that are nevertheless simple. The book contributes to the collapse of funding for neural network research.</p>
+      <p class="lvl-a">Their book proves that a single-layer perceptron cannot learn problems that are nevertheless simple, such as “exclusive OR” (XOR). Together with broader criticism of AI's promises, it contributes to the collapse of funding for neural network research.</p>
+      <p class="why"><b>Why it matters:</b> the limitation was real, but it disappears when you <b><span class="lvl-e">put several tiers of neurons together</span><span class="lvl-a">stack several layers</span></b>, which nobody yet knew how to train. You will see it for yourself in the demo in module 03.</p>
+    </div></li>
+
+    <!-- WINTER 1 -->
+    <li class="era-band winter" data-era="hiver1">The first AI winter<small>The 1970s: broken promises</small></li>
+
+    <li class="event winter" data-era="hiver1"><div class="year">1973</div><div class="card">
+      <h3>The Lighthill report</h3>
+      <p>Commissioned by the British government, this report concludes that AI has delivered on none of its grand promises. The United Kingdom and the United States sharply cut funding.</p>
+      <p class="why"><b>Why it matters:</b> this is the first “AI winter”, when the gap between promises and results triggers a sudden retreat. The cycle will repeat itself.</p>
+    </div></li>
+
+    <!-- EXPERT SYSTEMS -->
+    <li class="era-band" data-era="experts">The age of expert systems<small>1975 to 1987: symbolic AI returns</small></li>
+
+    <li class="event health" data-era="experts"><div class="year">1976</div><div class="card">
+      <h3>MYCIN, the antibiotic adviser</h3>
+      <p>Developed at Stanford, MYCIN identifies the bacteria behind serious infections and suggests an antibiotic, using about 600 rules written with infectious disease specialists. It also states a degree of certainty. In a blinded evaluation, it performs on a par with the experts.</p>
+      <p class="why"><b>Why it matters:</b> yet MYCIN was <b>never used in clinical practice</b>. The obstacles were liability in case of error, fitting into clinicians' work and the time needed to enter data. The lesson still holds: a good score is not enough for a tool to be adopted.</p>
+      <div class="tags"><span class="tag health">Healthcare</span></div>
+    </div></li>
+
+    <li class="event" data-era="experts"><div class="year">1980</div><div class="card">
+      <h3>Expert systems go into business</h3>
+      <p>At the computer maker DEC, the XCON system configures computer orders and saves considerable sums. Companies invest massively, and Japan launches its ambitious “Fifth Generation” programme (1982).</p>
+      <p class="why"><b>Why it matters:</b> it is AI's first commercial success, but these systems are expensive to maintain. Every rule has to be written and updated by hand.</p>
+    </div></li>
+
+    <li class="event lvl-a" data-era="experts"><div class="year">1982</div><div class="card">
+      <h3>Hopfield and Kohonen: neural networks are back</h3>
+      <p>The physicist John Hopfield proposes a network that can act as an <b>associative memory</b>: it recovers a complete memory from a fragment. The same year, Teuvo Kohonen publishes his <b>self-organising maps</b> (SOM), which arrange unlabelled data on a map by themselves.</p>
+      <p class="why"><b>Why it matters:</b> after the 1969 setback, this work revives interest in neural networks. Hopfield will receive the Nobel Prize in Physics in 2024 (module 05).</p>
+    </div></li>
+
+    <li class="event" data-era="experts"><div class="year">1986</div><div class="card">
+      <h3>Backpropagation</h3>
+      <p class="lvl-e">David Rumelhart, Geoffrey Hinton and Ronald Williams popularise a method for training networks with <b>several tiers</b>: the error made at the end is sent backwards, tier by tier, to correct each setting.</p>
+      <p class="lvl-a">David Rumelhart, Geoffrey Hinton and Ronald Williams popularise a method for training networks with <b>several layers</b>: the error made at the output is passed back layer by layer to correct each weight. The mathematical principle was known before them (Seppo Linnainmaa in 1970, Paul Werbos in 1974): their paper shows that it allows the hidden layers to learn useful representations.</p>
+      <p class="why"><b>Why it matters:</b> it is the answer to the 1969 limitation. It is still the method that trains almost every deep network today, ChatGPT included (module 04).</p>
+    </div></li>
+
+    <!-- WINTER 2 -->
+    <li class="era-band winter" data-era="hiver2">The second winter<small>1987 to 1993: expert systems collapse</small></li>
+
+    <li class="event winter" data-era="hiver2"><div class="year">1987</div><div class="card">
+      <h3>The market collapses</h3>
+      <p>Specialised AI computers are overtaken by ordinary PCs. Expert systems turn out to be brittle outside their narrow domain and too expensive to maintain. The word “AI” becomes almost unmentionable: researchers talk instead of “machine learning” or “knowledge-based systems”.</p>
+      <p class="why"><b>Why it matters:</b> this is the second lesson in humility. Rules written by hand never cover the full complexity of the real world.</p>
+    </div></li>
+
+    <!-- STATISTICAL -->
+    <li class="era-band" data-era="stat">Statistical learning<small>1989 to 2005: quiet but solid progress</small></li>
+
+    <li class="event" data-era="stat"><div class="year">1989</div><div class="card">
+      <h3>Yann LeCun and convolutional networks</h3>
+      <p>At Bell Labs, Yann LeCun trains a network <span class="lvl-e">specialised in images (called “convolutional”)</span><span class="lvl-a">that is “convolutional” (a CNN)</span> to read handwritten postcodes. A later version will read a large share of American bank cheques by the end of the 1990s.</p>
+      <p class="why"><b>Why it matters:</b> <span class="lvl-e">these networks are</span><span class="lvl-a">CNNs are</span> the architecture that revolutionised image analysis, notably in medical imaging (module 05).</p>
+    </div></li>
+
+    <li class="event" data-era="stat"><div class="year">1997</div><div class="card">
+      <h3><span class="lvl-e">Deep Blue beats Kasparov</span><span class="lvl-a">Deep Blue beats Kasparov; LSTMs are born</span></h3>
+      <p class="lvl-e">IBM's computer beats the world chess champion. It does not learn like today's networks: it examines about 200 million positions per second and scores them with criteria designed by experts.</p>
+      <p class="why lvl-e"><b>Why it matters:</b> a machine can beat a champion without understanding anything about the game. Performance on a specific task says nothing about general intelligence.</p>
+      <p class="lvl-a">IBM's computer beats the world chess champion, mostly through the brute force of computation: about 200 million positions examined per second, scored by an evaluation function designed by experts and partly tuned on grandmaster games. The same year, Sepp Hochreiter and Jürgen Schmidhuber publish LSTMs, networks able to remember information across a sequence (text, signal).</p>
+      <p class="why lvl-a"><b>Why it matters:</b> LSTMs will dominate speech recognition and translation until Transformers arrive in 2017.</p>
+    </div></li>
+
+    <li class="event lvl-a" data-era="stat"><div class="year">2001</div><div class="card">
+      <h3>Reservoir computing</h3>
+      <p>Herbert Jaeger (<i>echo state networks</i>, 2001) and then Wolfgang Maass (<i>liquid state machines</i>, 2002) show that a randomly drawn recurrent network, never trained, can process time signals: only the output layer needs to be learned.</p>
+      <p class="why"><b>Why it matters:</b> a frugal approach, which today interests embedded electronics and neuromorphic or optical computers (module 05).</p>
+    </div></li>
+
+    <li class="event" data-era="stat"><div class="year">2000s</div><div class="card">
+      <h3>AI becomes invisible</h3>
+      <p>Spam filters, recommendations, fraud detection: statistical methods<span class="lvl-e"></span><span class="lvl-a"> (support vector machines, random forests)</span> spread everywhere, often without being called “AI”.</p>
+      <p class="why"><b>Why it matters:</b> learning from data has now overtaken writing rules by hand.</p>
+    </div></li>
+
+    <!-- DEEP LEARNING -->
+    <li class="era-band" data-era="deep">The deep learning revolution<small>2006 to 2016: data, compute and algorithms</small></li>
+
+    <li class="event" data-era="deep"><div class="year">2006</div><div class="card">
+      <h3>Geoffrey Hinton revives deep networks</h3>
+      <p>Hinton and his colleagues show that a network with <span class="lvl-e">many tiers</span><span class="lvl-a">many layers</span> can be trained by first preparing it <span class="lvl-e">tier by tier</span><span class="lvl-a">layer by layer, without labels (unsupervised pre-training)</span>. The term “deep learning” catches on in the following years.</p>
+      <p class="why"><b>Why it matters:</b> deep networks become a serious research topic again. The technique will soon be replaced by better methods, but the movement has started.</p>
+    </div></li>
+
+    <li class="event" data-era="deep"><div class="year">2009</div><div class="card">
+      <h3>ImageNet and graphics cards</h3>
+      <p>Fei-Fei Li's team publishes ImageNet, a database of images labelled by hand that will grow to more than 14 million. At the same time, researchers discover that video game graphics cards (GPUs) speed up network training enormously.</p>
+      <p class="why"><b>Why it matters:</b> two of the three ingredients of success are now in place: lots of data and lots of computing power.</p>
+    </div></li>
+
+    <li class="event" data-era="deep"><div class="year">2012</div><div class="card">
+      <h3>AlexNet: the turning point</h3>
+      <p>A deep convolutional network trained on GPUs (Krizhevsky, Sutskever, Hinton) wins the ImageNet competition with an error rate of about 15%, against 26% for the runner-up. The gap stuns the community.</p>
+      <p class="why"><b>Why it matters:</b> it marks the start of the “deep learning” era. Within a few years, every area of AI adopts deep networks.</p>
+    </div></li>
+
+    <li class="event" data-era="deep"><div class="year">2013</div><div class="card">
+      <h3><span class="lvl-e">Words become numbers</span><span class="lvl-a">Words become vectors</span></h3>
+      <p>With word2vec (Google), each word is represented by a list of numbers<span class="lvl-e">, which gives it a place on a map of meaning</span><span class="lvl-a">, its “embedding”</span>. Words with similar meanings get similar numbers, and you can even do arithmetic: “king − man + woman ≈ queen”.</p>
+      <p class="why"><b>Why it matters:</b> machines finally have a representation of the <b>meaning</b> of words. It is a key ingredient of LLMs (module 06).</p>
+    </div></li>
+
+    <li class="event" data-era="deep"><div class="year">2014</div><div class="card">
+      <h3>GANs: an AI that makes images</h3>
+      <p>Ian Goodfellow proposes generative adversarial networks (GANs): a “forger” network produces images, an “expert” network tries to tell them apart from real ones, and each improves thanks to the other.</p>
+      <p class="why"><b>Why it matters:</b> for the first time, networks produce realistic images. It is the beginning of generative AI for images (module 05).</p>
+    </div></li>
+
+    <li class="event health lvl-a" data-era="deep"><div class="year">2015</div><div class="card">
+      <h3>ResNet and U-Net</h3>
+      <p>Residual networks (ResNet, Microsoft) add “shortcuts” that let information skip from one layer to a more distant one: networks with more than a hundred layers can now be trained. The same year, U-Net, designed in Freiburg for microscopy images, makes it possible to outline a structure precisely in an image (segmentation).</p>
+      <p class="why"><b>Why it matters:</b> residual shortcuts are found in almost every deep network, Transformers included. U-Net remains the reference architecture for segmentation in medical imaging (organs, tumours, lesions).</p>
+      <div class="tags"><span class="tag health">Healthcare</span></div>
+    </div></li>
+
+    <li class="event" data-era="deep"><div class="year">2016</div><div class="card">
+      <h3>AlphaGo beats Lee Sedol</h3>
+      <p>DeepMind's program beats one of the best Go players in the world (4 games to 1). Go was thought to be out of reach, because the number of possible games makes brute force impossible.</p>
+      <p class="why"><b>Why it matters:</b> AlphaGo combines neural networks and reinforcement learning. It first learns by imitating millions of moves from human games, then improves by playing against itself. Some of its moves surprised the best experts. Its successor, AlphaGo Zero (2017), will do without human games altogether.</p>
+    </div></li>
+
+    <!-- GENERATIVE AI -->
+    <li class="era-band" data-era="gen">The era of Transformers and generative AI<small>Since 2017</small></li>
+
+    <li class="event" data-era="gen"><div class="year">2017</div><div class="card">
+      <h3>“Attention Is All You Need”</h3>
+      <p>Google researchers introduce the <b>Transformer</b>. Thanks to the <i>attention</i> mechanism, each word in a text can “look at” all the others to refine its meaning, and <span class="lvl-e">the computer processes all the words at once, so much faster</span><span class="lvl-a">the computation can be massively parallelised</span>.</p>
+      <p class="why"><b>Why it matters:</b> it is the architecture behind every current large language model (the “T” in GPT). It also applies to images, audio and proteins.</p>
+    </div></li>
+
+    <li class="event health" data-era="gen"><div class="year">2018</div><div class="card">
+      <h3>First autonomous diagnosis authorised</h3>
+      <p>In the United States, the FDA authorises IDx-DR, a system that detects diabetic retinopathy on photos of the back of the eye <b>without interpretation by a doctor</b>. It is a first.</p>
+      <p class="why"><b>Why it matters:</b> AI enters care as a regulated medical device, evaluated and accountable for its result. A long way from MYCIN.</p>
+      <div class="tags"><span class="tag health">Healthcare</span></div>
+    </div></li>
+
+    <li class="event lvl-a" data-era="gen"><div class="year">2018</div><div class="card">
+      <h3>BERT, and a Turing Award for deep learning</h3>
+      <p>Google publishes BERT, a Transformer pre-trained on large amounts of text by guessing masked words, then specialised with few examples for each task. Yoshua Bengio, Geoffrey Hinton and Yann LeCun receive the 2018 Turing Award (presented in 2019), the highest honour in computer science.</p>
+      <p class="why"><b>Why it matters:</b> the pattern “pre-train once without labels, then specialise” becomes the norm. This is self-supervised learning (module 02).</p>
+    </div></li>
+
+    <li class="event" data-era="gen"><div class="year">2020</div><div class="card">
+      <h3>GPT-3 and scaling laws</h3>
+      <p>OpenAI publishes GPT-3, a language model with 175 billion <span class="lvl-e">settings</span><span class="lvl-a">parameters</span>, able to carry out a task from a few examples given in the request. Research shows that performance improves steadily and predictably when model size, data and compute are increased together.</p>
+      <p class="why"><b>Why it matters:</b> these “scaling laws” set off the race for ever larger models, and with it huge needs for compute and energy (module 09).</p>
+    </div></li>
+
+    <li class="event health" data-era="gen"><div class="year">2020</div><div class="card">
+      <h3>AlphaFold solves protein folding</h3>
+      <p>AlphaFold 2 (DeepMind) predicts the 3D shape of proteins with accuracy close to experiment, answering a fifty-year-old challenge in biology. Its authors will receive the Nobel Prize in Chemistry in 2024.</p>
+      <p class="why"><b>Why it matters:</b> AI becomes a tool for scientific discovery, notably in drug research.</p>
+      <div class="tags"><span class="tag health">Healthcare</span></div>
+    </div></li>
+
+    <li class="event" data-era="gen"><div class="year">2022</div><div class="card">
+      <h3>Images from a sentence</h3>
+      <p>DALL-E 2, Midjourney and then Stable Diffusion generate realistic images from a simple description. They rely on <b>diffusion models</b>, which learn to gradually remove noise from an image.</p>
+      <p class="why"><b>Why it matters:</b> generative AI becomes visible to everyone. It also raises new questions: copyright, doctored images, disinformation (module 10).</p>
+    </div></li>
+
+    <li class="event" data-era="gen"><div class="year">2022</div><div class="card">
+      <h3>ChatGPT</h3>
+      <p>OpenAI releases a conversational interface on top of its language model. One million users in five days: generative AI becomes a mainstream topic.</p>
+      <p class="why"><b>Why it matters:</b> the technology was not new (GPT had existed since 2018). What changed was access, training to follow instructions<span class="lvl-a"> and to produce the answers preferred by human raters (RLHF, module 06)</span>, and the quality of the conversation.</p>
+    </div></li>
+
+    <li class="event" data-era="gen"><div class="year">2024</div><div class="card">
+      <h3>Nobel and AI Act</h3>
+      <p>The Nobel Prize in Physics rewards John Hopfield and Geoffrey Hinton for their foundational work on neural networks. In Europe, the regulation on AI (the <i>AI Act</i>) enters into force on 1 August. It classifies uses by level of risk. AI-based medical devices that must be assessed by an independent body, which covers most diagnostic support software, are “high-risk”.</p>
+      <p class="why"><b>Why it matters:</b> AI is now a recognised and regulated technology. Its obligations apply step by step (module 08).</p>
+    </div></li>
+
+    <li class="event" data-era="gen"><div class="year">Since</div><div class="card">
+      <h3>Reasoning, agents, open models</h3>
+      <p>Models “reason” step by step before answering, use tools (search, calculation, software) and chain tasks autonomously: these are called <b>agents</b>. At the same time, <span class="lvl-e">freely downloadable models make it possible</span><span class="lvl-a">open-weight models make it possible</span> to run a capable AI on your own servers.</p>
+      <p class="why"><b>Why it matters:</b> for sensitive data (health, defence, trade secrets, personal data), being able to host models in-house, or even on an ordinary computer, is a game changer for sovereignty, confidentiality and frugality (module 09).</p>
+    </div></li>
+  </ol>
+
+  <div class="prose">
+    <h2>Why does it work now?</h2>
+    <p>The basic ideas (formal neuron, learning, backpropagation) are more than thirty years old. What has changed since 2010 is that <b>three ingredients</b> have come together:</p>
+    <ol>
+      <li><b>Data</b>: the digital world produces massive amounts of text, images and signals to learn from.</li>
+      <li><b>Compute</b>: thanks to GPUs, then specialised chips, the compute devoted to training the largest models has been multiplied by more than a hundred million since 2012.</li>
+      <li><b>Algorithms</b>: patient improvements<span class="lvl-e"> to the methods</span><span class="lvl-a"> (CNNs, LSTMs, attention, Transformers)</span> have made training very large networks possible and stable.</li>
+    </ol>
+
+    <div class="callout warm">
+      <strong>Three lessons from history</strong>
+      <b>1. Be wary of promises:</b> AI has already been through two “winters” after excessive announcements.<br>
+      <b>2. Performance is not enough:</b> MYCIN was as good as the experts but was never used. Fitting into how teams work, accountability and trust matter as much as accuracy, in a hospital as much as in a bank or a factory.<br>
+      <b>3. Plausible does not mean correct:</b> from the ELIZA effect to LLM hallucinations, a well-phrased answer is not a verified answer.
+    </div>
+
+    <details class="deeper">
+      <summary>Going further: AI, machine learning, deep learning, what is the difference?</summary>
+      <p>These terms fit inside each other like Russian dolls:</p>
+      <ul>
+        <li><b>Artificial intelligence</b>: the overall goal, getting a machine to perform tasks that require intelligence. Rule-based systems such as MYCIN are part of it.</li>
+        <li><b>Machine learning</b>: the subfamily where the machine <i>learns</i> from examples instead of following written rules.</li>
+        <li><b>Deep learning</b>: machine learning with neural networks that have <i>many layers</i>. It has dominated since 2012.</li>
+        <li><b>Generative AI</b>: models (often deep ones) that <i>produce</i> new content, text, images or sound, instead of only classifying or predicting.</li>
+      </ul>
+    </details>
+  </div>
+
+  <section class="quiz prose" data-module="m1">
+    <h2>Quiz: check what you have learned</h2>
+
+    <div class="q lvl-e" data-answer="1">
+      <p>1. Which limitation of the first artificial neurons, proven in 1969, led to an early loss of interest in neural networks?</p>
+      <div class="opts">
+        <button class="opt" type="button">They were too slow on the computers of the time</button>
+        <button class="opt" type="button">A single neuron cannot solve certain problems that are nevertheless simple</button>
+        <button class="opt" type="button">They could only process text</button>
+      </div>
+      <div class="explain">Minsky and Papert proved it. The solution is to put several tiers of neurons together, but it took until 1986 to know how to train them.</div>
+    </div>
+
+    <div class="q lvl-a" data-answer="1">
+      <p>1. Which limitation of the perceptron, proven in 1969, led to an early loss of interest in neural networks?</p>
+      <div class="opts">
+        <button class="opt" type="button">It was too slow on the computers of the time</button>
+        <button class="opt" type="button">A single layer cannot solve certain simple problems such as “exclusive OR”</button>
+        <button class="opt" type="button">It could only process text</button>
+      </div>
+      <div class="explain">Minsky and Papert proved it. The solution is to stack several layers of neurons, but it took backpropagation (1986) to know how to train them.</div>
+    </div>
+
+    <div class="q" data-answer="2">
+      <p>2. Why was MYCIN, which performed as well as experts, never used in clinical practice?</p>
+      <div class="opts">
+        <button class="opt" type="button">Its recommendations were dangerous</button>
+        <button class="opt" type="button">It was prohibited by law</button>
+        <button class="opt" type="button">Because of liability, fitting into clinicians' work and the time needed to enter data</button>
+      </div>
+      <div class="explain">It is a key lesson, in healthcare as elsewhere: adoption depends as much on organisation, trust and the legal framework as on raw performance.</div>
+    </div>
+
+    <div class="q" data-answer="0">
+      <p>3. What are the three ingredients that explain the rise of AI since 2012?</p>
+      <div class="opts">
+        <button class="opt" type="button">Data, computing power (GPUs) and better algorithms</button>
+        <button class="opt" type="button">The internet, smartphones and the cloud</button>
+        <button class="opt" type="button">Rules better written by experts</button>
+      </div>
+      <div class="explain">The basic ideas had existed for a long time. What changed was the abundance of data, the power of <span class="lvl-e">graphics cards</span><span class="lvl-a">GPUs</span> and successive algorithmic improvements.</div>
+    </div>
+
+    <div class="q" data-answer="1">
+      <p>4. What is the “ELIZA effect”?</p>
+      <div class="opts">
+        <button class="opt" type="button">An AI's ability to detect emotions</button>
+        <button class="opt" type="button">Our tendency to credit a machine that produces plausible text with understanding</button>
+        <button class="opt" type="button">A bug in the first chatbots</button>
+      </div>
+      <div class="explain">As early as 1966, users confided in a program that did nothing more than rephrase their sentences. It is a bias worth keeping in mind with today's LLMs.</div>
+    </div>
+
+    <p class="quiz-result" aria-live="polite"></p>
+  </section>
+
+  <nav class="pager prose">
+    <a href="../">◀ path<small>Back to home</small></a>
+    <a href="02-donnees.html">02-data ▶<small>Learning from data</small></a>
+  </nav>
+</main>
+
+<footer class="site"><div class="wrap">homelci/understanding-ai<br>designed and hosted by <a href="https://cv.homelci.fr" target="_blank" rel="noopener" title="Olivier Leuci: CV (opens in a new tab)">olivier.leuci</a></div></footer>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/assistant.js"></script>
+<script src="../../assets/js/timeline.js"></script>
+</body>
+</html>

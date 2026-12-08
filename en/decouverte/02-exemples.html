@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. Learning from examples | Discovering AI</title>
+<meta name="description" content="Step 2 of the discovery path: a machine learns from examples, and gets things wrong when its examples are incomplete. A game to teach it to recognise apples.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Understanding AI">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="2. Learning from examples | Discovering AI">
+<meta property="og:description" content="Step 2 of the discovery path: a machine learns from examples, and gets things wrong when its examples are incomplete. A game to teach it to recognise apples.">
+<meta property="og:url" content="https://ai-course.homelci.fr/en/decouverte/02-exemples.html">
+<meta property="og:image" content="https://ai-course.homelci.fr/assets/img/og-en-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Understanding AI: ten modules to see how AI really works, by doing rather than reading.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="fr" href="https://ai-course.homelci.fr/decouverte/02-exemples.html">
+<link rel="alternate" hreflang="en" href="https://ai-course.homelci.fr/en/decouverte/02-exemples.html">
+<link rel="alternate" hreflang="x-default" href="https://ai-course.homelci.fr/decouverte/02-exemples.html">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/level.js"></script>
+</head>
+<body class="basic">
+<header class="topbar">
+  <div class="inner">
+    <div class="brandbox"><a class="brand-mark" href="https://cv.homelci.fr" target="_blank" rel="noopener" aria-label="Olivier Leuci: CV (opens in a new tab)" title="Olivier Leuci: CV (opens in a new tab)">OL<span>_</span></a><a class="brand" href="../" aria-label="Understanding AI, course home"><span class="name">understanding-ai</span><span class="home" aria-hidden="true">~</span></a></div>
+    <div class="crumb"><a href="./">/ discovery</a> / <b>step 2</b></div>
+    <div class="tools"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow"><span class="ps">$</span> step 2 of 6 / 15 minutes</div>
+    <h1>Learning from examples<span class="cur few" aria-hidden="true">_</span></h1>
+    <p class="lede">In step 1, we saw that an AI learns from examples. Now let's see how it learns, and why it can get things wrong.</p>
+  </section>
+
+  <div class="prose">
+    <h2>You show it, with the right answer</h2>
+    <p>To teach a machine to recognise something, you show it <b>lots of examples</b>, each with the right answer: &ldquo;this is an apple&rdquo;, &ldquo;this is not an apple&rdquo;.</p>
+    <p>Faced with a new object, the machine looks in its memory for <b>what looks most like it</b>, and gives the same answer. It does not understand what an apple is: it compares.</p>
+
+    <div class="word">
+      <span class="word-k">word of the day</span>
+      <b class="word-t">Data</b>
+      The examples given to a machine so that it learns: photos, texts, figures, recordings. An AI is only as good as its data.
+    </div>
+  </div>
+
+  <section class="bsim prose" data-sim="pommes" aria-label="Game: learning to recognise apples">
+    <h2>The game: learning to recognise apples</h2>
+  </section>
+
+  <div class="prose">
+    <h2>And in real life?</h2>
+    <p>Real AIs make the same mistake, on a much larger scale. Studies have shown that face recognition software made far more mistakes for women with dark skin. Largely because it had learned from many more photos of men with light skin.</p>
+    <p>In healthcare too: an AI that helps spot a skin disease in photos is likely to make more mistakes on dark skin if it has mostly seen light skin.</p>
+
+    <div class="word">
+      <span class="word-k">word of the day</span>
+      <b class="word-t">Bias</b>
+      An error that keeps repeating in the same direction, because the starting examples were incomplete or unbalanced. Like the machine in the game, which had never seen a green apple.
+    </div>
+
+    <div class="keep">
+      <strong>Remember</strong>
+      <ul>
+        <li>An AI learns from <b>examples that come with the right answer</b>.</li>
+        <li>It does not understand: it <b>compares</b> with what it has already seen.</li>
+        <li>If its examples are <b>incomplete</b>, it gets things wrong, and always on the same cases: that is a bias.</li>
+      </ul>
+    </div>
+    <p class="noprint"><a href="fiches.html#etape-2">Facilitator sheet for this step</a>, to run it as a workshop.</p>
+    <p class="noprint">In the next step, we will see how an assistant like ChatGPT writes its answers.</p>
+  </div>
+
+  <nav class="pager prose">
+    <a href="01-quotidien.html">◀ step 1<small>You already use AI</small></a>
+    <a href="03-chatgpt.html">step 3 ▶<small>How ChatGPT writes</small></a>
+  </nav>
+</main>
+
+<footer class="site"><div class="wrap">homelci/understanding-ai<br>Entirely fictitious data.<br>designed and hosted by <a href="https://cv.homelci.fr" target="_blank" rel="noopener" title="Olivier Leuci: CV (opens in a new tab)">olivier.leuci</a></div></footer>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/assistant.js"></script>
+<script src="../../assets/js/decouverte.js"></script>
+</body>
+</html>

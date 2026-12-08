@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03. The artificial neuron | Understanding AI</title>
+<meta name="description" content="The artificial neuron, the building block of modern AI: three simple operations, to tune by hand and then watch learn on its own.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Understanding AI">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="03. The artificial neuron | Understanding AI">
+<meta property="og:description" content="The artificial neuron, the building block of modern AI: three simple operations, to tune by hand and then watch learn on its own.">
+<meta property="og:url" content="https://ai-course.homelci.fr/en/modules/03-neurone.html">
+<meta property="og:image" content="https://ai-course.homelci.fr/assets/img/og-en-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Understanding AI: ten modules to see how AI really works, by doing rather than reading.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="fr" href="https://ai-course.homelci.fr/modules/03-neurone.html">
+<link rel="alternate" hreflang="en" href="https://ai-course.homelci.fr/en/modules/03-neurone.html">
+<link rel="alternate" hreflang="x-default" href="https://ai-course.homelci.fr/modules/03-neurone.html">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/level.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <div class="brandbox"><a class="brand-mark" href="https://cv.homelci.fr" target="_blank" rel="noopener" aria-label="Olivier Leuci: CV (opens in a new tab)" title="Olivier Leuci: CV (opens in a new tab)">OL<span>_</span></a><a class="brand" href="../" aria-label="Understanding AI, course home"><span class="name">understanding-ai</span><span class="home" aria-hidden="true">~</span></a></div>
+    <div class="crumb"><a href="../#parcours">/ modules</a> / <b>03-neuron</b></div>
+    <div class="tools"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow"><span class="ps">$</span> module 03 / <span class="lvl-e">15</span><span class="lvl-a">30</span> minutes</div>
+    <h1>The artificial neuron<span class="cur few" aria-hidden="true">_</span></h1>
+    <div class="cli" role="img" aria-label="Command: python neuron.py --patient 042. Output: score 0.74, above the 0.6 threshold: monitor."><div aria-hidden="true"><span class="ps">$</span> <span class="cmd" style="--n:30">python neuron.py --patient 042</span></div><div class="out" aria-hidden="true"><span class="k">score</span> <span class="v">0.74</span>, above the 0.6 threshold: <span class="o">monitor</span></div></div>
+    <p class="lede">Before talking about networks with billions of parameters, let's look at their basic building block. An artificial neuron performs just three operations, all of them simple. You will tune it by hand, then watch it learn on its own.</p>
+  </section>
+
+  <div class="prose">
+    <h2 style="margin-top:0">What a neuron does</h2>
+    <div class="lvl-e">
+    <p>Take a fictitious example: deciding whether a patient should be “monitored” based on <b>two indicators</b>, A and B (for example two test results). The same reasoning would apply to a bank transaction to check or a part to inspect at the factory exit. The neuron works a bit like a professional weighing several factors:</p>
+    <ol>
+      <li>it gives each indicator an <b>importance</b>: strong, weak, or even reversed (“the higher it is, the less worrying”);</li>
+      <li>it adds everything up and compares the sum with a <b>level of strictness</b>, more or less cautious;</li>
+      <li>it gives its <b>answer</b>: yes or no, or a degree of confidence between 0 and 100%.</li>
+    </ol>
+    <p>That's all. <b>For a neuron, “learning” means finding the right importances and the right level of strictness by itself, from examples.</b> Specialists call these settings <i>weights</i> and a <i>bias</i>. A large language model rests on the same principle (settings adjusted from examples), with billions of settings and more elaborate building blocks.</p>
+    </div>
+    <div class="lvl-a">
+    <p>Take a fictitious example: deciding whether a patient should be “monitored” based on <b>two indicators</b>, A and B (for example two normalised test results; they could just as well be two indicators of a bank transaction or an industrial part). The neuron:</p>
+    <ol>
+      <li><b>Weights</b> each input: it multiplies indicator A by a <b>weight</b> w₁ and indicator B by a weight w₂. A high weight means “this indicator counts a lot”; a negative weight means “the higher it is, the less worrying”.</li>
+      <li><b>Adds</b> everything up, plus a <b>bias</b> b, which sets the overall level of strictness (more or less cautious).</li>
+      <li><b>Decides</b> through an <b>activation function</b>: either an all-or-nothing threshold (yes or no), or a smooth curve, the sigmoid, which gives a degree of confidence between 0 and 1.</li>
+    </ol>
+    <p>That's all. <b>For a neuron, “learning” means finding the right values of w₁, w₂ and b.</b> A large language model rests on the same principle, with billions of weights: its neurons use activation functions other than the sigmoid, and it adds the attention mechanism (module 05).</p>
+    </div>
+  </div>
+
+  <section class="demo" id="neuron-demo">
+    <div class="demo-head">
+      <h3>Demo: tune the neuron yourself</h3>
+      <span class="tag interactive">Interactive</span>
+    </div>
+
+    <div class="demo-grid">
+      <div>
+        <canvas class="plot" id="plot" width="560" height="560" aria-label="Scatter plot of fictitious patients and the neuron's decision boundary"></canvas>
+        <div class="legend" style="margin-top:.6rem">
+          <span><i style="background:var(--viz-pos)"></i>Monitor</span>
+          <span><i style="background:var(--viz-neg)"></i>No alert</span>
+          <span><i style="background:var(--paper);border:2px solid var(--viz-ink)"></i>Misclassified point (circled)</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div>
+          <div style="font-size:.85rem;font-weight:600;margin-bottom:.35rem">Dataset (fictitious)</div>
+          <div class="seg" id="dataset">
+            <button type="button" data-ds="simple" aria-pressed="true">Simple</button>
+            <button type="button" data-ds="overlap">Overlapping</button>
+            <button type="button" data-ds="xor">XOR</button>
+          </div>
+        </div>
+
+        <div class="ctrl"><label for="w1"><span class="lvl-e">Importance of indicator A</span><span class="lvl-a">Weight w₁ (indicator A)</span> <output id="w1v"></output></label><input type="range" id="w1" min="-6" max="6" step="0.05"></div>
+        <div class="ctrl"><label for="w2"><span class="lvl-e">Importance of indicator B</span><span class="lvl-a">Weight w₂ (indicator B)</span> <output id="w2v"></output></label><input type="range" id="w2" min="-6" max="6" step="0.05"></div>
+        <div class="ctrl"><label for="b"><span class="lvl-e">Level of strictness (bias)</span><span class="lvl-a">Bias b</span> <output id="bv"></output></label><input type="range" id="b" min="-6" max="6" step="0.05"></div>
+
+        <div>
+          <div style="font-size:.85rem;font-weight:600;margin-bottom:.35rem">Activation function</div>
+          <div class="seg" id="activation">
+            <button type="button" data-act="step">Threshold (yes/no)</button>
+            <button type="button" data-act="sigmoid" aria-pressed="true">Sigmoid (confidence)</button>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><b id="acc">-</b><span>of patients correctly classified</span></div>
+          <div class="stat"><b id="loss">-</b><span id="losslabel">average error (to be minimised)</span></div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" type="button" id="train">▶ Let the neuron learn</button>
+          <button class="btn ghost" type="button" id="shuffle">↺ Random weights</button>
+        </div>
+        <div class="ctrl lvl-a"><label for="lr">Learning rate <output id="lrv"></output></label><input type="range" id="lr" min="0.01" max="1" step="0.01" value="0.3"></div>
+        <p class="hint" id="hint" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <h3 class="lvl-a" style="margin-top:1.4rem">Inside the neuron, for the selected patient <span style="font-family:var(--sans);font-size:.85rem;font-weight:400;color:var(--ink-soft)">(click a point on the chart)</span></h3>
+    <svg class="neuron-svg lvl-a" id="neuron" viewBox="0 0 820 230" role="img" aria-label="Diagram of the neuron's calculation for the selected patient"></svg>
+  </section>
+
+  <div class="prose">
+    <h2>What you have just seen</h2>
+    <h3>1. A neuron draws a straight line</h3>
+    <p>The boundary between “monitor” and “no alert” is always a <b>straight line</b>. <span class="lvl-e">The importances set its orientation (the small arrow shows the “monitor” side) and the level of strictness slides it along.</span><span class="lvl-a">The weights w₁ and w₂ set its orientation (the small arrow shows the “monitor” side) and the bias slides it along.</span> All a single neuron can do is cut the plane in two.</p>
+
+    <h3>2. Learning means correcting mistakes little by little</h3>
+    <p>When you click “Let the neuron learn”, the program looks at the misclassified patients and shifts the weights slightly to reduce the error. It repeats this hundreds of times.<span class="lvl-a"> The <b>learning rate</b> sets the size of each correction: too small and it is slow; too large and it can oscillate (the ball in module 04 shows it).</span></p>
+
+    <h3>3. Imperfect data has a limit</h3>
+    <p>With the “Overlapping” dataset, some patients from the two groups look alike. No setting reaches 100%: this is <b>irreducible error</b>. In real life too, two indicators are never enough to predict everything. Be wary of a model that claims 100% success.</p>
+
+    <h3>4. The “exclusive OR” wall</h3>
+    <p>With the “XOR” dataset, the patients to monitor are those with <i>only one</i> of the two indicators high. No straight line can separate them, and the neuron levels off at around 50 to 75%. This is exactly the limitation proven by Minsky and Papert in 1969 (see <a href="01-histoire.html">module 01</a>). The solution, stacking neurons in layers, is the subject of <a href="04-reseaux.html">module 04</a>.</p>
+
+    <h2>From score to decision: choosing a threshold</h2>
+    <p>With the sigmoid, the neuron does not say “yes” or “no”: it gives a <b>score</b>, a degree of confidence. To decide, you have to set a <b>threshold</b>: above it, an alert is raised. This choice is not technical, it is a <b>business</b> decision: clinical for screening, commercial for a fraud alert, industrial for quality control. A low threshold misses few ill patients but triggers many false alerts; a high threshold does the opposite. Clinicians know these two measures:</p>
+    <ul>
+      <li><b>sensitivity</b>: the share of ill patients the test detects;</li>
+      <li><b>specificity</b>: the share of healthy people the test leaves alone.</li>
+    </ul>
+  </div>
+
+  <section class="demo" id="thr-demo">
+    <div class="demo-head">
+      <h3>Demo: where to set the threshold?</h3>
+      <span class="tag interactive">Interactive</span>
+    </div>
+    <p class="hint" style="min-height:0;margin-top:-.4rem">A <b>fictitious</b> screening test gives each patient a score from 0 to 100. The chart shows the distribution of scores for ill and healthy people. Move the threshold.</p>
+    <div class="demo-grid">
+      <div>
+        <canvas id="thrplot" width="560" height="260" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:var(--paper)" aria-label="Distribution of scores for ill and healthy people, and the decision threshold"></canvas>
+        <div class="legend" style="margin-top:.6rem">
+          <span><i style="background:var(--viz-pos)"></i>Ill</span>
+          <span><i style="background:var(--viz-neg)"></i>Not ill</span>
+          <span><i style="background:var(--viz-ink);border-radius:2px;width:4px;height:14px;vertical-align:-2px"></i>Threshold (above: alert)</span>
+        </div>
+        <table class="confus" aria-label="Table of test results">
+          <thead><tr><th></th><th>Alert</th><th>No alert</th></tr></thead>
+          <tbody>
+            <tr><th>Ill</th><td class="ok"><b id="thrtp">-</b><span>detected</span></td><td class="ko"><b id="thrfn">-</b><span>missed</span></td></tr>
+            <tr><th>Not ill</th><td class="ko"><b id="thrfp">-</b><span>false alerts</span></td><td class="ok"><b id="thrtn">-</b><span>left alone</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="controls">
+        <div class="ctrl"><label for="thr">Alert threshold <output id="thrv"></output></label><input type="range" id="thr" min="10" max="90" step="1" value="50"></div>
+        <div class="lvl-a">
+          <div style="font-size:.85rem;font-weight:600;margin-bottom:.35rem">Test quality</div>
+          <div class="seg" id="thrq">
+            <button type="button" data-q="good" aria-pressed="true">Good test</button>
+            <button type="button" data-q="mid">Average test</button>
+          </div>
+        </div>
+        <div class="ctrl lvl-a"><label for="thrprev">Share of ill people in the population (prevalence) <output id="thrprevv"></output></label><input type="range" id="thrprev" min="1" max="50" step="1" value="10"></div>
+        <div class="stats">
+          <div class="stat"><b id="thrsens">-</b><span>sensitivity: ill patients detected</span></div>
+          <div class="stat"><b id="thrspec">-</b><span>specificity: healthy people left alone</span></div>
+        </div>
+        <div class="stats lvl-a">
+          <div class="stat"><b id="thrvpp">-</b><span>positive predictive value: justified alerts</span></div>
+          <div class="stat"><b id="thrauc">-</b><span>area under the ROC curve (AUC)</span></div>
+        </div>
+        <div class="lvl-a">
+          <div style="font-size:.85rem;font-weight:600;margin-bottom:.35rem">ROC curve: every possible threshold</div>
+          <canvas id="thrroc" width="300" height="300" style="width:100%;max-width:300px;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:var(--paper)" aria-label="ROC curve of the test, with the point for the chosen threshold"></canvas>
+        </div>
+        <p class="hint" id="thrhint" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="prose">
+    <h3>Key takeaways</h3>
+    <ul>
+      <li>There is no perfect threshold: you <b>trade</b> missed patients for false alerts.</li>
+      <li>The right threshold depends on the use: for <b>screening</b>, you prefer to miss few ill patients; to <b>confirm</b> before a heavy treatment, you prefer few false alerts. This is a decision for clinicians, not for the algorithm.</li>
+      <li>An AI tool that reports a single performance figure has necessarily chosen a threshold: ask which one, and why.</li>
+    </ul>
+
+    <div class="lvl-a">
+      <h3>ROC curve, AUC and predictive value</h3>
+      <p>The <b>ROC curve</b> plots sensitivity against the false alert rate (1 − specificity) for every possible threshold. A perfect test goes through the top left corner; a test that answers at random follows the diagonal. The <b>area under the curve</b> (AUC) sums up the test's ability to <b>rank</b>: it is the probability that a randomly chosen ill patient has a higher score than a randomly chosen healthy person. 0.5: chance; 1: perfection.</p>
+      <p>Vary the prevalence: sensitivity and specificity do not move, but the <b>positive predictive value</b> (the share of alerts that really concern an ill patient) collapses when the disease is rare. An excellent test applied to a population where the disease is rare mostly produces false alerts. This is the classic argument against indiscriminate screening, and a question to ask of any tool evaluated in a specialist centre and then deployed in the general population.</p>
+
+      <h3>Calibration: when the model says 80%, is it 80%?</h3>
+      <p>A good AUC says that the model <b>ranks</b> patients well; it does not say that its percentages are right. A model is <b>well calibrated</b> if, among the patients it assigns an 80% risk, about 80% are actually ill. This is essential whenever the percentage is shown to a clinician or a patient, or is used to compare risks.</p>
+    </div>
+  </div>
+
+  <section class="demo lvl-a" id="cal-demo">
+    <div class="demo-head">
+      <h3>Demo: three models, same AUC, different calibrations</h3>
+      <span class="tag interactive">Interactive</span>
+    </div>
+    <p class="hint" style="min-height:0;margin-top:-.4rem">The three <b>fictitious</b> models rank the 2,000 patients in exactly the same order: their AUC is identical. Only their percentages differ. Each point compares the stated risk (horizontal axis) with the proportion of ill patients actually observed (vertical axis).</p>
+    <div class="demo-grid">
+      <div>
+        <canvas id="calplot" width="420" height="420" style="width:100%;max-width:420px;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:var(--paper)" aria-label="Calibration plot: stated risk against observed proportion"></canvas>
+      </div>
+      <div class="controls">
+        <div class="seg seg-wrap" id="calmodel">
+          <button type="button" data-m="ok" aria-pressed="true">Well calibrated</button>
+          <button type="button" data-m="over">Overconfident</button>
+          <button type="button" data-m="under">Overcautious</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="calauc">-</b><span>AUC (identical for all three)</span></div>
+          <div class="stat"><b id="calerr">-</b><span>average gap between stated and observed risk</span></div>
+        </div>
+        <p class="hint" id="calhint" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="prose">
+    <p class="lvl-a">A poorly calibrated model can often be <b>recalibrated</b> without being retrained, using local data. And calibration degrades easily when the population changes: a model calibrated in another country or another hospital must be rechecked on our own patients.</p>
+
+    <details class="deeper">
+      <summary>Going further: the formulas</summary>
+      <p>For a patient described by the inputs x₁ and x₂:</p>
+      <p class="formula">z = w₁·x₁ + w₂·x₂ + b</p>
+      <p>With the <b>threshold</b> function (Rosenblatt's perceptron): output = 1 if z ≥ 0, otherwise 0. The learning rule is as follows: for each misclassified example, w ← w + η·(y − ŷ)·x, where η is the learning rate.</p>
+      <p>With the <b>sigmoid</b>: output = σ(z) = 1 / (1 + e<sup>−z</sup>), a value between 0 and 1 interpreted as a probability. The <i>cross-entropy</i> (the “average error” shown) is minimised by <b>gradient descent</b>: each weight is corrected by −η × (derivative of the error with respect to that weight). For the sigmoid, this derivative is simply (ŷ − y)·x, averaged over the patients.</p>
+      <p>This sigmoid neuron is mathematically identical to <b>logistic regression</b>, a classic tool of epidemiological studies. Deep learning extends statistics you may already know.</p>
+    </details>
+  </div>
+
+  <section class="quiz prose" data-module="m3">
+    <h2>Quiz: check what you have learned</h2>
+
+    <div class="q" data-answer="2">
+      <p>1. What does “training” a neuron mean?</p>
+      <div class="opts">
+        <button class="opt" type="button">Writing decision rules for it</button>
+        <button class="opt" type="button">Giving it more memory</button>
+        <button class="opt" type="button">Adjusting its weights and bias to reduce its errors on examples</button>
+      </div>
+      <div class="explain">Nobody writes a rule: you start from arbitrary weights and correct them gradually based on the mistakes made on known examples.</div>
+    </div>
+
+    <div class="q" data-answer="0">
+      <p>2. Why does a single neuron fail on the “XOR” dataset?</p>
+      <div class="opts">
+        <button class="opt" type="button">Because it can only draw a straight boundary, and no straight line separates these groups</button>
+        <button class="opt" type="button">Because it does not have enough data</button>
+        <button class="opt" type="button">Because the learning rate is badly set</button>
+      </div>
+      <div class="explain">It is a structural limitation, not a tuning one. Several layers of neurons are needed to draw curved or composite boundaries.</div>
+    </div>
+
+    <div class="q lvl-e" data-answer="1">
+      <p>3. A supplier advertises a model that classifies 100% of patients correctly. How should you react?</p>
+      <div class="opts">
+        <button class="opt" type="button">It is perfect, it can be deployed</button>
+        <button class="opt" type="button">Be wary: with real data there are always ambiguous cases, and such a figure often hides a badly designed test</button>
+        <button class="opt" type="button">It is normal for a well-tuned neuron</button>
+      </div>
+      <div class="explain">As with the “Overlapping” dataset, some patients look alike without having the same outcome: no method reaches 100% on real data. Such a figure should prompt you to ask what data the model was tested on.</div>
+    </div>
+
+    <div class="q lvl-a" data-answer="1">
+      <p>3. What is the advantage of the sigmoid over the all-or-nothing threshold?</p>
+      <div class="opts">
+        <button class="opt" type="button">It makes the neuron faster</button>
+        <button class="opt" type="button">It gives a degree of confidence, and makes learning by gradient descent possible</button>
+        <button class="opt" type="button">It removes all errors</button>
+      </div>
+      <div class="explain">The sigmoid is “smooth”: a small change in weight gives a small change in output. This is what makes it possible to calculate which way to correct each weight.</div>
+    </div>
+
+    <div class="q" data-answer="2">
+      <p>4. The alert threshold of a screening test is lowered. What happens?</p>
+      <div class="opts">
+        <button class="opt" type="button">The test becomes better in every respect</button>
+        <button class="opt" type="button">Fewer ill patients are detected, but with fewer false alerts</button>
+        <button class="opt" type="button">More ill patients are detected, at the cost of more false alerts</button>
+      </div>
+      <div class="explain">Lowering the threshold increases sensitivity and decreases specificity. The right trade-off depends on the use: the cost of a missed case, the cost of a false alert.</div>
+    </div>
+
+    <div class="q lvl-a" data-answer="1">
+      <p>5. A test keeps the same sensitivity and specificity, but is used in a population where the disease is ten times rarer. What happens to its positive predictive value?</p>
+      <div class="opts">
+        <button class="opt" type="button">It stays the same</button>
+        <button class="opt" type="button">It drops sharply: a larger share of alerts are false alerts</button>
+        <button class="opt" type="button">It increases</button>
+      </div>
+      <div class="explain">When the disease is rare, false positives, coming from the large mass of healthy people, become numerous compared with true positives.</div>
+    </div>
+
+    <div class="q lvl-a" data-answer="0">
+      <p>6. Two models have the same AUC. What can we conclude about their risk percentages?</p>
+      <div class="opts">
+        <button class="opt" type="button">Nothing: the AUC measures the ability to rank patients, not whether the percentages are right (calibration)</button>
+        <button class="opt" type="button">That they are identical</button>
+        <button class="opt" type="button">That both are well calibrated</button>
+      </div>
+      <div class="explain">Two models that rank patients in the same order have the same AUC, even if one states 90% where the other states 60%. Calibration has to be checked separately.</div>
+    </div>
+
+    <p class="quiz-result" aria-live="polite"></p>
+  </section>
+
+  <nav class="pager prose">
+    <a href="02-donnees.html">◀ 02-data<small>Learning from data</small></a>
+    <a href="04-reseaux.html">04-networks ▶<small>Networks and gradient descent</small></a>
+  </nav>
+</main>
+
+<footer class="site"><div class="wrap">homelci/understanding-ai<br>Entirely fictitious data.<br>designed and hosted by <a href="https://cv.homelci.fr" target="_blank" rel="noopener" title="Olivier Leuci: CV (opens in a new tab)">olivier.leuci</a></div></footer>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/assistant.js"></script>
+<script src="../../assets/js/neuron.js"></script>
+<script src="../../assets/js/evaluation.js"></script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04. Réseaux et descente de gradient | Comprendre l'IA</title>
+<meta name="description" content="Des neurones en couches et la descente de gradient : comment un réseau apprend en corrigeant ses erreurs, démontré pas à pas.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Comprendre l&#x27;IA">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="04. Réseaux et descente de gradient | Comprendre l'IA">
+<meta property="og:description" content="Des neurones en couches et la descente de gradient : comment un réseau apprend en corrigeant ses erreurs, démontré pas à pas.">
+<meta property="og:url" content="https://ai-course.homelci.fr/modules/04-reseaux.html">
+<meta property="og:image" content="https://ai-course.homelci.fr/assets/img/og-fr-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Comprendre l&#x27;IA : dix modules pour voir comment l&#x27;IA fonctionne vraiment, en manipulant au lieu de lire.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="fr" href="https://ai-course.homelci.fr/modules/04-reseaux.html">
+<link rel="alternate" hreflang="en" href="https://ai-course.homelci.fr/en/modules/04-reseaux.html">
+<link rel="alternate" hreflang="x-default" href="https://ai-course.homelci.fr/modules/04-reseaux.html">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/level.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <div class="brandbox"><a class="brand-mark" href="https://cv.homelci.fr" target="_blank" rel="noopener" aria-label="Olivier Leuci : CV (s'ouvre dans un nouvel onglet)" title="Olivier Leuci : CV (s'ouvre dans un nouvel onglet)">OL<span>_</span></a><a class="brand" href="../" aria-label="Comprendre l'IA, accueil du parcours"><span class="name">comprendre-l-ia</span><span class="home" aria-hidden="true">~</span></a></div>
+    <div class="crumb"><a href="../#parcours">/ modules</a> / <b>04-reseaux</b></div>
+    <div class="tools"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow"><span class="ps">$</span> module 04 / <span class="lvl-e">15</span><span class="lvl-a">30</span> minutes</div>
+    <h1>Réseaux et descente de gradient<span class="cur few" aria-hidden="true">_</span></h1>
+    <div class="cli" role="img" aria-label="Commande : python entrainer.py --epochs 50. Résultat : epoch 50 sur 50, loss 0,08, au départ 2,31."><div aria-hidden="true"><span class="ps">$</span> <span class="cmd" style="--n:31">python entrainer.py --epochs 50</span></div><div class="out" aria-hidden="true"><span class="k">epoch</span> 50/50  <span class="k">loss</span> <span class="v">0,08</span>  (au départ : 2,31)</div></div>
+    <p class="lede">Dans le module 03, un neurone seul butait sur le problème du « OU exclusif » : il ne sait tracer qu'une ligne droite. La solution est d'<b>assembler des neurones en couches</b> : l'idée était connue dès les années 1960, mais la méthode pour entraîner efficacement de tels réseaux ne s'est diffusée que dans les années 1980. Ce module montre pourquoi cela change tout, et comment un réseau entier apprend en corrigeant ses erreurs.</p>
+  </section>
+
+  <div class="prose">
+    <h2 style="margin-top:0">Des neurones en équipe</h2>
+    <div class="lvl-e">
+    <p>Un neurone seul ne sait tracer qu'une ligne droite. L'idée est d'en faire travailler <b>plusieurs ensemble</b>, organisés en étages successifs, qu'on appelle des <b>couches</b> :</p>
+    <ul>
+      <li>au premier étage, chaque neurone regarde les données (nos deux indicateurs A et B) et pose sa propre question simple ;</li>
+      <li>au dernier étage, un neurone combine leurs réponses et rend la décision finale.</li>
+    </ul>
+    <p>C'est un peu comme une réunion de concertation : chaque spécialiste donne un avis partiel, et la décision tient compte de tous. En combinant plusieurs lignes droites, le réseau peut délimiter des zones de n'importe quelle forme : un couloir, un cercle, une spirale. Les étages intermédiaires sont appelés <b>couches cachées</b>, simplement parce qu'on ne voit pas directement ce qu'ils calculent.</p>
+    </div>
+    <div class="lvl-a">
+    <p>Un réseau de neurones est organisé en <b>couches</b> :</p>
+    <ul>
+      <li>la <b>couche d'entrée</b> reçoit les données (ici, nos deux indicateurs A et B) ;</li>
+      <li>une ou plusieurs <b>couches cachées</b> : chaque neurone y trace sa propre ligne de partage, exactement comme le neurone du module 03 ;</li>
+      <li>la <b>couche de sortie</b> combine les avis des neurones cachés pour produire la décision finale.</li>
+    </ul>
+    <p>En combinant plusieurs lignes droites, le réseau peut délimiter des zones de forme quelconque : un couloir, un cercle, une spirale. Avec suffisamment de neurones, un réseau peut en théorie approcher n'importe quelle frontière de décision.</p>
+    </div>
+    <div class="callout">
+      <strong>Une image pour comprendre</strong>
+      Chaque neurone caché pose une question simple, du type « l'indicateur A est-il plutôt élevé ? ». La couche de sortie combine les réponses, par exemple « A élevé <i>mais pas</i> B ». C'est ainsi que le réseau résout le XOR, que le neurone seul ne pouvait pas résoudre.
+    </div>
+  </div>
+
+  <section class="demo" id="net-demo">
+    <div class="demo-head">
+      <h3>Démo : construisez votre réseau</h3>
+      <span class="tag interactive">Interactif</span>
+    </div>
+    <p class="hint lvl-e" style="min-height:0;margin-top:-.4rem">Choisissez un jeu de patients fictifs, choisissez le nombre d'étages intermédiaires et de neurones, puis lancez l'apprentissage. Sous le graphique, le schéma montre ce que « voit » chaque neurone : orange là où il s'active, vert là où il reste calme.</p>
+    <p class="hint lvl-a" style="min-height:0;margin-top:-.4rem">Choisissez un jeu de patients fictifs, réglez la taille du réseau et lancez l'apprentissage. Le schéma montre ce que « voit » chaque neurone : les petits carrés indiquent, pour chaque zone du graphique, si ce neurone s'active (orange) ou non (vert).</p>
+
+    <div class="demo-grid">
+      <div>
+        <canvas class="plot" id="netplot" width="560" height="560" aria-label="Patients fictifs et frontière de décision apprise par le réseau"></canvas>
+        <div class="legend" style="margin-top:.6rem">
+          <span><i style="background:var(--viz-pos)"></i>À surveiller</span>
+          <span><i style="background:var(--viz-neg)"></i>Pas d'alerte</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div>
+          <div style="font-size:.85rem;font-weight:600;margin-bottom:.35rem">Jeu de données (fictif)</div>
+          <div class="seg" id="netds">
+            <button type="button" data-ds="xor" aria-pressed="true">XOR</button>
+            <button type="button" data-ds="circle">Cercle</button>
+            <button type="button" data-ds="spiral">Spirale</button>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:.85rem;font-weight:600;margin-bottom:.35rem"><span class="lvl-e">Étages intermédiaires (couches cachées)</span><span class="lvl-a">Couches cachées</span></div>
+          <div class="seg" id="netlayers">
+            <button type="button" data-l="0">Aucune</button>
+            <button type="button" data-l="1" aria-pressed="true">1</button>
+            <button type="button" data-l="2">2</button>
+          </div>
+        </div>
+        <div class="ctrl"><label for="netwidth"><span class="lvl-e">Neurones par étage</span><span class="lvl-a">Neurones par couche cachée</span> <output id="netwidthv"></output></label><input type="range" id="netwidth" min="1" max="8" step="1" value="4"></div>
+        <div class="ctrl lvl-a"><label for="netlr">Pas d'apprentissage <output id="netlrv"></output></label><input type="range" id="netlr" min="0.005" max="0.5" step="0.005" value="0.1"></div>
+
+        <div class="stats">
+          <div class="stat"><b id="netacc">-</b><span>de patients bien classés</span></div>
+          <div class="stat"><b id="netepoch">0</b><span><span class="lvl-e">passages sur les données</span><span class="lvl-a">passages sur les données (époques)</span></span></div>
+        </div>
+        <canvas id="netloss" width="400" height="110" style="width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:var(--paper)" aria-label="Évolution de l'erreur pendant l'apprentissage"></canvas>
+
+        <div class="btn-row">
+          <button class="btn" type="button" id="nettrain">▶ Entraîner</button>
+          <button class="btn ghost" type="button" id="netreset"><span class="lvl-e">↺ Nouveau départ</span><span class="lvl-a">↺ Nouveaux poids</span></button>
+        </div>
+        <p class="hint" id="nethint" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:1.2rem">À l'intérieur du réseau <span style="font-family:var(--sans);font-size:.85rem;font-weight:400;color:var(--ink-soft)"><span class="lvl-e">(l'épaisseur des traits indique l'importance de chaque lien)</span><span class="lvl-a">(traits orange : poids positifs, bleus : négatifs ; épaisseur = importance)</span></span></h3>
+    <canvas id="netdiagram" width="640" height="320" style="width:100%;max-width:760px;height:auto;display:block;margin:0 auto" aria-label="Schéma du réseau : ce que voit chaque neurone"></canvas>
+  </section>
+
+  <div class="prose">
+    <h3>Ce que vous pouvez observer</h3>
+    <ul>
+      <li><b>Sans <span class="lvl-e">étage intermédiaire</span><span class="lvl-a">couche cachée</span></b>, le réseau n'est qu'un neurone : il retrouve la limite du module 03 et plafonne sur le XOR.</li>
+      <li><b>Avec <span class="lvl-e">un étage de 2 à 4 neurones</span><span class="lvl-a">une couche cachée de 2 à 4 neurones</span></b>, le XOR est résolu. Regardez le schéma : chaque neurone <span class="lvl-e">intermédiaire</span><span class="lvl-a">caché</span> a appris une ligne différente, et la sortie les combine.</li>
+      <li><b>Le cercle</b> demande au moins 3 neurones cachés : il faut au minimum trois lignes pour encercler une zone.</li>
+      <li><b>La spirale</b> est beaucoup plus difficile. Il faut davantage de neurones et souvent deux <span class="lvl-e">étages</span><span class="lvl-a">couches</span>. C'est l'intérêt des réseaux <i>profonds</i> (le « deep » de <i>deep learning</i>) : les couches successives construisent des formes de plus en plus complexes à partir de formes simples.</li>
+      <li>Relancez avec « <span class="lvl-e">Nouveau départ</span><span class="lvl-a">Nouveaux poids</span> » : le réseau ne trouve pas toujours la même solution, et il échoue parfois. Le point de départ compte.</li>
+    </ul>
+  </div>
+
+  <div class="prose">
+    <h2>Comment le réseau apprend : la descente de gradient</h2>
+    <div class="lvl-e">
+    <p>Au départ, les réglages du réseau sont tirés au hasard : ses réponses sont mauvaises. On compte ses <b>erreurs</b> sur les exemples d'entraînement. Imaginez un paysage de montagne : chaque endroit correspond à une façon de régler le réseau, et l'altitude au nombre d'erreurs. Les sommets sont les mauvais réglages, les vallées les bons.</p>
+    <p>Apprendre, c'est descendre vers une vallée. Mais le réseau est comme un randonneur dans le brouillard : il ne voit pas la vallée, il sent seulement la <b>pente sous ses pieds</b>. Il fait un pas dans la direction qui descend le plus, puis recommence. C'est la <b>descente de gradient</b> (le gradient, c'est la pente). La longueur de chaque pas est un réglage important.</p>
+    </div>
+    <div class="lvl-a">
+    <p>Un réseau commence avec des poids tirés au hasard : ses réponses sont mauvaises. On mesure son <b>erreur</b> sur les exemples d'entraînement. Chaque réglage possible des poids correspond à une valeur d'erreur : on peut se représenter cela comme un <b>paysage</b>, avec des collines (beaucoup d'erreurs) et des vallées (peu d'erreurs).</p>
+    <p>Apprendre, c'est descendre dans ce paysage. Mais le réseau est comme un randonneur dans le brouillard : il ne voit pas la vallée, il sent seulement la <b>pente sous ses pieds</b>. Il fait donc un pas dans la direction qui descend le plus, puis recommence. Cette pente s'appelle le <b>gradient</b>, et la longueur du pas est le <b>pas d'apprentissage</b>.</p>
+    </div>
+  </div>
+
+  <section class="demo" id="gd-demo">
+    <div class="demo-head">
+      <h3>Démo : la bille dans le paysage d'erreur</h3>
+      <span class="tag interactive">Interactif</span>
+    </div>
+    <p class="hint lvl-e" style="min-height:0;margin-top:-.4rem">Une carte vue du ciel : chaque point est une façon de régler le réseau. Plus c'est foncé, moins il fait d'erreurs. <b>Cliquez sur la carte</b> pour poser la bille, puis lancez la descente.</p>
+    <p class="hint lvl-a" style="min-height:0;margin-top:-.4rem">Chaque point de la carte est un réglage possible de deux poids. Plus c'est foncé, plus l'erreur est faible. <b>Cliquez sur la carte</b> pour placer la bille, puis lancez la descente.</p>
+    <div class="demo-grid">
+      <div>
+        <canvas class="plot" id="gdplot" width="560" height="560" aria-label="Carte d'un paysage d'erreur et trajectoire de la descente de gradient"></canvas>
+      </div>
+      <div class="controls">
+        <div>
+          <div style="font-size:.85rem;font-weight:600;margin-bottom:.35rem">Paysage</div>
+          <div class="seg" id="gdland">
+            <button type="button" data-land="bowl" aria-pressed="true">Cuvette</button>
+            <button type="button" data-land="valley">Vallée étroite</button>
+            <button type="button" data-land="multi">Plusieurs creux</button>
+          </div>
+        </div>
+        <div class="ctrl"><label for="gdlr"><span class="lvl-e">Taille des pas</span><span class="lvl-a">Pas d'apprentissage</span> <output id="gdlrv"></output></label><input type="range" id="gdlr" min="0.01" max="1.2" step="0.01" value="0.1"></div>
+        <div class="stats">
+          <div class="stat"><b id="gdsteps">0</b><span>pas effectués</span></div>
+          <div class="stat"><b id="gdloss">-</b><span>erreur à la position de la bille</span></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" type="button" id="gdrun">▶ Descendre</button>
+          <button class="btn ghost" type="button" id="gdstep">Un pas</button>
+          <button class="btn ghost" type="button" id="gdreset">↺ Replacer</button>
+        </div>
+        <p class="hint" id="gdhint" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="prose">
+    <h3>Les leçons de la bille</h3>
+    <ul>
+      <li><b>Pas trop petit</b> : la bille descend sûrement, mais très lentement. Entraîner un grand modèle coûterait alors des semaines de calcul supplémentaires.</li>
+      <li><b>Pas trop grand</b> : dans la vallée étroite, la bille rebondit d'un versant à l'autre, voire est éjectée. L'apprentissage diverge.</li>
+      <li><b>Plusieurs creux</b> : la bille s'arrête dans le premier creux qu'elle rencontre, qui n'est pas forcément le plus profond. On parle de <b>minimum local</b> : une solution correcte, mais pas la meilleure. C'est pourquoi deux entraînements du même réseau peuvent donner des résultats différents.</li>
+    </ul>
+    <p class="lvl-a">Une nuance importante pour les grands réseaux : avec des millions de dimensions, il est rare d'être coincé dans un creux sans issue, car il existe presque toujours une direction qui descend encore. Les vrais obstacles sont plutôt les <b>plateaux</b> et les <b>cols</b> (points-selles), où la pente est presque nulle et l'apprentissage ralentit. Et les creux atteints se valent souvent à peu près. Le minimum local reste une bonne image pour les petits réseaux, comme ceux de ce module.</p>
+    <p class="lvl-e">Un vrai réseau n'a pas deux réglages mais des milliers, voire des centaines de milliards pour les grands modèles de langage : impossible de dessiner son paysage. Le principe reste pourtant exactement celui de la bille.</p>
+    <p class="lvl-a">Un vrai réseau ne se déplace pas sur une carte à deux dimensions mais dans un espace avec <b>autant de dimensions que de poids</b> : quelques dizaines dans la démo ci-dessus, et des centaines de milliards dans les grands modèles de langage. Le principe est pourtant exactement le même.</p>
+
+    <h2>La rétropropagation : à qui la faute ?</h2>
+    <p class="lvl-e">Reste une question : quand le réseau se trompe, lequel de ses milliers de réglages faut-il corriger, et de combien ? La méthode, popularisée dans les années 1980, s'appelle la <b>rétropropagation</b>. Elle part de l'erreur constatée à la sortie et remonte le réseau étage par étage, vers l'entrée, en calculant la part de responsabilité de chaque réglage. Chacun est ensuite corrigé en proportion de sa responsabilité.</p>
+    <p class="lvl-a">Reste une question : quand le réseau se trompe, comment savoir quel poids corriger, et de combien ? C'est le rôle de la <b>rétropropagation</b> (1986, voir le <a href="01-histoire.html">module 01</a>). L'erreur constatée en sortie est « remontée » couche par couche, vers l'entrée. À chaque étape, on calcule la part de responsabilité de chaque poids dans l'erreur finale. Chaque poids est ensuite corrigé en proportion.</p>
+    <p>On peut comparer cela à l'analyse d'un événement indésirable : on part du résultat et on remonte la chaîne des causes pour attribuer à chaque étape sa contribution, puis on corrige chaque étape en conséquence.</p>
+    <p class="lvl-a">La démo suivante fait ce calcul à la main, sur un réseau minuscule : deux entrées, deux neurones cachés, une sortie, et un seul patient.</p>
+  </div>
+
+  <section class="demo lvl-a" id="bp-demo">
+    <div class="demo-head">
+      <h3>Démo : la rétropropagation pas à pas</h3>
+      <span class="tag interactive">Interactif</span>
+    </div>
+    <p class="hint" style="min-height:0;margin-top:-.4rem">Un patient <b>fictif</b> : indicateur A = 1, indicateur B = 0, et il est réellement « à surveiller » (cible y = 1). Les neurones utilisent la sigmoïde, l'erreur est l'entropie croisée, le pas d'apprentissage η vaut 1. Avancez étape par étape.</p>
+    <div class="demo-grid">
+      <div>
+        <svg id="bpsvg" viewBox="0 0 600 270" class="bp-svg" role="img" aria-label="Réseau de deux entrées, deux neurones cachés et une sortie, avec les poids, les valeurs calculées et les gradients"></svg>
+        <div class="legend" style="margin-top:.4rem">
+          <span><i style="background:var(--viz-ink)"></i>Poids</span>
+          <span><i style="background:var(--viz-neg)"></i>Valeurs (passe avant)</span>
+          <span><i style="background:var(--viz-pos)"></i>Gradients (passe arrière)</span>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="stats">
+          <div class="stat"><b id="bpiter">0</b><span>mises à jour effectuées</span></div>
+          <div class="stat"><b id="bploss">-</b><span>erreur sur ce patient</span></div>
+        </div>
+        <div class="bp-step"><b id="bptitle"></b><div id="bpcalc" class="bp-calc" aria-live="polite"></div></div>
+        <div class="btn-row">
+          <button class="btn" type="button" id="bpnext">Étape suivante</button>
+          <button class="btn ghost" type="button" id="bpfast">+ 20 mises à jour</button>
+          <button class="btn ghost" type="button" id="bpreset">↺ Recommencer</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="prose">
+    <h2>Éviter le « par cœur »</h2>
+    <p>Un grand réseau a assez de <span class="lvl-e">réglages</span><span class="lvl-a">paramètres</span> pour apprendre ses exemples par cœur : c'est le surapprentissage vu au module 02. Quelques techniques simples l'en empêchent, et tout réseau sérieux les utilise :</p>
+    <ul>
+      <li><b>l'arrêt précoce</b> : on surveille l'erreur sur les données de validation pendant l'entraînement, et l'on s'arrête quand elle remonte, même si l'erreur d'entraînement baisse encore ;</li>
+      <li><b>l'augmentation de données</b> : on montre au réseau des variantes des exemples (image légèrement tournée, recadrée, éclaircie), pour qu'il retienne l'essentiel plutôt que les détails ;</li>
+      <li><b>la régularisation</b> : <span class="lvl-e">on pénalise les réglages trop extrêmes, ou l'on « éteint » au hasard une partie des neurones à chaque passage, pour que le réseau ne dépende d'aucun en particulier.</span><span class="lvl-a">on pénalise les poids trop grands (<i>weight decay</i>), ou l'on désactive au hasard une partie des neurones à chaque passage (<i>dropout</i>), pour que le réseau ne dépende d'aucun en particulier.</span></li>
+    </ul>
+
+    <details class="deeper">
+      <summary>Pour aller plus loin : vocabulaire et formules</summary>
+      <ul>
+        <li><b>Paramètres</b> : l'ensemble des poids et biais du réseau. Le réseau de la démo en a quelques dizaines. GPT-3 (2020) en comptait 175 milliards.</li>
+        <li><b>Époque</b> : un passage complet sur toutes les données d'entraînement.</li>
+        <li><b>Mini-lot (<i>batch</i>)</b> : en pratique, on ne calcule pas la pente sur toutes les données à la fois mais sur un petit paquet tiré au hasard (descente de gradient <i>stochastique</i>). C'est plus rapide et le « bruit » qui en résulte aide à sortir de certains minima locaux.</li>
+        <li><b>Fonction d'activation</b> : sans elle, empiler des couches ne servirait à rien, car une combinaison de fonctions linéaires reste linéaire (une droite). La démo utilise la <b>tangente hyperbolique</b> (tanh) dans les couches cachées. Les grands réseaux utilisent plutôt <b>ReLU</b> : max(0, z).</li>
+        <li><b>Optimiseurs</b> : des variantes de la descente de gradient (élan ou <i>momentum</i>, Adam) adaptent automatiquement le pas. La démo du réseau utilise une descente de gradient avec élan.</li>
+        <li><b>Évanouissement du gradient</b> : la règle de dérivation en chaîne (ci-dessous) multiplie les dérivées couche après couche. Avec la sigmoïde, ces dérivées sont petites, et dans un réseau profond leur produit devient minuscule : les premières couches n'apprennent presque plus. ReLU, une bonne initialisation des poids, la normalisation des couches et les connexions résiduelles (ResNet, 2015, module 05) ont levé ce verrou.</li>
+      </ul>
+      <p>La mise à jour d'un poids w s'écrit :</p>
+      <p class="formula">w ← w − η · ∂E/∂w</p>
+      <p>où η est le pas d'apprentissage et ∂E/∂w la dérivée de l'erreur E par rapport à ce poids. La rétropropagation calcule toutes ces dérivées en une seule passe arrière grâce à la <b>règle de dérivation en chaîne</b> : la dérivée par rapport à un poids d'une couche profonde est le produit des dérivées des couches qui la séparent de la sortie.</p>
+    </details>
+  </div>
+
+  <section class="quiz prose" data-module="m4">
+    <h2>Quiz : vérifiez vos acquis</h2>
+
+    <div class="q" data-answer="1">
+      <p>1. Pourquoi un réseau à plusieurs couches réussit-il là où un neurone seul échoue (XOR, cercle) ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Parce qu'il calcule plus vite</button>
+        <button class="opt" type="button">Parce qu'il combine plusieurs lignes de partage pour former des frontières de forme quelconque</button>
+        <button class="opt" type="button">Parce qu'il dispose de plus de données</button>
+      </div>
+      <div class="explain">Chaque neurone caché trace une ligne. La couche suivante combine ces lignes pour délimiter des zones complexes.</div>
+    </div>
+
+    <div class="q" data-answer="0">
+      <p>2. Que se passe-t-il si les pas de correction (le « pas d'apprentissage ») sont trop grands ?</p>
+      <div class="opts">
+        <button class="opt" type="button">L'apprentissage oscille, voire diverge</button>
+        <button class="opt" type="button">Le modèle apprend mieux</button>
+        <button class="opt" type="button">Le modèle devient plus précis mais plus lent</button>
+      </div>
+      <div class="explain">Comme la bille dans la vallée étroite : des pas trop grands font sauter d'un versant à l'autre au lieu de descendre.</div>
+    </div>
+
+    <div class="q" data-answer="2">
+      <p>3. Qu'est-ce qu'un minimum local ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Le meilleur réglage possible du réseau</button>
+        <button class="opt" type="button">Une erreur de programmation</button>
+        <button class="opt" type="button">Un creux du paysage d'erreur où l'apprentissage s'arrête, sans que ce soit forcément le meilleur réglage</button>
+      </div>
+      <div class="explain">La descente de gradient ne voit que la pente locale. Elle peut s'arrêter dans un creux qui n'est pas le plus profond.</div>
+    </div>
+
+    <div class="q" data-answer="1">
+      <p>4. À quoi sert la rétropropagation ?</p>
+      <div class="opts">
+        <button class="opt" type="button">À faire circuler les données de l'entrée vers la sortie</button>
+        <button class="opt" type="button">À calculer, pour chaque poids, sa part de responsabilité dans l'erreur, afin de savoir comment le corriger</button>
+        <button class="opt" type="button">À sauvegarder le réseau</button>
+      </div>
+      <div class="explain">L'erreur est remontée de la sortie vers l'entrée, couche par couche. Chaque poids reçoit ainsi la correction qui le concerne.</div>
+    </div>
+
+    <div class="q lvl-a" data-answer="2">
+      <p>5. Dans la démo pas à pas, pourquoi les poids qui partent de l'indicateur B ne changent-ils pas ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Parce qu'ils sont déjà optimaux</button>
+        <button class="opt" type="button">Parce que la rétropropagation ne corrige que la dernière couche</button>
+        <button class="opt" type="button">Parce que B vaut 0 pour ce patient : leur gradient, égal à δ × B, est nul</button>
+      </div>
+      <div class="explain">Le gradient d'un poids est le produit de la responsabilité du neurone d'arrivée par l'activité transmise. Une entrée nulle ne transmet rien, donc ne reçoit aucune correction sur cet exemple.</div>
+    </div>
+
+    <p class="quiz-result" aria-live="polite"></p>
+  </section>
+
+  <nav class="pager prose">
+    <a href="03-neurone.html">◀ 03-neurone<small>Le neurone artificiel</small></a>
+    <a href="05-architectures.html">05-architectures ▶<small>Les grandes architectures</small></a>
+  </nav>
+</main>
+
+<footer class="site"><div class="wrap">homelci/comprendre-l-ia<br>Données entièrement fictives.<br>conçu et hébergé par <a href="https://cv.homelci.fr" target="_blank" rel="noopener" title="Olivier Leuci : CV (s'ouvre dans un nouvel onglet)">olivier.leuci</a></div></footer>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/assistant.js"></script>
+<script src="../assets/js/network.js"></script>
+<script src="../assets/js/backprop.js"></script>
+</body>
+</html>

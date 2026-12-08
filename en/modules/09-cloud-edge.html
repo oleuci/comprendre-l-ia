@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09. Cloud, local, edge: the right size | Understanding AI</title>
+<meta name="description" content="Cloud, local server or device: choosing where to run an AI according to confidentiality, cost, speed and environmental footprint.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Understanding AI">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="09. Cloud, local, edge: the right size | Understanding AI">
+<meta property="og:description" content="Cloud, local server or device: choosing where to run an AI according to confidentiality, cost, speed and environmental footprint.">
+<meta property="og:url" content="https://ai-course.homelci.fr/en/modules/09-cloud-edge.html">
+<meta property="og:image" content="https://ai-course.homelci.fr/assets/img/og-en-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Understanding AI: ten modules to see how AI really works, by doing rather than reading.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="fr" href="https://ai-course.homelci.fr/modules/09-cloud-edge.html">
+<link rel="alternate" hreflang="en" href="https://ai-course.homelci.fr/en/modules/09-cloud-edge.html">
+<link rel="alternate" hreflang="x-default" href="https://ai-course.homelci.fr/modules/09-cloud-edge.html">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/level.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <div class="brandbox"><a class="brand-mark" href="https://cv.homelci.fr" target="_blank" rel="noopener" aria-label="Olivier Leuci: CV (opens in a new tab)" title="Olivier Leuci: CV (opens in a new tab)">OL<span>_</span></a><a class="brand" href="../" aria-label="Understanding AI, course home"><span class="name">understanding-ai</span><span class="home" aria-hidden="true">~</span></a></div>
+    <div class="crumb"><a href="../#parcours">/ modules</a> / <b>09-cloud-edge</b></div>
+    <div class="tools"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow"><span class="ps">$</span> module 09 / <span class="lvl-e">20</span><span class="lvl-a">30</span> minutes</div>
+    <h1>Cloud, local, edge: the right size<span class="cur few" aria-hidden="true">_</span></h1>
+    <div class="cli" role="img" aria-label="Command: python size.py --params 70e9 --bits 4. Output: about 42 GB, does not fit on a 32 GB card."><div aria-hidden="true"><span class="ps">$</span> <span class="cmd" style="--n:37">python size.py --params 70e9 --bits 4</span></div><div class="out" aria-hidden="true"><span class="k">≈ 42 GB</span>: <span class="o">does not fit</span> on a 32 GB card</div></div>
+    <p class="lede">The same AI service can run in a data centre on the other side of the world, on a server in your organisation, on your computer or in a sensor. This choice determines confidentiality, cost, speed and environmental footprint. This module shows that you do not always need the biggest model, and that by stacking a few techniques you can divide the computing bill by ten, by a hundred, sometimes more.</p>
+  </section>
+
+  <div class="prose">
+    <h2 style="margin-top:0">1. Four ways to use a model</h2>
+    <p>Behind the word “AI”, there is always a model computing somewhere. Depending on where it runs, there are four situations:</p>
+    <table class="recap">
+      <thead><tr><th>Where the model runs</th><th>The data</th><th>Strengths</th><th>Limits</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td><b>An online application</b> (chat assistant, office software with built-in AI)</td><td>Goes to the vendor</td><td>Nothing to install, the most powerful models</td><td>Little control over the data, the model and how it changes</td><td>Drafting, summarising, translating non-sensitive documents</td></tr>
+        <tr><td><b>An API</b> (also called an <i>endpoint</i>): a program sends its requests to a model hosted by a provider</td><td>Goes to the provider, within a framework set by contract</td><td>Choice of model, pay as you go, integration into your software</td><td>Dependence on the provider and its jurisdiction, costs that rise with usage</td><td>Business software that sorts requests or extracts information</td></tr>
+        <tr><td><b>Locally, on an organisation's server</b>, with or without a graphics card</td><td>Stays with you</td><td>Confidentiality, predictable cost, open models of your choice</td><td>Hardware, operations and skills to plan for; the largest models out of reach</td><td>An internal assistant for documentation, meeting transcription</td></tr>
+        <tr><td><b>At the <i>edge</i></b>, meaning on the device itself: workstation, phone, sensor, machine</td><td>Never leaves the device</td><td>Works without a network, instant response, very frugal</td><td>Only small models, limited power</td><td>Offline dictation, sorting photos, detecting faults on a machine</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:1rem">These options can be combined. A single service can handle everything sensitive or simple locally, and only send to a large external model the requests that justify it, once personal information has been removed.</p>
+
+    <h3>Graphics card or processor?</h3>
+    <p class="lvl-e">A model means billions of multiplications. A <b>graphics card</b> (GPU) does them by the thousand in parallel: it is essential for training a model and very useful for making it answer many users quickly. But a small model runs well on the <b>processor</b> (CPU) of a recent computer, and phones now include chips dedicated to AI (NPUs). For individual use or a small service, a graphics card is not always necessary.</p>
+    <p class="lvl-a">A model means billions of multiplications. A <b>graphics card</b> (GPU) runs them massively in parallel: it is essential for training and for serving many users at once. But when a model generates text for a single user, the limiting factor is often not computation: it is <b>memory speed</b>. To produce each token, all the weights have to be read again. Hence a rough rule: <b>tokens per second ≈ memory bandwidth ÷ model size</b>. A 2.5 GB model on a laptop whose memory delivers 100 GB/s tops out at around 40 tokens per second, which is comfortable. A 40 GB model on the same laptop would drop to 2 or 3 tokens per second. Recent processors, unified memory chips and phone NPUs therefore make small models very usable without a graphics card.</p>
+
+    <h2>2. What decides everything: memory</h2>
+    <p>For a model to run, its parameters must fit in memory. The calculation is simple:</p>
+    <p class="formula">memory ≈ number of parameters × bytes per parameter</p>
+    <p>A parameter stored in 16 bits takes up 2 bytes. <b>Quantisation</b> means encoding it on fewer bits (8, 4, sometimes fewer), accepting a small loss of precision, often barely measurable at 8 bits and moderate at 4 bits. Add about 20% for the context and running overhead, more with long documents. Try it:</p>
+  </div>
+
+  <section class="demo" id="mem-demo">
+    <div class="demo-head">
+      <h3>Demo: does this model fit on my machine?</h3>
+      <span class="tag interactive">Interactive</span>
+    </div>
+    <p class="hint" style="min-height:0;margin-top:-.4rem">Choose the size of the model and its precision. Machine capacities are orders of magnitude: the memory actually available to the model, once the system and other software have taken their share. The speeds assume a classic model, in which every parameter works on each token; a mixture of experts (below) runs much faster at the same size.</p>
+    <div class="ctrl"><label>Model size (in billions of parameters)</label></div>
+    <div class="seg seg-wrap" id="memsize" role="group" aria-label="Model size" style="margin-bottom:.8rem"></div>
+    <div class="ctrl"><label>Precision of each parameter</label></div>
+    <div class="seg seg-wrap" id="membits" role="group" aria-label="Precision" style="margin-bottom:1rem"></div>
+    <div class="stats">
+      <div class="stat"><b id="memweights">-</b><span>for the parameters alone</span></div>
+      <div class="stat"><b id="memtotal">-</b><span>with context and running overhead (+20%)</span></div>
+    </div>
+    <div class="hwlist" id="memhw" aria-live="polite"></div>
+    <p class="hint" id="memhint" aria-live="polite"></p>
+  </section>
+
+  <div class="prose">
+    <h3>What the demo shows</h3>
+    <ul>
+      <li>A 4-billion-parameter model quantised to 4 bits takes up about 2.5 GB: it fits on a laptop, or even on a phone.</li>
+      <li>A 70-billion-parameter model, even at 4 bits, needs around forty gigabytes: more than the memory of the most powerful consumer graphics cards (32 GB).</li>
+      <li>The most powerful models have several hundred billion, or even more than a trillion parameters: they only run on multi-card servers, in data centres. <b>Buying a more expensive card does not move this boundary</b>; choosing a model suited to the task does.</li>
+    </ul>
+    <p class="lvl-a">A special case is the <b>mixture of experts</b> (module 05): a 120-billion-parameter model may activate only 5 billion of them for each token. It computes quickly, like a small model, but still has to keep all 120 billion parameters in memory.</p>
+
+    <h2>3. Small models already do a lot of useful work</h2>
+    <p>A riddle posted on LinkedIn by Christophe Nicolle sums up the idea well: a basket of fruit described by size, weight and colour, and a neural network with no pre-training and no labels, which still groups them correctly. The answer, a self-organising map<span class="lvl-a"> (which you can watch learning in the <a href="05-architectures.html#som-demo">module 05 demo</a>)</span>, has a few dozen neurons and learns in a few seconds on any computer. Many real needs look more like this basket of fruit than like a conversation with a universal assistant.</p>
+    <p>A few tasks that a small model, or even a classic method with no giant network, does very well:</p>
+    <ul>
+      <li><b>Classifying</b>: routing residents' letters to the right council department, sorting customer support requests, filtering spam.</li>
+      <li><b>Extracting</b>: reading the amounts and dates on an invoice in a small business, recognising the text of a scanned document (OCR).</li>
+      <li><b>Transcribing and translating</b>: offline dictation, subtitling a meeting, translating a user manual.</li>
+      <li><b>Searching</b>: finding the right passage in internal documentation using embeddings and RAG (module 06).</li>
+      <li><b>Monitoring</b>: detecting abnormal vibration on an industrial machine, unusual power consumption, credit card fraud.</li>
+      <li><b>Protecting</b>: spotting and masking names, addresses or numbers in a document locally <i>before</i> it goes to an external service. In healthcare, for example, this local pseudonymisation means a patient's identity is never exposed.</li>
+    </ul>
+    <p>Their limits are real: a small model knows fewer things, reasons less well on long or novel problems, and is more inclined to invent a fact it does not know. This is offset by specialising it (lightweight fine-tuning, module 06), giving it the right documents (RAG), and keeping the difficult cases for a larger model.</p>
+
+    <div class="callout">
+      <strong>The right reflex: start from the task, not the model</strong>
+      Before choosing a model, ask in this order: do you really need AI (would a rule, a form, a search be enough)? Would a classic learning method (module 02) do? Does a small local model do the job, checked on real cases? Only then do you move up in size, and only for the cases that justify it.
+    </div>
+
+    <h2>4. Stacking the levers</h2>
+    <p>Efficiency techniques do not add up: they <b>multiply</b>. A model ten times smaller, quantised, handling only the requests meant for it, with a cache for repeated questions: each lever divides the bill, and the divisions compound.</p>
+    <ul class="lvl-e">
+      <li><b>A smaller model, specialised</b> for the task, often obtained by <b>distillation</b>: a large model acts as a teacher for a small one (module 06).</li>
+      <li><b>Quantisation</b>: parameters encoded on fewer bits.</li>
+      <li><b>Cascade routing</b>: a small model handles simple requests and only hands over to the large one when it is unsure.</li>
+      <li><b>Mixture of experts</b>: only part of the model works on each word.</li>
+      <li><b>RAG</b>: giving the model the few useful passages rather than whole documents.</li>
+      <li><b>Sober usage</b>: “thinking” mode only when it adds something, short answers, a cache of answers already computed.</li>
+    </ul>
+    <ul class="lvl-a">
+      <li><b>Distillation</b>: a “student” model learns to reproduce the outputs of a “teacher” model. DistilBERT (2019) kept most of BERT's performance with 40% fewer parameters and 60% more speed.</li>
+      <li><b>Quantisation</b>: 8 bits, 4 bits, and even models trained directly with three-valued weights (-1, 0, +1), such as BitNet b1.58 (Microsoft, 2025), which replace most multiplications with additions.</li>
+      <li><b>Pruning</b>: removing connections or blocks that contribute little, then briefly retraining.</li>
+      <li><b>Mixture of experts</b>: only a few “experts” are activated for each token; the computing cost follows the active parameters, not the total.</li>
+      <li><b>Routing and cascades</b>: the FrugalGPT study (Stanford, 2023) showed that a well-tuned cascade of models could match the best model of the time while cutting costs by up to 98% on some tasks.</li>
+      <li><b>Speculative decoding</b>: a small model proposes several tokens ahead, the large one checks them all at once; the answer is identical, obtained two to three times faster.</li>
+      <li><b>Context management</b>: targeted RAG, a cache of attention computations (KV cache) reused across requests, compression of that cache.</li>
+      <li><b>Sober usage</b>: “thinking” mode can produce thousands of invisible tokens before the answer; keeping it for the problems that need it is often the simplest lever.</li>
+    </ul>
+  </div>
+
+  <section class="demo" id="stack-demo">
+    <div class="demo-head">
+      <h3>Demo: divide the computing bill</h3>
+      <span class="tag interactive">Interactive</span>
+    </div>
+    <p class="hint" style="min-height:0;margin-top:-.4rem">A fictitious service receives 1,000 requests a day (questions, summaries, sorting letters). At the start, everything is sent to a very large model, with “thinking” mode on. Tick the levers: the factors are <b>illustrative orders of magnitude</b>, to be measured in each context.</p>
+    <div class="toggles" id="stacklist"></div>
+    <div class="stats">
+      <div class="stat"><b id="stackval">100</b><span>energy used, as an index (100 at the start)</span></div>
+      <div class="stat"><b id="stackdiv">÷ 1</b><span>bill divided by</span></div>
+    </div>
+    <div class="ebar" aria-hidden="true"><i id="stackbar"></i></div>
+    <p class="hint mono" id="stackcalc" style="margin-top:.6rem"></p>
+    <div class="toggles" style="margin-top:.8rem">
+      <label><input type="checkbox" id="stackrebound"> <span><b>Rebound effect</b>: now fast and almost free, the service is used ten times more</span></label>
+    </div>
+    <p class="hint" id="stackhint" aria-live="polite"></p>
+  </section>
+
+  <div class="prose">
+    <h3>What the demo shows</h3>
+    <ul>
+      <li>No lever is a miracle, but three or four modest levers, combined, divide the bill by a hundred or more.</li>
+      <li>Each lever has a price: a small model makes more mistakes on difficult cases, overly aggressive quantisation degrades the answers. Always check quality on a sample of real cases before and after.</li>
+      <li>The <b>rebound effect</b> can cancel everything out: when a service becomes cheap, people use it more. Sobriety also means deciding not to use AI when it adds nothing.</li>
+    </ul>
+
+    <h2>5. Measuring the footprint</h2>
+    <p>The orders of magnitude are becoming clearer, even if methods still differ from one player to another:</p>
+    <ul>
+      <li>According to the International Energy Agency, data centres used around <b>415 TWh</b> of electricity in 2024, or 1.5% of global consumption; this figure could more than double by 2030, with AI the main driver of the increase.</li>
+      <li>Google estimated in 2025 that a median text query to its assistant uses about <b>0.24 Wh</b>, less than nine seconds of television. The figure is self-reported by the company, without independent verification, and only applies to a short question.</li>
+      <li>Mistral AI published a life cycle assessment of its Mistral Large 2 model in 2025, using a method inspired by the French frugal AI standard: about <b>1.14 g of CO<sub>2</sub>e and 45 mL of water</b> for a 400-token answer: this is the impact of use, the training of the model being counted separately (about 20,400 tonnes of CO2e).</li>
+    </ul>
+    <p>These per-query figures look small. What weighs is their <b>multiplication</b>: by billions of queries, by long contexts, by “thinking” mode, by image and video generation, which cost tens to thousands of times more than a short question.</p>
+    <p class="lvl-a">To compare models, public leaderboards measure the energy used on identical tasks: the <b>AI Energy Score</b> (Hugging Face and partners, 2025) gives a rating from one to five stars, the <b>ML.ENERGY Leaderboard</b> (University of Michigan) measures energy per answer. In France, the standards body AFNOR published a <b>general framework for frugal AI</b> (AFNOR Spec 2314) in 2024, which sets out a method to measure and reduce the impact of an AI service and to justify its use. The indicator gaining ground is simple: how many <b>useful tokens per joule</b>.</p>
+
+    <h2>6. What research is preparing</h2>
+    <p class="lvl-e">Energy efficiency has become a major research area. Among the leads: models whose weights take only three values, architectures that read a long text without the cost exploding with its length, models that stop earlier when the question is easy, brain-inspired chips that only compute when a signal changes, and small models trained on better-quality data, which rival much larger models. The human brain runs on about twenty watts: the room for progress remains immense.</p>
+    <ul class="lvl-a">
+      <li><b>Fewer bits</b>: ternary or binary models trained as such (BitNet), with suitable hardware.</li>
+      <li><b>Beyond attention</b>: the cost of attention grows with the square of the text length. State space models (Mamba, 2023) and hybrid architectures handle long sequences at a linear cost, and revisit an idea close to the recurrent networks and reservoir computing of module 05.</li>
+      <li><b>Adaptive computation</b>: early exit when the first layers are enough, mixture of depths, reasoning whose length adjusts to the difficulty.</li>
+      <li><b>Data rather than size</b>: small models trained on carefully chosen or generated data rival models ten times larger on some tasks.</li>
+      <li><b>Hardware</b>: spiking neuromorphic chips, in-memory computing, which avoid costly round trips between memory and processor.</li>
+    </ul>
+    <p class="lvl-a">The human brain runs on about twenty watts: the room for progress remains immense, and it depends as much on the ingenuity of architectures as on the power of hardware.</p>
+
+    <h2>7. A responsibility, not just a constraint</h2>
+    <p>Choosing the right model size is not just a matter of budget. It is a commitment to corporate social and environmental responsibility (CSR), and it ties in with other requirements: a model running in-house protects data better, depends less on a foreign provider, and remains accessible to organisations that lack the means of the biggest players.</p>
+    <ol>
+      <li><b>Start from the task</b> and the expected quality, measured on real cases.</li>
+      <li><b>Try the simplest first</b>: no AI, a classic method, a small local model.</li>
+      <li><b>Stack the levers</b>: specialisation, quantisation, routing, RAG, cache.</li>
+      <li><b>Keep large models</b> for the requests that justify them.</li>
+      <li><b>Measure</b> consumption and usage, and watch for the rebound effect.</li>
+      <li><b>Hold providers to account</b>: energy per request, location and electricity mix of data centres, water, hardware lifespan.</li>
+    </ol>
+
+    <details class="deeper">
+      <summary>Going further: references</summary>
+      <ul>
+        <li>International Energy Agency, <i>Energy and AI</i> (2025).</li>
+        <li>Google, <i>Measuring the environmental impact of delivering AI at Google Scale</i> (2025).</li>
+        <li>Mistral AI, life cycle assessment of Mistral Large 2 (July 2025).</li>
+        <li>AFNOR Spec 2314, <i>General framework for frugal AI</i> (2024).</li>
+        <li>L. Chen, M. Zaharia, J. Zou, <i>FrugalGPT</i> (2023).</li>
+        <li>V. Sanh et al., <i>DistilBERT</i> (2019); S. Ma et al., <i>BitNet b1.58</i> (2024, 2025); A. Gu and T. Dao, <i>Mamba</i> (2023); Y. Leviathan et al., speculative decoding (2023).</li>
+        <li>Hugging Face, <i>AI Energy Score</i>; University of Michigan, <i>ML.ENERGY Leaderboard</i>.</li>
+      </ul>
+    </details>
+  </div>
+
+  <section class="quiz prose" data-module="m9">
+    <h2>Quiz: check what you have learned</h2>
+
+    <div class="q" data-answer="1">
+      <p>1. What first determines whether a model can run on a machine?</p>
+      <div class="opts">
+        <button class="opt" type="button">The processor brand</button>
+        <button class="opt" type="button">The available memory, compared with the number of parameters multiplied by their size in bytes</button>
+        <button class="opt" type="button">The speed of the internet connection</button>
+      </div>
+      <div class="explain">The parameters must fit in memory: about two bytes per parameter at 16 bits, half a byte at 4 bits, plus the context.</div>
+    </div>
+
+    <div class="q" data-answer="2">
+      <p>2. Does a 70-billion-parameter model, quantised to 4 bits, fit on a 32 GB graphics card?</p>
+      <div class="opts">
+        <button class="opt" type="button">Yes, easily</button>
+        <button class="opt" type="button">Yes, quantisation solves everything</button>
+        <button class="opt" type="button">No: it needs about 35 GB for the parameters alone, plus the context</button>
+      </div>
+      <div class="explain">70 billion × 0.5 bytes = 35 GB, plus the context. The largest models, with several hundred billion parameters, are much further out of reach.</div>
+    </div>
+
+    <div class="q" data-answer="0">
+      <p>3. Why can modest efficiency levers divide the bill by a hundred?</p>
+      <div class="opts">
+        <button class="opt" type="button">Because their effects multiply</button>
+        <button class="opt" type="button">Because they remove the need for training</button>
+        <button class="opt" type="button">Because they make the model more intelligent</button>
+      </div>
+      <div class="explain">Dividing by 4, then by 2, then by 3, then by 4 amounts to dividing by nearly 100. That is the point of stacking them.</div>
+    </div>
+
+    <div class="q" data-answer="1">
+      <p>4. What is cascade routing?</p>
+      <div class="opts">
+        <button class="opt" type="button">Sending each request to several models and keeping the longest answer</button>
+        <button class="opt" type="button">Giving simple requests to a small model and only moving to the large one when necessary</button>
+        <button class="opt" type="button">Spreading a model across several servers</button>
+      </div>
+      <div class="explain">Most requests are simple. A small model handles them for a fraction of the cost, and the large model remains available for the difficult cases.</div>
+    </div>
+
+    <div class="q" data-answer="2">
+      <p>5. What is the rebound effect?</p>
+      <div class="opts">
+        <button class="opt" type="button">A model that repeats the same answer</button>
+        <button class="opt" type="button">The heat given off by servers</button>
+        <button class="opt" type="button">Usage that increases because the service has become cheaper, to the point of cancelling out the efficiency gains</button>
+      </div>
+      <div class="explain">Per-request gains are not enough if the number of requests explodes. Measuring usage and asking whether AI is useful is part of sobriety.</div>
+    </div>
+
+    <div class="q lvl-a" data-answer="0">
+      <p>6. For a single user, what most often limits the generation speed of a local model?</p>
+      <div class="opts">
+        <button class="opt" type="button">Memory bandwidth, because each token requires reading all the weights again</button>
+        <button class="opt" type="button">The size of the screen</button>
+        <button class="opt" type="button">The number of attention layers alone</button>
+      </div>
+      <div class="explain">Tokens per second ≈ bandwidth ÷ model size. A model four times smaller therefore runs about four times faster on the same machine.</div>
+    </div>
+
+    <p class="quiz-result" aria-live="polite"></p>
+  </section>
+
+  <nav class="pager prose">
+    <a href="08-ethique.html">◀ 08-ethics<small>Ethics and regulation</small></a>
+    <a href="10-organisation.html">10-organisation ▶<small>Deploying AI in the organisation</small></a>
+  </nav>
+</main>
+
+<footer class="site"><div class="wrap">homelci/understanding-ai<br>Orders of magnitude for learning purposes: real figures depend on the model, the hardware and the usage.<br>designed and hosted by <a href="https://cv.homelci.fr" target="_blank" rel="noopener" title="Olivier Leuci: CV (opens in a new tab)">olivier.leuci</a></div></footer>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/assistant.js"></script>
+<script src="../../assets/js/frugalite.js"></script>
+</body>
+</html>

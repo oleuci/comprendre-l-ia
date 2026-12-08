@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03. Le neurone artificiel | Comprendre l'IA</title>
+<meta name="description" content="Le neurone artificiel, brique de base de l&#x27;IA moderne : trois opérations simples, à régler à la main puis à regarder apprendre tout seul.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Comprendre l&#x27;IA">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="03. Le neurone artificiel | Comprendre l'IA">
+<meta property="og:description" content="Le neurone artificiel, brique de base de l&#x27;IA moderne : trois opérations simples, à régler à la main puis à regarder apprendre tout seul.">
+<meta property="og:url" content="https://ai-course.homelci.fr/modules/03-neurone.html">
+<meta property="og:image" content="https://ai-course.homelci.fr/assets/img/og-fr-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Comprendre l&#x27;IA : dix modules pour voir comment l&#x27;IA fonctionne vraiment, en manipulant au lieu de lire.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="fr" href="https://ai-course.homelci.fr/modules/03-neurone.html">
+<link rel="alternate" hreflang="en" href="https://ai-course.homelci.fr/en/modules/03-neurone.html">
+<link rel="alternate" hreflang="x-default" href="https://ai-course.homelci.fr/modules/03-neurone.html">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/level.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <div class="brandbox"><a class="brand-mark" href="https://cv.homelci.fr" target="_blank" rel="noopener" aria-label="Olivier Leuci : CV (s'ouvre dans un nouvel onglet)" title="Olivier Leuci : CV (s'ouvre dans un nouvel onglet)">OL<span>_</span></a><a class="brand" href="../" aria-label="Comprendre l'IA, accueil du parcours"><span class="name">comprendre-l-ia</span><span class="home" aria-hidden="true">~</span></a></div>
+    <div class="crumb"><a href="../#parcours">/ modules</a> / <b>03-neurone</b></div>
+    <div class="tools"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow"><span class="ps">$</span> module 03 / <span class="lvl-e">15</span><span class="lvl-a">30</span> minutes</div>
+    <h1>Le neurone artificiel<span class="cur few" aria-hidden="true">_</span></h1>
+    <div class="cli" role="img" aria-label="Commande : python neurone.py --patient 042. Résultat : score 0,74, au-dessus du seuil 0,6 : à surveiller."><div aria-hidden="true"><span class="ps">$</span> <span class="cmd" style="--n:31">python neurone.py --patient 042</span></div><div class="out" aria-hidden="true"><span class="k">score</span> <span class="v">0,74</span>, au-dessus du seuil 0,6 : <span class="o">à surveiller</span></div></div>
+    <p class="lede">Avant de parler de réseaux de milliards de paramètres, regardons leur brique de base. Un neurone artificiel ne fait que trois opérations, toutes simples. Vous allez le régler à la main, puis le regarder apprendre tout seul.</p>
+  </section>
+
+  <div class="prose">
+    <h2 style="margin-top:0">Ce que fait un neurone</h2>
+    <div class="lvl-e">
+    <p>Prenons un exemple fictif : décider si un patient est « à surveiller » à partir de <b>deux indicateurs</b>, A et B (par exemple deux résultats d'analyse). Le même raisonnement vaudrait pour une transaction bancaire à vérifier ou une pièce à contrôler en sortie d'usine. Le neurone fait un peu comme un professionnel qui pèse plusieurs éléments :</p>
+    <ol>
+      <li>il donne à chaque indicateur une <b>importance</b> : forte, faible, ou même inverse (« plus c'est élevé, moins c'est inquiétant ») ;</li>
+      <li>il fait la somme et la compare à un <b>niveau d'exigence</b>, plus ou moins prudent ;</li>
+      <li>il donne sa <b>réponse</b> : oui ou non, ou bien un degré de confiance entre 0 et 100 %.</li>
+    </ol>
+    <p>C'est tout. <b>« Apprendre », pour un neurone, c'est trouver tout seul les bonnes importances et le bon niveau d'exigence, à partir d'exemples.</b> Les spécialistes appellent ces réglages des <i>poids</i> et un <i>biais</i>. Un grand modèle de langage repose sur le même principe (des réglages ajustés à partir d'exemples), avec des milliards de réglages et des briques plus élaborées.</p>
+    </div>
+    <div class="lvl-a">
+    <p>Prenons un exemple fictif : décider si un patient est « à surveiller » à partir de <b>deux indicateurs</b>, A et B (par exemple deux résultats d'analyse normalisés ; ce pourrait être aussi bien deux indicateurs d'une transaction bancaire ou d'une pièce industrielle). Le neurone :</p>
+    <ol>
+      <li><b>Pondère</b> chaque entrée : il multiplie l'indicateur A par un <b>poids</b> w₁ et l'indicateur B par un poids w₂. Un poids élevé signifie « cet indicateur compte beaucoup » ; un poids négatif signifie « plus il est élevé, moins c'est inquiétant ».</li>
+      <li><b>Additionne</b> le tout, plus un <b>biais</b> b, qui règle le niveau d'exigence global (plus ou moins prudent).</li>
+      <li><b>Décide</b> grâce à une <b>fonction d'activation</b> : soit un seuil tout-ou-rien (oui ou non), soit une courbe douce, la sigmoïde, qui donne un degré de confiance entre 0 et 1.</li>
+    </ol>
+    <p>C'est tout. <b>« Apprendre », pour un neurone, c'est trouver les bonnes valeurs de w₁, w₂ et b.</b> Un grand modèle de langage repose sur le même principe, avec des milliards de poids : ses neurones utilisent d'autres fonctions d'activation que la sigmoïde, et il ajoute le mécanisme d'attention (module 05).</p>
+    </div>
+  </div>
+
+  <section class="demo" id="neuron-demo">
+    <div class="demo-head">
+      <h3>Démo : réglez le neurone vous-même</h3>
+      <span class="tag interactive">Interactif</span>
+    </div>
+
+    <div class="demo-grid">
+      <div>
+        <canvas class="plot" id="plot" width="560" height="560" aria-label="Nuage de points des patients fictifs et frontière de décision du neurone"></canvas>
+        <div class="legend" style="margin-top:.6rem">
+          <span><i style="background:var(--viz-pos)"></i>À surveiller</span>
+          <span><i style="background:var(--viz-neg)"></i>Pas d'alerte</span>
+          <span><i style="background:var(--paper);border:2px solid var(--viz-ink)"></i>Point mal classé (cerclé)</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div>
+          <div style="font-size:.85rem;font-weight:600;margin-bottom:.35rem">Jeu de données (fictif)</div>
+          <div class="seg" id="dataset">
+            <button type="button" data-ds="simple" aria-pressed="true">Simple</button>
+            <button type="button" data-ds="overlap">Chevauchant</button>
+            <button type="button" data-ds="xor">XOR</button>
+          </div>
+        </div>
+
+        <div class="ctrl"><label for="w1"><span class="lvl-e">Importance de l'indicateur A</span><span class="lvl-a">Poids w₁ (indicateur A)</span> <output id="w1v"></output></label><input type="range" id="w1" min="-6" max="6" step="0.05"></div>
+        <div class="ctrl"><label for="w2"><span class="lvl-e">Importance de l'indicateur B</span><span class="lvl-a">Poids w₂ (indicateur B)</span> <output id="w2v"></output></label><input type="range" id="w2" min="-6" max="6" step="0.05"></div>
+        <div class="ctrl"><label for="b"><span class="lvl-e">Niveau d'exigence (biais)</span><span class="lvl-a">Biais b</span> <output id="bv"></output></label><input type="range" id="b" min="-6" max="6" step="0.05"></div>
+
+        <div>
+          <div style="font-size:.85rem;font-weight:600;margin-bottom:.35rem">Fonction d'activation</div>
+          <div class="seg" id="activation">
+            <button type="button" data-act="step">Seuil (oui/non)</button>
+            <button type="button" data-act="sigmoid" aria-pressed="true">Sigmoïde (confiance)</button>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><b id="acc">-</b><span>de patients bien classés</span></div>
+          <div class="stat"><b id="loss">-</b><span id="losslabel">erreur moyenne (à minimiser)</span></div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" type="button" id="train">▶ Laisser le neurone apprendre</button>
+          <button class="btn ghost" type="button" id="shuffle">↺ Poids au hasard</button>
+        </div>
+        <div class="ctrl lvl-a"><label for="lr">Pas d'apprentissage <output id="lrv"></output></label><input type="range" id="lr" min="0.01" max="1" step="0.01" value="0.3"></div>
+        <p class="hint" id="hint" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <h3 class="lvl-a" style="margin-top:1.4rem">À l'intérieur du neurone, pour le patient sélectionné <span style="font-family:var(--sans);font-size:.85rem;font-weight:400;color:var(--ink-soft)">(cliquez sur un point du graphique)</span></h3>
+    <svg class="neuron-svg lvl-a" id="neuron" viewBox="0 0 820 230" role="img" aria-label="Schéma du calcul du neurone pour le patient sélectionné"></svg>
+  </section>
+
+  <div class="prose">
+    <h2>Ce que vous venez de voir</h2>
+    <h3>1. Un neurone trace une ligne droite</h3>
+    <p>La frontière entre « à surveiller » et « pas d'alerte » est toujours une <b>droite</b>. <span class="lvl-e">Les importances en fixent l'orientation (la petite flèche indique le côté « à surveiller ») et le niveau d'exigence la fait glisser.</span><span class="lvl-a">Les poids w₁ et w₂ en fixent l'orientation (la petite flèche indique le côté « à surveiller ») et le biais la fait glisser.</span> Tout ce que sait faire un neurone seul, c'est couper le plan en deux.</p>
+
+    <h3>2. Apprendre, c'est corriger ses erreurs petit à petit</h3>
+    <p>Quand vous cliquez sur « Laisser le neurone apprendre », le programme regarde les patients mal classés et déplace légèrement les poids pour réduire l'erreur. Il recommence des centaines de fois.<span class="lvl-a"> Le <b>pas d'apprentissage</b> règle la taille de chaque correction : trop petit, c'est lent ; trop grand, ça peut osciller (la bille du module 04 le montre).</span></p>
+
+    <h3>3. Les données imparfaites ont une limite</h3>
+    <p>Avec le jeu « Chevauchant », certains patients des deux groupes se ressemblent. Aucun réglage n'atteint 100 % : c'est l'<b>erreur irréductible</b>. Dans la réalité aussi, deux indicateurs ne suffisent jamais à tout prédire. Méfiez-vous d'un modèle qui annonce 100 % de réussite.</p>
+
+    <h3>4. Le mur du « OU exclusif »</h3>
+    <p>Avec le jeu « XOR », les patients à surveiller sont ceux qui ont <i>un seul</i> des deux indicateurs élevé. Aucune droite ne peut les séparer, et le neurone plafonne autour de 50 à 75 %. C'est exactement la limite démontrée par Minsky et Papert en 1969 (voir le <a href="01-histoire.html">module 01</a>). La solution, empiler des neurones en couches, fait l'objet du <a href="04-reseaux.html">module 04</a>.</p>
+
+    <h2>Du score à la décision : choisir un seuil</h2>
+    <p>Avec la sigmoïde, le neurone ne dit pas « oui » ou « non » : il donne un <b>score</b>, un degré de confiance. Pour décider, il faut fixer un <b>seuil</b> : au-dessus, on alerte. Ce choix n'est pas technique, il est <b>métier</b> : clinique pour un dépistage, commercial pour une alerte de fraude, industriel pour un contrôle qualité. Un seuil bas rate peu de malades mais déclenche beaucoup de fausses alertes ; un seuil haut fait l'inverse. Les soignants connaissent ces deux mesures :</p>
+    <ul>
+      <li>la <b>sensibilité</b> : la part des malades que le test détecte ;</li>
+      <li>la <b>spécificité</b> : la part des non-malades que le test laisse tranquilles.</li>
+    </ul>
+  </div>
+
+  <section class="demo" id="thr-demo">
+    <div class="demo-head">
+      <h3>Démo : où placer le seuil ?</h3>
+      <span class="tag interactive">Interactif</span>
+    </div>
+    <p class="hint" style="min-height:0;margin-top:-.4rem">Un test de dépistage <b>fictif</b> donne à chaque patient un score de 0 à 100. Le graphique montre la répartition des scores des malades et des non-malades. Déplacez le seuil.</p>
+    <div class="demo-grid">
+      <div>
+        <canvas id="thrplot" width="560" height="260" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:var(--paper)" aria-label="Répartition des scores des malades et des non-malades, et seuil de décision"></canvas>
+        <div class="legend" style="margin-top:.6rem">
+          <span><i style="background:var(--viz-pos)"></i>Malades</span>
+          <span><i style="background:var(--viz-neg)"></i>Non malades</span>
+          <span><i style="background:var(--viz-ink);border-radius:2px;width:4px;height:14px;vertical-align:-2px"></i>Seuil (au-delà : alerte)</span>
+        </div>
+        <table class="confus" aria-label="Tableau des résultats du test">
+          <thead><tr><th></th><th>Alerte</th><th>Pas d'alerte</th></tr></thead>
+          <tbody>
+            <tr><th>Malades</th><td class="ok"><b id="thrtp">-</b><span>détectés</span></td><td class="ko"><b id="thrfn">-</b><span>manqués</span></td></tr>
+            <tr><th>Non malades</th><td class="ko"><b id="thrfp">-</b><span>fausses alertes</span></td><td class="ok"><b id="thrtn">-</b><span>laissés tranquilles</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="controls">
+        <div class="ctrl"><label for="thr">Seuil d'alerte <output id="thrv"></output></label><input type="range" id="thr" min="10" max="90" step="1" value="50"></div>
+        <div class="lvl-a">
+          <div style="font-size:.85rem;font-weight:600;margin-bottom:.35rem">Qualité du test</div>
+          <div class="seg" id="thrq">
+            <button type="button" data-q="good" aria-pressed="true">Bon test</button>
+            <button type="button" data-q="mid">Test moyen</button>
+          </div>
+        </div>
+        <div class="ctrl lvl-a"><label for="thrprev">Part de malades dans la population (prévalence) <output id="thrprevv"></output></label><input type="range" id="thrprev" min="1" max="50" step="1" value="10"></div>
+        <div class="stats">
+          <div class="stat"><b id="thrsens">-</b><span>sensibilité : malades détectés</span></div>
+          <div class="stat"><b id="thrspec">-</b><span>spécificité : non-malades laissés tranquilles</span></div>
+        </div>
+        <div class="stats lvl-a">
+          <div class="stat"><b id="thrvpp">-</b><span>valeur prédictive positive : alertes justifiées</span></div>
+          <div class="stat"><b id="thrauc">-</b><span>aire sous la courbe ROC (AUC)</span></div>
+        </div>
+        <div class="lvl-a">
+          <div style="font-size:.85rem;font-weight:600;margin-bottom:.35rem">Courbe ROC : tous les seuils possibles</div>
+          <canvas id="thrroc" width="300" height="300" style="width:100%;max-width:300px;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:var(--paper)" aria-label="Courbe ROC du test, avec le point correspondant au seuil choisi"></canvas>
+        </div>
+        <p class="hint" id="thrhint" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="prose">
+    <h3>Ce qu'il faut retenir</h3>
+    <ul>
+      <li>Il n'existe pas de seuil parfait : on <b>échange</b> des malades manqués contre des fausses alertes.</li>
+      <li>Le bon seuil dépend de l'usage : pour un <b>dépistage</b>, on préfère rater peu de malades ; pour <b>confirmer</b> avant un traitement lourd, on préfère peu de fausses alertes. C'est une décision des cliniciens, pas de l'algorithme.</li>
+      <li>Un outil d'IA qui annonce un seul chiffre de performance a forcément choisi un seuil : demandez lequel, et pourquoi.</li>
+    </ul>
+
+    <div class="lvl-a">
+      <h3>Courbe ROC, AUC et valeur prédictive</h3>
+      <p>La <b>courbe ROC</b> trace la sensibilité en fonction du taux de fausses alertes (1 − spécificité) pour tous les seuils possibles. Un test parfait passe par le coin en haut à gauche ; un test qui répond au hasard suit la diagonale. L'<b>aire sous la courbe</b> (AUC) résume la capacité du test à <b>classer</b> : c'est la probabilité qu'un malade tiré au hasard ait un score plus élevé qu'un non-malade tiré au hasard. 0,5 : le hasard ; 1 : la perfection.</p>
+      <p>Faites varier la prévalence : la sensibilité et la spécificité ne bougent pas, mais la <b>valeur prédictive positive</b> (la part des alertes qui concernent vraiment un malade) s'effondre quand la maladie est rare. Un excellent test appliqué à une population où la maladie est rare produit surtout des fausses alertes. C'est l'argument classique contre le dépistage indiscriminé, et une question à poser à tout outil évalué dans un centre spécialisé puis déployé en population générale.</p>
+
+      <h3>La calibration : quand le modèle dit 80 %, est-ce 80 % ?</h3>
+      <p>Une bonne AUC dit que le modèle <b>range</b> bien les patients ; elle ne dit pas que ses pourcentages sont justes. Un modèle est <b>bien calibré</b> si, parmi les patients auxquels il attribue 80 % de risque, environ 80 % sont effectivement malades. C'est indispensable dès que le pourcentage est montré à un clinicien ou à un patient, ou qu'il sert à comparer des risques.</p>
+    </div>
+  </div>
+
+  <section class="demo lvl-a" id="cal-demo">
+    <div class="demo-head">
+      <h3>Démo : trois modèles, même AUC, calibrations différentes</h3>
+      <span class="tag interactive">Interactif</span>
+    </div>
+    <p class="hint" style="min-height:0;margin-top:-.4rem">Les trois modèles <b>fictifs</b> rangent les 2 000 patients exactement dans le même ordre : leur AUC est identique. Seuls leurs pourcentages diffèrent. Chaque point compare le risque annoncé (en abscisse) à la proportion de malades réellement observée (en ordonnée).</p>
+    <div class="demo-grid">
+      <div>
+        <canvas id="calplot" width="420" height="420" style="width:100%;max-width:420px;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:var(--paper)" aria-label="Diagramme de calibration : risque annoncé contre proportion observée"></canvas>
+      </div>
+      <div class="controls">
+        <div class="seg seg-wrap" id="calmodel">
+          <button type="button" data-m="ok" aria-pressed="true">Bien calibré</button>
+          <button type="button" data-m="over">Trop sûr de lui</button>
+          <button type="button" data-m="under">Trop prudent</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="calauc">-</b><span>AUC (identique pour les trois)</span></div>
+          <div class="stat"><b id="calerr">-</b><span>écart moyen entre risque annoncé et observé</span></div>
+        </div>
+        <p class="hint" id="calhint" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="prose">
+    <p class="lvl-a">Un modèle mal calibré peut souvent être <b>recalibré</b> sans être réentraîné, à partir des données locales. Et la calibration se dégrade facilement quand on change de population : un modèle calibré dans un autre pays ou un autre hôpital doit être revérifié sur nos patients.</p>
+
+    <details class="deeper">
+      <summary>Pour aller plus loin : les formules</summary>
+      <p>Pour un patient décrit par les entrées x₁ et x₂ :</p>
+      <p class="formula">z = w₁·x₁ + w₂·x₂ + b</p>
+      <p>Avec la fonction <b>seuil</b> (perceptron de Rosenblatt) : sortie = 1 si z ≥ 0, sinon 0. La règle d'apprentissage est la suivante : pour chaque exemple mal classé, w ← w + η·(y − ŷ)·x, où η est le pas d'apprentissage.</p>
+      <p>Avec la <b>sigmoïde</b> : sortie = σ(z) = 1 / (1 + e<sup>−z</sup>), une valeur entre 0 et 1 interprétée comme une probabilité. On minimise l'<i>entropie croisée</i> (l'« erreur moyenne » affichée) par <b>descente de gradient</b> : chaque poids est corrigé de −η × (dérivée de l'erreur par rapport à ce poids). Pour la sigmoïde, cette dérivée vaut simplement (ŷ − y)·x, en moyenne sur les patients.</p>
+      <p>Ce neurone sigmoïde est mathématiquement identique à la <b>régression logistique</b>, un outil classique des études épidémiologiques. Le deep learning prolonge des statistiques que vous connaissez peut-être déjà.</p>
+    </details>
+  </div>
+
+  <section class="quiz prose" data-module="m3">
+    <h2>Quiz : vérifiez vos acquis</h2>
+
+    <div class="q" data-answer="2">
+      <p>1. Que signifie « entraîner » un neurone ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Lui écrire des règles de décision</button>
+        <button class="opt" type="button">Lui donner plus de mémoire</button>
+        <button class="opt" type="button">Ajuster ses poids et son biais pour réduire ses erreurs sur des exemples</button>
+      </div>
+      <div class="explain">Personne n'écrit de règle : on part de poids quelconques et on les corrige progressivement à partir des erreurs commises sur des exemples connus.</div>
+    </div>
+
+    <div class="q" data-answer="0">
+      <p>2. Pourquoi un neurone seul échoue-t-il sur le jeu « XOR » ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Parce qu'il ne sait tracer qu'une frontière droite, et qu'aucune droite ne sépare ces groupes</button>
+        <button class="opt" type="button">Parce qu'il n'a pas assez de données</button>
+        <button class="opt" type="button">Parce que le pas d'apprentissage est mal réglé</button>
+      </div>
+      <div class="explain">C'est une limite de structure, pas de réglage. Il faut plusieurs couches de neurones pour tracer des frontières courbes ou composées.</div>
+    </div>
+
+    <div class="q lvl-e" data-answer="1">
+      <p>3. Un fournisseur annonce un modèle qui classe 100 % des patients correctement. Quelle réaction avoir ?</p>
+      <div class="opts">
+        <button class="opt" type="button">C'est parfait, on peut le déployer</button>
+        <button class="opt" type="button">Se méfier : avec des données réelles, il reste toujours des cas ambigus, et ce chiffre cache souvent un test mal fait</button>
+        <button class="opt" type="button">C'est normal pour un neurone bien réglé</button>
+      </div>
+      <div class="explain">Comme avec le jeu « Chevauchant », des patients se ressemblent sans avoir la même issue : aucune méthode n'atteint 100 % sur des données réelles. Un tel chiffre doit faire demander sur quelles données le modèle a été testé.</div>
+    </div>
+
+    <div class="q lvl-a" data-answer="1">
+      <p>3. Quel est l'intérêt de la sigmoïde par rapport au seuil tout-ou-rien ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Elle rend le neurone plus rapide</button>
+        <button class="opt" type="button">Elle donne un degré de confiance, et permet d'apprendre par descente de gradient</button>
+        <button class="opt" type="button">Elle supprime toutes les erreurs</button>
+      </div>
+      <div class="explain">La sigmoïde est « douce » : un petit changement de poids donne un petit changement de sortie. C'est ce qui permet de calculer dans quel sens corriger chaque poids.</div>
+    </div>
+
+    <div class="q" data-answer="2">
+      <p>4. On abaisse le seuil d'alerte d'un test de dépistage. Que se passe-t-il ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Le test devient meilleur sur tous les plans</button>
+        <button class="opt" type="button">On détecte moins de malades, mais avec moins de fausses alertes</button>
+        <button class="opt" type="button">On détecte plus de malades, au prix de plus de fausses alertes</button>
+      </div>
+      <div class="explain">Abaisser le seuil augmente la sensibilité et diminue la spécificité. Le bon compromis dépend de l'usage : coût d'un cas raté, coût d'une fausse alerte.</div>
+    </div>
+
+    <div class="q lvl-a" data-answer="1">
+      <p>5. Un test garde la même sensibilité et la même spécificité, mais il est utilisé dans une population où la maladie est dix fois plus rare. Que devient sa valeur prédictive positive ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Elle reste identique</button>
+        <button class="opt" type="button">Elle baisse fortement : une plus grande part des alertes sont des fausses alertes</button>
+        <button class="opt" type="button">Elle augmente</button>
+      </div>
+      <div class="explain">Quand la maladie est rare, les faux positifs, issus de la grande masse des non-malades, deviennent nombreux par rapport aux vrais positifs.</div>
+    </div>
+
+    <div class="q lvl-a" data-answer="0">
+      <p>6. Deux modèles ont la même AUC. Que peut-on en conclure sur leurs pourcentages de risque ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Rien : l'AUC mesure la capacité à ranger les patients, pas la justesse des pourcentages (la calibration)</button>
+        <button class="opt" type="button">Qu'ils sont identiques</button>
+        <button class="opt" type="button">Qu'ils sont tous les deux bien calibrés</button>
+      </div>
+      <div class="explain">Deux modèles qui rangent les patients dans le même ordre ont la même AUC, même si l'un annonce 90 % là où l'autre annonce 60 %. La calibration se vérifie à part.</div>
+    </div>
+
+    <p class="quiz-result" aria-live="polite"></p>
+  </section>
+
+  <nav class="pager prose">
+    <a href="02-donnees.html">◀ 02-donnees<small>Apprendre à partir de données</small></a>
+    <a href="04-reseaux.html">04-reseaux ▶<small>Réseaux et descente de gradient</small></a>
+  </nav>
+</main>
+
+<footer class="site"><div class="wrap">homelci/comprendre-l-ia<br>Données entièrement fictives.<br>conçu et hébergé par <a href="https://cv.homelci.fr" target="_blank" rel="noopener" title="Olivier Leuci : CV (s'ouvre dans un nouvel onglet)">olivier.leuci</a></div></footer>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/assistant.js"></script>
+<script src="../assets/js/neuron.js"></script>
+<script src="../assets/js/evaluation.js"></script>
+</body>
+</html>

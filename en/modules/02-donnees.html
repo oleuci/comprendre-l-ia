@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02. Learning from data | Understanding AI</title>
+<meta name="description" content="How a machine learns from examples rather than rules: the ways of learning, the trap of learning by heart, groups found without answers, and the role of data.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Understanding AI">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="02. Learning from data | Understanding AI">
+<meta property="og:description" content="How a machine learns from examples rather than rules: the ways of learning, the trap of learning by heart, groups found without answers, and the role of data.">
+<meta property="og:url" content="https://ai-course.homelci.fr/en/modules/02-donnees.html">
+<meta property="og:image" content="https://ai-course.homelci.fr/assets/img/og-en-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Understanding AI: ten modules to see how AI really works, by doing rather than reading.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="fr" href="https://ai-course.homelci.fr/modules/02-donnees.html">
+<link rel="alternate" hreflang="en" href="https://ai-course.homelci.fr/en/modules/02-donnees.html">
+<link rel="alternate" hreflang="x-default" href="https://ai-course.homelci.fr/modules/02-donnees.html">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/level.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <div class="brandbox"><a class="brand-mark" href="https://cv.homelci.fr" target="_blank" rel="noopener" aria-label="Olivier Leuci: CV (opens in a new tab)" title="Olivier Leuci: CV (opens in a new tab)">OL<span>_</span></a><a class="brand" href="../" aria-label="Understanding AI, course home"><span class="name">understanding-ai</span><span class="home" aria-hidden="true">~</span></a></div>
+    <div class="crumb"><a href="../#parcours">/ modules</a> / <b>02-data</b></div>
+    <div class="tools"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow"><span class="ps">$</span> module 02 / <span class="lvl-e">15</span><span class="lvl-a">20</span> minutes</div>
+    <h1>Learning from data<span class="cur few" aria-hidden="true">_</span></h1>
+    <div class="cli" role="img" aria-label="Command: head -n 3 housing.csv. Output: three lines from a file of fictitious homes: floor area, year built, annual energy use."><div aria-hidden="true"><span class="ps">$</span> <span class="cmd" style="--n:21">head -n 3 housing.csv</span></div><div class="out" aria-hidden="true">area_m2;year;kwh_year</div><div class="out" aria-hidden="true">95;1975;14200</div><div class="out" aria-hidden="true">120;2012;7800</div></div>
+    <p class="lede">A conventional program applies rules written by a human. A machine learning model <b>infers</b> its rules from examples. This module explains what “training” a model means, and why a model can do very well in training and then fail in real life.</p>
+  </section>
+
+  <div class="prose">
+    <h2 style="margin-top:0">Programming or learning?</h2>
+    <p>Imagine a tool that spots phishing emails, those fake messages that try to steal a password.</p>
+    <ul>
+      <li><b>The conventional approach</b>: experts describe the signs to look for (an unknown sender, a suspicious link, an urgent tone), and a developer turns them into rules. It is readable, but everything has to be anticipated, and fraudsters change tactics as soon as a rule blocks them.</li>
+      <li><b>The learning approach</b>: you supply hundreds of thousands of emails <b>already labelled</b> “fraudulent” or “legitimate”. The model adjusts its <span class="lvl-e">internal settings</span><span class="lvl-a">parameters</span> until it reproduces that labelling as well as possible, and it is retrained when fraud evolves.</li>
+    </ul>
+    <p>The same principle applies to spotting a faulty part on a production line, a suspicious bank transaction or an abnormal X-ray: anything that is hard to describe with rules but easy to show with examples.</p>
+    <div class="callout">
+      <strong>The core idea</strong>
+      Conventional program: <b>data + rules → answers</b>.<br>
+      Machine learning: <b>data + answers → rules</b>. The model learns the rules, then applies them to new data.
+    </div>
+
+    <h2>Four ways of learning</h2>
+    <h3>1. Supervised learning: learning with an answer key</h3>
+    <p>Each example comes with the right answer, called a <b>label</b>: email + “fraudulent / legitimate”, photo of a part + “compliant / faulty”, home + energy use, X-ray + diagnosis. The model learns to predict the label. It is by far the most widespread approach.</p>
+    <p class="lvl-e">The model can predict a category, for example “fraudulent” or not: this is called <b>classification</b>. It can also predict a number, such as energy use, a lead time or a risk in %: this is <b>regression</b>.</p>
+    <p class="lvl-a">We distinguish <b>classification</b>, which predicts a category (“fraudulent” or not, “to be monitored” or not as in module 03), from <b>regression</b>, which predicts a value (energy use, a lead time, a risk in %).</p>
+
+    <h3>2. Unsupervised learning: finding structure without an answer key</h3>
+    <p>The examples have no labels. The model looks for regularities on its own, for example <b>groups</b> of customers with similar habits, electricity consumption profiles, or unusual care pathways. It finds groups, but does not know what they mean: it is up to humans to interpret them.</p>
+
+    <h3>3. Reinforcement learning: learning by trial and reward</h3>
+    <p>The model acts, observes the result and receives a reward or a penalty. This is how AlphaGo, after imitating human games, improved by playing millions of games against itself. It is also a stage in training assistants such as ChatGPT: humans compare answers, <span class="lvl-e">and the model learns to produce the ones they prefer</span><span class="lvl-a">a second model (the “reward model”) learns to predict their preferences, and the assistant is trained to get the best score from that judge</span>.</p>
+
+    <h3>4. Self-supervised learning: making its own answer key</h3>
+    <p>Labelling millions of examples is expensive. The trick is to hide part of the data and ask the model to recover it: the next word in a text, a masked word, an erased patch of an image. The answer key is in the data itself, so no human needs to label anything. This is how large language models are pre-trained (module 06) and, increasingly, image models (satellite, industry, medicine), which are then specialised with a few labelled examples.</p>
+  </div>
+
+  <div class="prose">
+    <h2>The “learning by heart” trap</h2>
+    <p>A model that learns its examples perfectly is not necessarily a good model. Like a student who memorises past exam papers without understanding them, it can <b>overfit</b>: it retains the noise and the special cases instead of the general trend, and gets new cases wrong.</p>
+    <p>To detect this, part of the data is set aside and never shown to the model during training: the <b>test set</b>. Only the error on this unseen data tells you whether the model has really learned.</p>
+  </div>
+
+  <section class="demo" id="fit-demo">
+    <div class="demo-head">
+      <h3>Demo: too simple, just right, or learned by heart?</h3>
+      <span class="tag interactive">Interactive</span>
+    </div>
+    <p class="hint" style="min-height:0;margin-top:-.4rem">Fictitious data: the score achieved in an exam depending on the number of hours of revision. Beyond the trend, each result varies from one person to another. The model has to find the trend from the training examples.</p>
+
+    <div class="demo-grid">
+      <div>
+        <canvas class="plot" id="fitplot" width="560" height="420" style="aspect-ratio:4/3" aria-label="Fictitious results and the curve learned by the model"></canvas>
+        <div class="legend" style="margin-top:.6rem">
+          <span><i style="background:var(--viz-ink)"></i>Training examples</span>
+          <span id="lg-test"><i style="background:var(--paper);border:2px solid var(--viz-pos)"></i>Test examples (never seen)</span>
+          <span><i style="background:var(--viz-neg);border-radius:2px;height:4px;width:16px;vertical-align:3px"></i>Learned curve</span>
+          <span id="lg-true"><i style="background:var(--viz-gold);border-radius:2px;height:3px;width:16px;vertical-align:3px"></i>True relationship</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="ctrl"><label for="deg">Model complexity <output id="degv"></output></label><input type="range" id="deg" min="1" max="14" step="1" value="1"></div>
+        <div class="ctrl"><label for="ntrain">Training examples <output id="ntrainv"></output></label><input type="range" id="ntrain" min="8" max="80" step="1" value="14"></div>
+
+        <div class="stats">
+          <div class="stat"><b id="etrain">-</b><span>training error</span></div>
+          <div class="stat"><b id="etest">-</b><span>error on the test examples</span></div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" type="button" id="resample">↺ New examples</button>
+          <button class="btn ghost" type="button" id="showtest" aria-pressed="false">Show the test</button>
+          <button class="btn ghost" type="button" id="showtrue" aria-pressed="false">True relationship</button>
+        </div>
+        <p class="hint" id="fithint" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:1.2rem">Error by complexity <span style="font-family:var(--sans);font-size:.85rem;font-weight:400;color:var(--ink-soft)">(click a column to choose the complexity)</span></h3>
+    <svg class="neuron-svg" id="errchart" viewBox="0 0 820 230" role="img" aria-label="Training error and test error for each level of complexity"></svg>
+    <div class="legend">
+      <span><i style="background:var(--viz-ink);border-radius:2px"></i>Training error</span>
+      <span><i style="background:var(--viz-pos);border-radius:2px"></i>Test error</span>
+    </div>
+  </section>
+
+  <div class="prose">
+    <h3>Key takeaways</h3>
+    <ul>
+      <li><b>Too simple (underfitting)</b>: a straight line cannot follow an S-shaped curve. The model is wrong everywhere, in training as in testing.</li>
+      <li><b>Too complex (overfitting)</b>: the curve goes through every training point, its training error drops to almost zero, but the test error shoots up. The model has learned the noise in the data.</li>
+      <li><b>The right trade-off</b> is at the bottom of the orange curve. You find it on data set aside (here the test set; in practice a validation set, see below), never on the training error.</li>
+      <li><b>More data</b> helps: with 80 examples, even a complex model overfits much less. This is one of the reasons why large models need an enormous number of examples.</li>
+    </ul>
+
+    <details class="deeper">
+      <summary>Going further: training, validation, test</summary>
+      <p>In practice, the data is split into <b>three</b> parts:</p>
+      <ul>
+        <li><b>Training</b> (often 70 to 80%): the model adjusts its parameters on it.</li>
+        <li><b>Validation</b>: used to choose the settings, like the complexity in the demo. By making choices while looking at it, you end up adapting to it a little.</li>
+        <li><b>Test</b>: consulted <b>only once</b>, at the end, to report performance. If it is used to make choices, it is no longer an impartial judge.</li>
+      </ul>
+      <p>When data is scarce, <b>cross-validation</b> is used: the data is split into 5 or 10 parts, each one serves in turn as the validation set, and the results are averaged. The split must always be done <b>by individual</b> (by patient rather than by image, by customer rather than by transaction), and any data preparation (normalisation, variable selection) must be learned on the training set alone. Otherwise, information from the test set “leaks” into the model and the reported performance is too good to be true.</p>
+      <p>The demo uses <b>polynomial</b> models: the complexity is the degree of the polynomial (1 = straight line, 2 = parabola, and so on). They are fitted by least squares, which minimises the mean of the squared deviations. The error shown is the square root of that mean (RMSE), in the unit of the score (points). This is the <b>bias-variance trade-off</b>: a model that is too simple has high bias (it is wrong in a systematic way), a model that is too complex has high variance (click “New examples” with a complexity of 14: the curve changes completely with each draw).</p>
+    </details>
+  </div>
+
+  <div class="prose">
+    <h2>Finding groups without an answer key</h2>
+    <p class="lvl-e">Let's change the situation. This time there are no labels at all: only two pieces of information about each customer of a bank: their age and the number of times they visit a branch each year. Are there typical profiles? The most classic method is called <b>k-means</b>. You tell it how many groups to look for (that is the “k”), then it repeats two steps until nothing moves any more:</p>
+    <p class="lvl-a">Let's change the situation. This time there are no labels at all: only two pieces of information about each customer of a bank: their age and the number of times they visit a branch each year. Are there typical profiles? The most classic algorithm to answer this is called <b>k-means</b>. You choose a number of groups k, then the algorithm repeats two steps until it stabilises:</p>
+    <ol>
+      <li>each customer joins the nearest <b>centre</b>;</li>
+      <li>each centre moves to the <b>middle</b> of its customers.</li>
+    </ol>
+  </div>
+
+  <section class="demo" id="km-demo">
+    <div class="demo-head">
+      <h3>Demo: letting the machine group the customers</h3>
+      <span class="tag interactive">Interactive</span>
+    </div>
+    <div class="demo-grid">
+      <div>
+        <canvas class="plot" id="kmplot" width="560" height="560" aria-label="Fictitious customers grouped by the k-means algorithm"></canvas>
+      </div>
+      <div class="controls">
+        <div class="ctrl"><label for="k">Number of groups k <output id="kv"></output></label><input type="range" id="k" min="2" max="6" step="1" value="3"></div>
+        <div class="btn-row">
+          <button class="btn" type="button" id="kmstep">Next step</button>
+          <button class="btn ghost" type="button" id="kmrun">▶ Run to the end</button>
+          <button class="btn ghost" type="button" id="kmreset">↺ Start again</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="kmiter">0</b><span><span class="lvl-e">rounds</span><span class="lvl-a">iterations</span></span></div>
+          <div class="stat"><b id="kminertia">-</b><span>spread within groups (to be minimised)</span></div>
+        </div>
+        <button class="btn ghost" type="button" id="kmtruth" aria-pressed="false">Reveal the real profiles</button>
+        <p class="hint" id="kmhint" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="prose">
+    <h3>Key takeaways</h3>
+    <ul>
+      <li><span class="lvl-e">The method</span><span class="lvl-a">The algorithm</span> <b>always</b> finds groups, even when there are none really: ask it for 6 groups and it will make 6.</li>
+      <li>The result depends on the <b>starting point</b> (try “Start again”) and on the choice of k, which remains a human decision.</li>
+      <li>The groups have <b>no names</b>. Saying “this group corresponds to older customers who value human contact” is interpretation work by people who know the business, not an output of the algorithm.</li>
+    </ul>
+
+    <h2>Data first and foremost</h2>
+    <p>Whatever the algorithm, a model is never better than its data. Four questions to ask of any AI project:</p>
+    <ol>
+      <li><b>Are the labels reliable?</b> A model trained on wrong diagnoses, or on badly labelled emails, will learn the mistakes, with great confidence.</li>
+      <li><b>Does the data look like reality on the ground?</b> A model trained in a university hospital can degrade in a small local hospital: a different population, different imaging equipment, different coding practices. A sales forecasting model learned before a crisis gets things wrong after it. This is called <b>distribution shift</b>.</li>
+      <li><b>Is the model learning what we think?</b> A frequently cited case: a model detecting pneumonia on X-rays relied partly on clues specific to the hospital the images came from (markings, type of machine) rather than on the lungs. It passed the test, but failed elsewhere.</li>
+      <li><b>Is the test really independent?</b> If images of the same patient end up in both training and test, the model recognises the patient rather than the disease, and its performance is overestimated. This <b>data leakage</b> is one of the most frequent errors in medical imaging publications: data is therefore split <b>by patient</b>, and ideally the model is tested in another facility or over another period.</li>
+    </ol>
+    <div class="callout warm">
+      <strong>Remember</strong>
+      A reported performance only means something if you know <b>on what data</b> it was measured. Always ask: tested where, on which cases, when, and do those cases resemble ours?
+    </div>
+  </div>
+
+  <section class="quiz prose" data-module="m2">
+    <h2>Quiz: check what you have learned</h2>
+
+    <div class="q" data-answer="1">
+      <p>1. A model learns to predict the diagnosis from X-rays already interpreted by radiologists. What type of learning is this?</p>
+      <div class="opts">
+        <button class="opt" type="button">Unsupervised</button>
+        <button class="opt" type="button">Supervised</button>
+        <button class="opt" type="button">Reinforcement</button>
+      </div>
+      <div class="explain">Each example comes with its right answer (the label): this is supervised learning.</div>
+    </div>
+
+    <div class="q" data-answer="2">
+      <p>2. A model has 0% error on its training data and 35% on new data. What is going on?</p>
+      <div class="opts">
+        <button class="opt" type="button">It is an excellent model</button>
+        <button class="opt" type="button">It is too simple</button>
+        <button class="opt" type="button">It has overfitted: it memorised its examples instead of learning the general trend</button>
+      </div>
+      <div class="explain">A large gap between training error and test error is the signature of overfitting.</div>
+    </div>
+
+    <div class="q" data-answer="0">
+      <p>3. Why do we keep a test set that the model never sees during training?</p>
+      <div class="opts">
+        <button class="opt" type="button">To measure its performance on new cases honestly</button>
+        <button class="opt" type="button">To speed up training</button>
+        <button class="opt" type="button">Because this data is of lower quality</button>
+      </div>
+      <div class="explain">The error on training data is always too optimistic. Only data never seen before reflects what will happen in real life.</div>
+    </div>
+
+    <div class="q" data-answer="1">
+      <p>4. K-means has found 4 groups of customers. What can we conclude?</p>
+      <div class="opts">
+        <button class="opt" type="button">That there are 4 clearly distinct types of customers</button>
+        <button class="opt" type="button">Nothing more without expert interpretation: the algorithm always finds the number of groups it is asked for</button>
+        <button class="opt" type="button">That the data is of good quality</button>
+      </div>
+      <div class="explain">The number of groups is a human choice and the algorithm names nothing. Their meaning has to be established by people who know the business.</div>
+    </div>
+
+    <p class="quiz-result" aria-live="polite"></p>
+  </section>
+
+  <nav class="pager prose">
+    <a href="01-histoire.html">◀ 01-history<small>A brief history of AI</small></a>
+    <a href="03-neurone.html">03-neuron ▶<small>The artificial neuron</small></a>
+  </nav>
+</main>
+
+<footer class="site"><div class="wrap">homelci/understanding-ai<br>Entirely fictitious data.<br>designed and hosted by <a href="https://cv.homelci.fr" target="_blank" rel="noopener" title="Olivier Leuci: CV (opens in a new tab)">olivier.leuci</a></div></footer>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/assistant.js"></script>
+<script src="../../assets/js/data-demos.js"></script>
+</body>
+</html>

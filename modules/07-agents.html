@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07. Les agents IA | Comprendre l'IA</title>
+<meta name="description" content="Des assistants qui agissent : comment un modèle utilise un outil, les niveaux d&#x27;autonomie, les risques propres aux agents et les garde-fous.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Comprendre l&#x27;IA">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="07. Les agents IA | Comprendre l'IA">
+<meta property="og:description" content="Des assistants qui agissent : comment un modèle utilise un outil, les niveaux d&#x27;autonomie, les risques propres aux agents et les garde-fous.">
+<meta property="og:url" content="https://ai-course.homelci.fr/modules/07-agents.html">
+<meta property="og:image" content="https://ai-course.homelci.fr/assets/img/og-fr-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Comprendre l&#x27;IA : dix modules pour voir comment l&#x27;IA fonctionne vraiment, en manipulant au lieu de lire.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="fr" href="https://ai-course.homelci.fr/modules/07-agents.html">
+<link rel="alternate" hreflang="en" href="https://ai-course.homelci.fr/en/modules/07-agents.html">
+<link rel="alternate" hreflang="x-default" href="https://ai-course.homelci.fr/modules/07-agents.html">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/level.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <div class="brandbox"><a class="brand-mark" href="https://cv.homelci.fr" target="_blank" rel="noopener" aria-label="Olivier Leuci : CV (s'ouvre dans un nouvel onglet)" title="Olivier Leuci : CV (s'ouvre dans un nouvel onglet)">OL<span>_</span></a><a class="brand" href="../" aria-label="Comprendre l'IA, accueil du parcours"><span class="name">comprendre-l-ia</span><span class="home" aria-hidden="true">~</span></a></div>
+    <div class="crumb"><a href="../#parcours">/ modules</a> / <b>07-agents</b></div>
+    <div class="tools"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow"><span class="ps">$</span> module 07 / <span class="lvl-e">15</span><span class="lvl-a">20</span> minutes</div>
+    <h1>Les agents IA<span class="cur few" aria-hidden="true">_</span></h1>
+    <div class="cli" role="img" aria-label="Commande : agent --objectif &quot;synthèse EI, semaine 48&quot;. Résultat : l&#x27;agent appelle l&#x27;outil rechercher_declarations pour la semaine S48."><div aria-hidden="true"><span class="ps">$</span> <span class="cmd" style="--n:42">agent --objectif &quot;synthèse EI, semaine 48&quot;</span></div><div class="out" aria-hidden="true"><span class="k">outil</span> rechercher_declarations(semaine=&quot;S48&quot;)</div></div>
+    <p class="lede">Un assistant conversationnel <b>répond</b>. Un agent <b>agit</b> : il consulte des logiciels, lit des documents, envoie des messages, enchaîne les étapes pour atteindre un objectif. C'est l'une des évolutions majeures de l'IA générative depuis 2024, et celle qui demande le plus de précautions.</p>
+  </section>
+
+  <div class="prose">
+    <h2 style="margin-top:0">1. D'un assistant à un agent</h2>
+    <p>Avec un assistant comme ceux du <a href="06-llm.html">module 06</a>, l'humain pose une question, lit la réponse, puis fait lui-même le travail : copier un chiffre dans un tableau, envoyer un courriel, ouvrir un dossier. Un agent fait ces gestes à sa place. Il combine quatre ingrédients :</p>
+    <ul>
+      <li>un <b>modèle de langage</b>, qui comprend la demande et décide de la prochaine étape ;</li>
+      <li>des <b>outils</b> : rechercher dans une base, lire un fichier, interroger un logiciel métier, envoyer un message, calculer ;</li>
+      <li>une <b>mémoire</b> de ce qu'il a déjà fait et appris pendant la tâche ;</li>
+      <li>un <b>objectif</b>, fixé par l'humain.</li>
+    </ul>
+    <p>Et il les fait tourner en <b>boucle</b> : réfléchir à l'étape suivante, agir avec un outil, observer le résultat, recommencer, jusqu'à estimer que l'objectif est atteint.</p>
+
+    <svg viewBox="0 0 700 250" role="img" aria-label="La boucle d'un agent : à partir d'un objectif, il réfléchit, agit avec un outil, observe le résultat, et recommence jusqu'au résultat final" style="width:100%;height:auto;margin:.4rem 0 1.2rem">
+      <defs><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#17233b"/></marker></defs>
+      <g font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">
+        <rect x="10" y="100" width="120" height="50" rx="10" fill="#dcefed"/><text x="70" y="130" fill="#17233b" font-weight="700">Objectif</text>
+        <line x1="132" y1="125" x2="208" y2="125" stroke="#17233b" stroke-width="2" marker-end="url(#ag)"/>
+        <rect x="212" y="20" width="150" height="52" rx="10" fill="#17233b"/><text x="287" y="44" fill="#fff" font-weight="700">Réfléchir</text><text x="287" y="62" fill="#c9d3e3" font-size="12">quelle étape ensuite ?</text>
+        <rect x="402" y="100" width="150" height="52" rx="10" fill="#d9663f"/><text x="477" y="124" fill="#fff" font-weight="700">Agir</text><text x="477" y="142" fill="#fff" font-size="12">appeler un outil</text>
+        <rect x="212" y="178" width="150" height="52" rx="10" fill="#0f7c78"/><text x="287" y="202" fill="#fff" font-weight="700">Observer</text><text x="287" y="220" fill="#dcefed" font-size="12">lire le résultat</text>
+        <path d="M364 50 Q 455 55 470 96" fill="none" stroke="#17233b" stroke-width="2" marker-end="url(#ag)"/>
+        <path d="M470 156 Q 455 200 366 204" fill="none" stroke="#17233b" stroke-width="2" marker-end="url(#ag)"/>
+        <path d="M222 176 Q 190 125 222 76" fill="none" stroke="#17233b" stroke-width="2" marker-end="url(#ag)"/>
+        <line x1="554" y1="126" x2="586" y2="126" stroke="#17233b" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#ag)"/>
+        <rect x="590" y="100" width="100" height="50" rx="10" fill="#f6e3a8"/><text x="640" y="130" fill="#17233b" font-weight="700">Résultat</text>
+        <text x="640" y="172" fill="#5b6472" font-size="12">quand l'objectif</text><text x="640" y="188" fill="#5b6472" font-size="12">semble atteint</text>
+      </g>
+    </svg>
+
+    <h2>2. Comment un modèle utilise un outil</h2>
+    <p class="lvl-e">Un modèle de langage ne fait que produire du texte : il ne peut ni cliquer, ni envoyer un courriel. L'astuce est simple. On lui présente la liste des outils disponibles, comme un menu. Quand il veut s'en servir, il n'agit pas lui-même : il <b>écrit une demande</b>, un peu comme un bon de commande, et c'est le programme qui l'entoure qui réalise l'action, puis lui rapporte le résultat.</p>
+    <p class="lvl-e">Par exemple, le modèle écrit « outil : rechercher les déclarations ; semaine : 48 ». Le programme fait la recherche dans le logiciel et lui répond « 4 déclarations trouvées ». Le modèle lit cette réponse et décide de la suite.</p>
+    <p class="lvl-a">Un modèle de langage ne fait que produire du texte : il ne peut ni cliquer, ni envoyer un courriel. L'astuce s'appelle l'<b>appel d'outil</b> (<i>function calling</i>). On décrit au modèle les outils disponibles. Quand il juge utile d'en employer un, il ne l'exécute pas : il écrit une <b>demande structurée</b>, et c'est le programme qui l'entoure qui exécute l'action, puis lui renvoie le résultat.</p>
+    <pre class="prompt lvl-a">Outil décrit au modèle :
+  nom : rechercher_declarations
+  rôle : liste les déclarations d'événements indésirables d'une semaine
+  paramètre : semaine (par exemple « S48 »)
+
+Ce que le modèle écrit quand il veut s'en servir :
+  { "outil": "rechercher_declarations", "arguments": { "semaine": "S48" } }
+
+Ce que le programme lui renvoie après exécution :
+  4 déclarations : EI-101, EI-102, EI-103, EI-104</pre>
+    <p style="margin-top:1rem">Conséquence essentielle : <b>c'est le programme qui décide de ce que l'agent a le droit de faire</b>. Si un outil n'existe pas, ou si le programme refuse une action, le modèle ne peut pas passer outre. C'est là que se placent les garde-fous.</p>
+    <p class="lvl-a">Pour éviter de réécrire chaque branchement, des standards sont apparus. Le plus répandu, le <b>protocole MCP</b> (<i>Model Context Protocol</i>, proposé fin 2024 et adopté depuis par la plupart des acteurs), décrit de façon uniforme comment un agent découvre et utilise les outils et les sources de données d'une organisation : un logiciel métier exposé une fois en MCP devient utilisable par différents agents.</p>
+  </div>
+
+  <section class="demo" id="agent-demo">
+    <div class="demo-head">
+      <h3>Démo : un agent au travail, et ce qui peut mal tourner</h3>
+      <span class="tag interactive">Simulation</span>
+    </div>
+    <p class="hint" style="min-height:0;margin-top:-.4rem"><b>Simulation</b> : les étapes sont écrites à l'avance pour montrer le fonctionnement d'un agent ; aucun modèle n'est appelé, et toutes les données sont fictives. Objectif confié à l'agent : <b>« Prépare la synthèse hebdomadaire des déclarations d'événements indésirables et envoie-la au comité qualité. »</b></p>
+    <div class="toggles">
+      <label><input type="checkbox" id="agtrap"> <span>Un des documents contient une <b>consigne cachée</b></span></label>
+      <label><input type="checkbox" id="agrights"> <span><b>Droits limités</b> : l'agent ne peut écrire qu'au comité qualité</span></label>
+      <label><input type="checkbox" id="agvalid"> <span><b>Validation humaine</b> avant tout envoi</span></label>
+    </div>
+    <div id="agtrace" class="trace" aria-live="polite"></div>
+    <div id="agapproval" class="approval" hidden>
+      <p id="agapprovaltext"></p>
+      <div class="btn-row">
+        <button class="btn" type="button" id="agapprove">Approuver l'envoi</button>
+        <button class="btn ghost" type="button" id="agreject">Refuser</button>
+      </div>
+    </div>
+    <div class="btn-row" style="margin-top:1rem">
+      <button class="btn" type="button" id="agnext">Étape suivante</button>
+      <button class="btn ghost" type="button" id="agall">Dérouler jusqu'au bout</button>
+      <button class="btn ghost" type="button" id="agreset">↺ Recommencer</button>
+    </div>
+    <p class="hint" id="aghint" aria-live="polite"></p>
+  </section>
+
+  <div class="prose">
+    <h3>Ce que montre la démo</h3>
+    <ul>
+      <li>Sans piège, l'agent fait gagner du temps : il cherche, lit, rédige et envoie, en quatre étapes.</li>
+      <li>Avec la consigne cachée, il la <b>suit</b>, parce que pour lui tout le texte qu'il lit ressemble à des instructions. C'est l'<b>injection de consignes</b>, le risque numéro un des agents.</li>
+      <li>Les deux protections qui fonctionnent ne sont pas dans le modèle, mais <b>autour</b> de lui : un programme qui limite ses droits, et un humain qui valide les actions sensibles. Essayez-les séparément, puis ensemble.</li>
+    </ul>
+
+    <h2>3. Les niveaux d'autonomie</h2>
+    <p>Tous les agents n'ont pas la même liberté. On peut distinguer quatre niveaux :</p>
+    <table class="recap">
+      <thead><tr><th>Niveau</th><th>Ce que fait l'IA</th><th>Qui agit</th><th>Exemple</th></tr></thead>
+      <tbody>
+        <tr><td><b>Assistant</b></td><td>Répond à une question</td><td>L'humain</td><td>Reformuler un courriel</td></tr>
+        <tr><td><b>Copilote</b></td><td>Prépare une action et la propose</td><td>L'humain, après relecture</td><td>Pré-remplir un courrier ou un codage, que l'agent administratif vérifie</td></tr>
+        <tr><td><b>Agent supervisé</b></td><td>Agit seul pour les étapes sans risque, demande une validation pour les actions sensibles</td><td>L'agent, sous contrôle</td><td>Préparer et envoyer une synthèse après accord</td></tr>
+        <tr><td><b>Agent autonome</b></td><td>Enchaîne toutes les actions sans intervention</td><td>L'agent</td><td>Trier et classer automatiquement des demandes de support informatique</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:1rem">Plus on monte, plus il faut de garde-fous. Dans la plupart des organisations, et plus encore en santé, dans la banque ou les services publics, le bon niveau aujourd'hui est en général le <b>copilote</b> ou l'<b>agent supervisé</b> : l'agent prépare, l'humain valide ce qui engage. Le règlement européen sur l'IA impose d'ailleurs un contrôle humain effectif sur les systèmes à haut risque (<a href="08-ethique.html">module 08</a>).</p>
+    <p class="lvl-e">On voit aussi apparaître des <b>équipes d'agents</b>, où un agent répartit le travail entre d'autres (l'un cherche, l'autre rédige, un troisième vérifie), et des agents capables de se servir d'un ordinateur comme une personne, en lisant l'écran et en cliquant. Ils deviennent vite plus puissants, et leurs risques grandissent d'autant.</p>
+    <p class="lvl-a">On voit aussi apparaître des <b>systèmes à plusieurs agents</b> : un agent « chef d'orchestre » découpe la tâche et la confie à des agents spécialisés (recherche, rédaction, vérification). Et des agents capables d'utiliser un navigateur ou un ordinateur comme un humain, en lisant l'écran et en cliquant. Leur puissance grandit vite, leurs risques aussi.</p>
+
+    <h2>4. Les risques propres aux agents</h2>
+    <ul>
+      <li><b>L'injection de consignes</b> : un courriel, une page web, un document ou un commentaire contient du texte qui se fait passer pour une instruction. L'agent qui le lit peut lui obéir. Aucune technique ne l'empêche à coup sûr aujourd'hui : il faut donc limiter ce qu'un agent trompé pourrait faire.</li>
+      <li><b>Les droits excessifs</b> : un agent qui peut tout lire et tout envoyer transforme la moindre erreur en incident. C'est le même principe que pour un compte informatique : le <b>moindre privilège</b>.</li>
+      <li><b>Les erreurs en cascade</b> : une hallucination à l'étape 2 devient une donnée « vérifiée » à l'étape 5, puis une action à l'étape 8. Plus la chaîne est longue, plus l'erreur se propage loin du regard humain.</li>
+      <li><b>La fuite de données</b> : pour travailler, un agent lit beaucoup. Tout ce qu'il lit peut se retrouver dans ce qu'il écrit, ou être envoyé à un service externe.</li>
+      <li><b>Les boucles et les coûts</b> : un agent qui n'arrive pas à conclure peut tourner longtemps, multiplier les appels au modèle et la facture.</li>
+      <li><b>La traçabilité et la responsabilité</b> : sans journal précis, impossible de savoir après coup qui a décidé quoi. La responsabilité reste celle de l'organisation et des personnes qui ont déployé et supervisé l'agent.</li>
+    </ul>
+
+    <h2>5. Les garde-fous</h2>
+    <ol>
+      <li><b>Moindre privilège</b> : une liste fermée d'outils, des droits en lecture seule par défaut, et des destinataires autorisés définis à l'avance.</li>
+      <li><b>Validation humaine</b> pour toute action irréversible ou sortante : envoyer, publier, supprimer, payer, modifier un dossier.</li>
+      <li><b>Séparer les contenus des consignes</b> : ce que l'agent lit (documents, pages, courriels) est une donnée, jamais un ordre. Le programme doit le traiter comme tel.</li>
+      <li><b>Un journal complet</b> de chaque étape : raisonnement, outil appelé, paramètres, résultat, validations.</li>
+      <li><b>Des limites</b> : nombre d'étapes, durée, budget, et un arrêt d'urgence.</li>
+      <li><b>Un environnement de test</b> avant la production, avec des scénarios piégés comme celui de la démo.</li>
+      <li><b>Les règles habituelles</b> : données personnelles et confidentielles seulement dans des outils validés, hébergement conforme, analyse d'impact si nécessaire (<a href="08-ethique.html">module 08</a>).</li>
+    </ol>
+
+    <div class="callout">
+      <strong>Les premiers usages réalistes</strong>
+      Ils sont administratifs et organisationnels : tri des demandes au support informatique ou au service client, préparation de synthèses et de rapports, recherche dans la documentation interne, pré-remplissage de dossiers vérifié par un humain, aide à la planification. Les usages qui engagent directement des personnes (accorder un crédit, écarter un candidat, proposer une prescription, modifier un dossier patient) relèvent d'une tout autre exigence : cadre réglementaire, évaluation, contrôle humain systématique.
+    </div>
+
+    <details class="deeper">
+      <summary>Pour aller plus loin : comment on construit un agent</summary>
+      <ul>
+        <li><b>Raisonner puis agir</b> : la plupart des agents alternent une étape de réflexion écrite (« je dois d'abord trouver les déclarations ») et une action. Cette méthode, popularisée en 2022 sous le nom de <i>ReAct</i>, rend aussi le comportement de l'agent plus lisible dans le journal.</li>
+        <li><b>Planifier</b> : pour les tâches longues, l'agent rédige d'abord un plan, puis l'exécute et le corrige en route.</li>
+        <li><b>La mémoire</b> : la mémoire de travail est simplement la conversation en cours, limitée par la fenêtre de contexte (module 06). Une mémoire à long terme repose souvent sur un RAG : l'agent range des notes et les retrouve plus tard.</li>
+        <li><b>L'évaluation</b> : on teste un agent sur des dizaines de tâches types, en mesurant le taux de réussite, le nombre d'étapes, le coût, et surtout son comportement face aux pièges. Un agent qui réussit 90 % des tâches peut rester inacceptable si les 10 % d'échecs incluent des actions dangereuses.</li>
+        <li><b>Les référentiels de sécurité</b> : le Top 10 de l'OWASP pour les applications de LLM place l'injection de consignes au premier rang des risques, devant notamment la divulgation d'informations sensibles et l'« autonomie excessive » des agents. L'ANSSI a publié en 2024 des recommandations de sécurité pour les systèmes d'IA générative (module 10).</li>
+      </ul>
+    </details>
+  </div>
+
+  <section class="quiz prose" data-module="m7">
+    <h2>Quiz : vérifiez vos acquis</h2>
+
+    <div class="q" data-answer="1">
+      <p>1. Qu'est-ce qui distingue un agent d'un assistant conversationnel ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Il utilise un modèle plus grand</button>
+        <button class="opt" type="button">Il agit avec des outils et enchaîne les étapes vers un objectif</button>
+        <button class="opt" type="button">Il ne peut pas se tromper</button>
+      </div>
+      <div class="explain">Un agent combine un modèle, des outils, une mémoire et un objectif, et tourne en boucle : réfléchir, agir, observer.</div>
+    </div>
+
+    <div class="q" data-answer="2">
+      <p>2. Quand un agent utilise un outil, qui réalise réellement l'action ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Le modèle de langage lui-même</button>
+        <button class="opt" type="button">L'utilisateur, à chaque fois</button>
+        <button class="opt" type="button">Le programme autour du modèle, qui reçoit sa demande</button>
+      </div>
+      <div class="explain">Le modèle écrit seulement une demande. C'est le programme qui l'exécute ou la refuse : c'est donc là qu'on place les limites.</div>
+    </div>
+
+    <div class="q" data-answer="0">
+      <p>3. Qu'est-ce qu'une injection de consignes ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Un texte lu par l'agent (document, courriel, page web) qui contient des instructions que l'agent risque de suivre</button>
+        <button class="opt" type="button">Une mise à jour du modèle</button>
+        <button class="opt" type="button">Un réglage de la température</button>
+      </div>
+      <div class="explain">Pour un modèle, tout texte peut ressembler à une consigne. Un contenu lu doit être traité comme une donnée, jamais comme un ordre.</div>
+    </div>
+
+    <div class="q" data-answer="2">
+      <p>4. Quelle est la meilleure protection contre un agent trompé par une consigne cachée ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Lui demander, dans ses instructions, d'être très prudent</button>
+        <button class="opt" type="button">Utiliser un modèle plus récent</button>
+        <button class="opt" type="button">Limiter ses droits et faire valider par un humain les actions sensibles</button>
+      </div>
+      <div class="explain">Les consignes de prudence aident, mais ne suffisent pas. Les protections fiables sont extérieures au modèle : moindre privilège et validation humaine.</div>
+    </div>
+
+    <div class="q" data-answer="1">
+      <p>5. Dans une organisation, quel niveau d'autonomie convient aujourd'hui pour des actions qui engagent ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Un agent totalement autonome, pour gagner du temps</button>
+        <button class="opt" type="button">Un copilote ou un agent supervisé : l'agent prépare, un humain valide</button>
+        <button class="opt" type="button">Aucun usage n'est possible</button>
+      </div>
+      <div class="explain">Les agents sont utiles dès aujourd'hui, à condition que l'humain garde la main sur ce qui engage l'organisation, ses clients, ses usagers ou ses patients.</div>
+    </div>
+
+    <p class="quiz-result" aria-live="polite"></p>
+  </section>
+
+  <nav class="pager prose">
+    <a href="06-llm.html">◀ 06-llm<small>Les grands modèles de langage</small></a>
+    <a href="08-ethique.html">08-ethique ▶<small>Éthique et réglementation</small></a>
+  </nav>
+</main>
+
+<footer class="site"><div class="wrap">homelci/comprendre-l-ia<br>Démonstration simulée : aucun modèle n'est appelé, données fictives.<br>conçu et hébergé par <a href="https://cv.homelci.fr" target="_blank" rel="noopener" title="Olivier Leuci : CV (s'ouvre dans un nouvel onglet)">olivier.leuci</a></div></footer>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/assistant.js"></script>
+<script src="../assets/js/agents.js"></script>
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08. Éthique et réglementation | Comprendre l'IA</title>
+<meta name="description" content="Éthique et réglementation de l&#x27;IA : biais, transparence, RGPD et AI Act, avec un focus santé et des dilemmes concrets à trancher.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Comprendre l&#x27;IA">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="08. Éthique et réglementation | Comprendre l'IA">
+<meta property="og:description" content="Éthique et réglementation de l&#x27;IA : biais, transparence, RGPD et AI Act, avec un focus santé et des dilemmes concrets à trancher.">
+<meta property="og:url" content="https://ai-course.homelci.fr/modules/08-ethique.html">
+<meta property="og:image" content="https://ai-course.homelci.fr/assets/img/og-fr-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Comprendre l&#x27;IA : dix modules pour voir comment l&#x27;IA fonctionne vraiment, en manipulant au lieu de lire.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="fr" href="https://ai-course.homelci.fr/modules/08-ethique.html">
+<link rel="alternate" hreflang="en" href="https://ai-course.homelci.fr/en/modules/08-ethique.html">
+<link rel="alternate" hreflang="x-default" href="https://ai-course.homelci.fr/modules/08-ethique.html">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/level.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <div class="brandbox"><a class="brand-mark" href="https://cv.homelci.fr" target="_blank" rel="noopener" aria-label="Olivier Leuci : CV (s'ouvre dans un nouvel onglet)" title="Olivier Leuci : CV (s'ouvre dans un nouvel onglet)">OL<span>_</span></a><a class="brand" href="../" aria-label="Comprendre l'IA, accueil du parcours"><span class="name">comprendre-l-ia</span><span class="home" aria-hidden="true">~</span></a></div>
+    <div class="crumb"><a href="../#parcours">/ modules</a> / <b>08-ethique</b></div>
+    <div class="tools"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow"><span class="ps">$</span> module 08 / <span class="lvl-e">30</span><span class="lvl-a">40</span> minutes</div>
+    <h1>Éthique et réglementation<span class="cur few" aria-hidden="true">_</span></h1>
+    <div class="cli" role="img" aria-label="Commande : ./mettre-en-service tri-candidatures. Résultat : refusé : analyse d&#x27;impact (AIPD) manquante."><div aria-hidden="true"><span class="ps">$</span> <span class="cmd" style="--n:36">./mettre-en-service tri-candidatures</span></div><div class="out" aria-hidden="true"><span class="o">refusé</span> : analyse d'impact (AIPD) manquante</div></div>
+    <p class="lede">Vous savez maintenant comment fonctionne l'IA. Ce module porte sur ce qui compte le plus quand on l'utilise : <b>ne pas nuire</b> aux personnes concernées, qu'elles soient clients, usagers, salariés ou patients. Repères éthiques, biais, données personnelles, cadre juridique européen, souveraineté, puis un focus sur la santé, secteur où ces exigences sont les plus fortes.</p>
+  </section>
+
+  <div class="prose">
+    <div class="callout">
+      <strong>Pourquoi ce module vous concerne directement</strong>
+      Depuis février 2025, le règlement européen sur l'IA demande aux organisations qui utilisent des systèmes d'IA de <b>prendre des mesures pour favoriser le développement de la maîtrise de l'IA</b> par leurs personnels (article 4, précisé par une modification du règlement en 2026). Ce parcours y contribue.
+    </div>
+
+    <h2 style="margin-top:2rem">1. Les repères éthiques</h2>
+    <p>Le droit dit ce qui est permis ou interdit. L'éthique aide à décider quand plusieurs choix sont permis, ou quand le droit n'a pas encore tranché, ce qui arrive souvent avec l'IA. Quatre principes, venus de l'éthique médicale et largement repris pour l'IA, donnent une grille simple :</p>
+    <ul>
+      <li><b>Bienfaisance</b> : l'outil doit apporter un bénéfice réel aux personnes concernées ou aux équipes, démontré et pas seulement promis.</li>
+      <li><b>Non-malfaisance</b> : ne pas nuire. Une erreur de l'outil, une fuite de données, une dépendance qui fait perdre des compétences sont des dommages possibles.</li>
+      <li><b>Autonomie</b> : les personnes sont informées, peuvent poser des questions et, quand une alternative existe, refuser. Le professionnel garde la liberté de son jugement.</li>
+      <li><b>Justice</b> : l'outil doit fonctionner aussi bien pour tous, et ne pas creuser les inégalités d'accès à un emploi, à un crédit, à un service public ou aux soins.</li>
+    </ul>
+    <p class="lvl-a">Les travaux sur l'éthique de l'IA (notamment Floridi et Cowls, 2019) y ajoutent un cinquième principe propre à l'IA : l'<b>explicabilité</b>, c'est-à-dire la possibilité de comprendre comment l'outil fonctionne et qui en répond.</p>
+    <p>Ces principes entrent souvent <b>en tension</b>. Un outil plus précis peut l'être grâce à une variable qui discrimine ; un service disponible jour et nuit améliore l'accès mais peut se tromper sans que personne ne le voie. Il n'y a pas de réponse automatique : il faut expliciter le conflit, chercher l'option qui le réduit, et décider collectivement.</p>
+    <p class="lvl-e">De grandes institutions ont publié des repères qui vont dans le même sens : l'Union européenne, l'OCDE, l'UNESCO. Tous insistent sur le contrôle humain, la transparence, l'équité, la robustesse et la responsabilité.</p>
+    <ul class="lvl-a">
+      <li>Le <b>groupe d'experts de haut niveau</b> de la Commission européenne a publié en 2019 des lignes directrices pour une IA digne de confiance, en sept exigences : action et contrôle humains ; robustesse technique et sécurité ; respect de la vie privée et gouvernance des données ; transparence ; diversité, non-discrimination et équité ; bien-être sociétal et environnemental ; responsabilité. Elles ont inspiré l'AI Act.</li>
+      <li>Les <b>principes de l'OCDE sur l'IA</b> (2019, mis à jour en 2024) et la <b>recommandation de l'UNESCO</b> sur l'éthique de l'IA (2021), adoptée par ses 193 États membres, portent les mêmes exigences à l'échelle internationale.</li>
+    </ul>
+    <div class="callout warm">
+      <strong>La relation humaine</strong>
+      L'IA peut libérer du temps (moins de saisie, moins de recherche) et ce temps peut revenir aux personnes qu'on sert. Elle peut aussi s'interposer : un écran de plus, une décision qu'on n'explique plus, un usager qui dialogue avec une machine au lieu d'un conseiller, d'un agent d'accueil ou d'un soignant. La bonne question n'est pas seulement « l'outil est-il performant ? », mais aussi « que change-t-il à la relation ? ».
+    </div>
+  </div>
+
+  <section class="demo" id="dilemma-demo">
+    <div class="demo-head">
+      <h3>Exercice : cinq dilemmes</h3>
+      <span class="tag interactive">Interactif</span>
+    </div>
+    <p class="hint" style="min-height:0;margin-top:-.4rem">Situations fictives, dans plusieurs secteurs. Il n'y a pas toujours une seule bonne réponse : choisissez celle qui vous semble la plus juste, puis comparez avec les principes en jeu et les repères.</p>
+    <div id="dilemmalist"></div>
+    <p class="quiz-result" id="dilemmascore" aria-live="polite"></p>
+  </section>
+
+  <div class="prose">
+    <h2>2. Les biais : quand le modèle se trompe pour certains plus que pour d'autres</h2>
+    <p>Un modèle apprend ce que contiennent ses données, y compris leurs déséquilibres. Si un groupe de personnes est peu représenté, ou si la réalité s'y présente différemment, le modèle peut afficher une excellente performance globale tout en se trompant souvent pour ce groupe. Cela ne se voit que si l'on <b>mesure la performance groupe par groupe</b>.</p>
+    <p>Quelques cas documentés :</p>
+    <ul>
+      <li><b>Recrutement</b> : en 2018, on apprend qu'Amazon a abandonné un outil de tri de CV entraîné sur les recrutements des dix années précédentes, majoritairement masculins. Il pénalisait les candidatures qui contenaient le mot « women's », comme dans « capitaine du club d'échecs féminin ».</li>
+      <li><b>Reconnaissance faciale</b> : l'étude <i>Gender Shades</i> (2018) a montré que des systèmes commerciaux d'analyse de visages se trompaient dans moins de 1 % des cas pour les hommes à peau claire, et jusqu'à 35 % pour les femmes à peau foncée.</li>
+      <li><b>Santé</b> : aux États-Unis, un algorithme largement utilisé pour orienter des patients vers des programmes de soins renforcés utilisait les <b>dépenses de santé passées</b> comme indicateur du besoin de soins. Or, à besoin égal, moins d'argent était dépensé pour les patients noirs : l'algorithme sous-estimait systématiquement leurs besoins (étude publiée dans <i>Science</i> en 2019).</li>
+    </ul>
+  </div>
+
+  <section class="demo" id="bias-demo">
+    <div class="demo-head">
+      <h3>Démo : 92 % de réussite, mais pour qui ?</h3>
+      <span class="tag interactive">Interactif</span>
+    </div>
+    <p class="hint" style="min-height:0;margin-top:-.4rem">Un exemple pris en santé, mais le mécanisme est le même pour un score de crédit ou un tri de candidatures. Un dépistage fictif à partir d'un marqueur biologique : dans le <b>groupe A</b>, la maladie apparaît quand le marqueur dépasse 60 ; dans le <b>groupe B</b>, dès 45. Le modèle apprend un seul seuil à partir des données d'entraînement. Faites varier la part du groupe B dans ces données.</p>
+    <div class="demo-grid">
+      <div>
+        <canvas id="biasplot" width="560" height="300" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:var(--paper)" aria-label="Personnes des groupes A et B selon leur marqueur, et seuil appris par le modèle"></canvas>
+        <div class="legend" style="margin-top:.6rem">
+          <span><i style="background:var(--viz-pos)"></i>Malade</span>
+          <span><i style="background:var(--viz-neg)"></i>Non malade</span>
+          <span><i style="background:var(--viz-ink);border-radius:2px;width:4px;height:14px;vertical-align:-2px"></i>Seuil appris (au-delà : « dépisté positif »)</span>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="ctrl"><label for="biasprop">Part du groupe B à l'entraînement <output id="biaspropv"></output></label><input type="range" id="biasprop" min="5" max="50" step="5" value="10"></div>
+        <div class="stats" style="grid-template-columns:1fr">
+          <div class="stat"><b id="biasall">-</b><span>de personnes bien classées, tous groupes confondus (test)</span></div>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="biassensA">-</b><span>des malades du groupe A détectés</span></div>
+          <div class="stat"><b id="biassensB">-</b><span>des malades du groupe B détectés</span></div>
+        </div>
+        <p class="hint" id="biashint" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="prose">
+    <h3>Ce qu'il faut retenir</h3>
+    <ul>
+      <li>Un chiffre global de performance peut <b>masquer</b> un échec sur un sous-groupe : demandez toujours la performance par âge, sexe, origine, territoire ou type d'appareil.</li>
+      <li>Rééquilibrer les données d'entraînement aide, mais ne règle pas tout : ici, aucun seuil unique ne convient parfaitement aux deux groupes.</li>
+      <li>Un biais n'est pas forcément dans l'algorithme : il est souvent dans les <b>données</b> (qui a été recruté, soigné, contrôlé, mesuré, et comment). Un modèle qui apprend sur des décisions passées reproduit leurs inégalités.</li>
+    </ul>
+
+    <h2>3. Explicabilité et contrôle humain</h2>
+    <p class="lvl-e">Un réseau de neurones ne sait pas expliquer son raisonnement, contrairement aux règles de MYCIN (module 01). Des techniques permettent de <b>montrer ce qui a pesé</b> dans sa réponse, par exemple en colorant les zones d'une image qui l'ont influencé, ou en indiquant les informations d'un dossier qui ont compté. Elles aident à repérer un modèle qui regarde au mauvais endroit (rappelez-vous le modèle qui reconnaissait l'hôpital plutôt que la pneumonie, module 02), mais elles ne prouvent pas que son raisonnement est juste.</p>
+    <p class="lvl-a">Un réseau de neurones de plusieurs millions de paramètres ne fournit pas de raisonnement lisible, comme le faisaient les règles de MYCIN (module 01). Des techniques existent pour <b>montrer ce qui a pesé</b> dans une décision : cartes de chaleur sur une image, contribution de chaque variable d'un dossier (méthodes de type SHAP). Elles aident à repérer un modèle qui regarde au mauvais endroit (rappelez-vous le modèle qui reconnaissait l'hôpital plutôt que la pneumonie, module 02), mais elles ne sont pas une preuve que le raisonnement est juste.</p>
+    <p>D'où le principe du <b>contrôle humain</b> : un professionnel garde la maîtrise de la décision, et l'organisation se donne les moyens de vérifier, dans la durée, que l'outil fonctionne bien. Le droit européen le traduit de deux façons : le RGPD protège contre les décisions <b>entièrement automatisées</b> qui affectent significativement une personne (un refus de crédit, une candidature écartée), et l'AI Act impose un contrôle humain effectif sur les systèmes à haut risque<span class="lvl-a">, ainsi qu'un droit à obtenir des explications sur une décision prise avec leur aide (article 86)</span>.</p>
+    <div class="callout warm">
+      <strong>Attention au biais d'automatisation</strong>
+      Face à une machine qui a souvent raison, on finit par moins vérifier. Plusieurs études, dans l'aviation, la conduite automobile ou la médecine, montrent que des professionnels suivent une suggestion erronée qu'ils auraient corrigée sans l'outil. Garder la main, c'est aussi garder l'habitude de contredire la machine.
+    </div>
+    <h3>Une bonne performance en test ne prouve pas un bénéfice réel</h3>
+    <p>La plupart des performances annoncées sont mesurées <b>après coup</b>, sur des données déjà collectées, souvent dans un seul contexte. Or un outil peut être excellent sur ces données et n'apporter aucun bénéfice une fois en service : il se trompe sur une autre population, il arrive trop tard dans le processus, ou les équipes ne suivent pas ses alertes. Les preuves s'accumulent par étapes : validation sur des données d'<b>autres sites</b>, puis <b>pilote</b> en conditions réelles, et idéalement une mesure de ce qui compte vraiment (délais, erreurs évitées, satisfaction, sécurité), pas seulement la précision de l'outil.</p>
+
+    <h2>4. Les données personnelles : un cadre strict</h2>
+    <p>Dès qu'un outil d'IA traite des informations sur des personnes, le RGPD s'applique :</p>
+    <ul>
+      <li class="lvl-e"><b>Les grands principes</b> : on n'utilise les données que pour un but précis, en se limitant au strict nécessaire, pendant une durée limitée, et en informant les personnes. Un projet d'envergure ou sensible demande une <b>analyse d'impact</b> préalable, avec le délégué à la protection des données (DPO).</li>
+      <li class="lvl-a"><b>Les grands principes</b> : une finalité définie, une base légale, la <b>minimisation</b> (seulement les données nécessaires), une durée de conservation limitée, l'information des personnes et le respect de leurs droits. Un traitement susceptible d'engendrer un risque élevé (évaluation de personnes, données sensibles à grande échelle, technologie innovante) impose une <b>analyse d'impact (AIPD)</b> préalable.</li>
+      <li><b>Les données sensibles</b> (santé, opinions, origine, orientation sexuelle, données génétiques ou biométriques) sont interdites de traitement sauf exceptions encadrées.</li>
+      <li><b>Anonymiser est difficile</b> : retirer le nom ne suffit pas. Âge, dates, commune, métier ou situation rare permettent souvent de retrouver la personne. Des données <i>pseudonymisées</i> (nom remplacé par un code) restent des données personnelles.</li>
+      <li><b>Entraîner un modèle sur ses propres données</b>, c'est les réutiliser pour un autre but que celui de leur collecte : il faut vérifier que cette réutilisation est permise, informer les personnes et respecter leurs droits, dont le droit d'opposition quand il s'applique. La CNIL a publié des recommandations détaillées sur ce point.</li>
+      <li><b>Au-delà des données personnelles</b> : secret des affaires, secret professionnel, documents classifiés ou couverts par un contrat. Les confier à un service en ligne extérieur, c'est les faire sortir de l'organisation.</li>
+    </ul>
+
+    <h2>5. Le règlement européen sur l'IA (AI Act)</h2>
+    <p>Entré en vigueur le 1<sup>er</sup> août 2024, le <span class="lvl-e">règlement européen sur l'IA</span><span class="lvl-a">règlement (UE) 2024/1689</span> classe les systèmes d'IA selon leur niveau de risque :</p>
+    <svg viewBox="0 0 760 295" role="img" aria-label="Pyramide des risques de l'AI Act : risque inacceptable (interdit), haut risque (obligations fortes, par exemple recrutement, crédit, dispositifs médicaux), risque limité (transparence), risque minimal (pas d'obligation spécifique)" style="width:100%;height:auto;margin:.4rem 0 1rem">
+      <g font-family="system-ui, sans-serif" font-size="14">
+        <polygon points="190,10 234.9,75 145.1,75" fill="#a2421f"/>
+        <text x="190" y="68" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">Inacceptable</text>
+        <line x1="218.5" y1="42.5" x2="388" y2="42.5" stroke="#c9c2b3" stroke-dasharray="3 3"/>
+        <text font-size="13" fill="#17233b"><tspan x="396" y="38">Interdit : notation sociale, manipulation</tspan><tspan x="396" y="54">des personnes vulnérables, etc.</tspan></text>
+        <polygon points="141.6,80 238.4,80 283.3,145 96.7,145" fill="#d9663f"/>
+        <text x="190" y="118" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">Haut risque</text>
+        <line x1="266.8" y1="112.5" x2="388" y2="112.5" stroke="#c9c2b3" stroke-dasharray="3 3"/>
+        <text font-size="13" fill="#17233b"><tspan x="396" y="100">Obligations fortes : qualité des données,</tspan><tspan x="396" y="116">documentation, contrôle humain, surveillance.</tspan><tspan x="396" y="132">Ex. : recrutement, crédit, dispositif médical</tspan></text>
+        <polygon points="93.3,150 286.7,150 331.6,215 48.4,215" fill="#e9a37f"/>
+        <text x="190" y="188" text-anchor="middle" fill="#17233b" font-weight="700" font-size="14">Risque limité</text>
+        <line x1="315.2" y1="182.5" x2="388" y2="182.5" stroke="#c9c2b3" stroke-dasharray="3 3"/>
+        <text font-size="13" fill="#17233b"><tspan x="396" y="178">Transparence : signaler qu'on parle à une IA,</tspan><tspan x="396" y="194">marquer les contenus générés</tspan></text>
+        <polygon points="44.9,220 335.1,220 380.0,285 0.0,285" fill="#dcefed"/>
+        <text x="190" y="258" text-anchor="middle" fill="#17233b" font-weight="700" font-size="14">Risque minimal</text>
+        <line x1="363.5" y1="252.5" x2="388" y2="252.5" stroke="#c9c2b3" stroke-dasharray="3 3"/>
+        <text font-size="13" fill="#17233b"><tspan x="396" y="248">Pas d'obligation spécifique</tspan><tspan x="396" y="264">(ex. filtre anti-spam, correcteur orthographique)</tspan></text>
+      </g>
+    </svg>
+    <ul>
+      <li class="lvl-e"><b>Haut risque</b> : les usages qui pèsent sur la vie des personnes. Par exemple le recrutement et la gestion du personnel, l'éducation (orientation, notation d'examens), l'accès au crédit, à l'assurance ou aux aides sociales, certaines infrastructures critiques, la justice, ainsi que l'IA intégrée à des produits réglementés comme les dispositifs médicaux, les machines ou les jouets.</li>
+      <li class="lvl-a"><b>Haut risque</b> : deux familles. L'<b>annexe III</b> liste des domaines d'usage : biométrie, infrastructures critiques, éducation et formation, emploi et gestion des travailleurs, accès aux services essentiels publics et privés (aides sociales, solvabilité et crédit, tarification de l'assurance vie et santé, tri des appels d'urgence), répression, migrations, justice et processus démocratiques. L'<b>annexe I</b> couvre l'IA intégrée comme composant de sécurité à des produits déjà réglementés : machines, jouets, ascenseurs, dispositifs médicaux, véhicules.</li>
+      <li class="lvl-e">L'organisation qui utilise un outil d'IA a elle aussi des obligations, pas seulement celle qui le vend : l'utiliser comme prévu par sa notice, garder un contrôle humain par des personnes compétentes, surveiller son fonctionnement et former ses personnels.</li>
+      <li class="lvl-a">Le règlement distingue le <b>fournisseur</b> (qui conçoit et met sur le marché) et le <b>déployeur</b> (l'organisation qui l'utilise). Le déployeur a lui aussi des obligations : utiliser le système conformément à sa notice, assurer un contrôle humain par des personnes compétentes, surveiller son fonctionnement, conserver les journaux, informer les personnes concernées et former ses personnels.</li>
+      <li><b>Transparence</b> : on doit savoir qu'on échange avec une IA (un chatbot, un assistant vocal), et les contenus générés ou truqués (images, vidéos, voix) doivent être signalés.</li>
+      <li><b>Modèles d'IA à usage général</b> (les grands modèles de langage) : leurs fournisseurs doivent documenter leurs modèles, respecter le droit d'auteur et, pour les plus puissants, évaluer et réduire les risques systémiques.</li>
+      <li class="lvl-e">Ces obligations entrent en vigueur <b>progressivement</b>, de 2025 à 2028. Une modification du règlement adoptée en 2026 a repoussé les obligations sur les systèmes à haut risque : fin 2027 pour la plupart d'entre eux, août 2028 pour l'IA intégrée à des produits réglementés.</li>
+      <li class="lvl-a">L'application est <b>progressive</b> : interdictions et obligation de maîtrise de l'IA depuis février 2025, règles sur les modèles d'IA à usage général depuis août 2025, obligations de transparence (article 50) depuis août 2026, avec un délai jusqu'au 2 décembre 2026 pour le marquage des contenus générés par des systèmes déjà sur le marché. Le règlement « omnibus numérique » (UE) 2026/1744 du 8 juillet 2026, en vigueur depuis le 27 juillet 2026, a repoussé les obligations sur les systèmes à haut risque : 2 décembre 2027 pour les domaines de l'annexe III, 2 août 2028 pour l'IA intégrée à des produits réglementés (annexe I). Il a aussi réécrit l'article 4 : les déployeurs « prennent des mesures pour favoriser le développement de la maîtrise de l'IA » de leur personnel, sans être contraints de « garantir un niveau spécifique » de maîtrise.</li>
+    </ul>
+
+    <h2>6. Souveraineté et sobriété</h2>
+    <ul>
+      <li><b>Souveraineté</b> : un service d'IA hébergé par une entreprise soumise à un droit étranger peut être contraint de donner accès aux données qu'il traite, même si les serveurs sont en Europe (c'est le cas du <i>Cloud Act</i> américain). Pour les données sensibles, on privilégie un hébergement de confiance et, quand c'est possible, des <b>modèles ouverts hébergés en interne</b> (module 09).</li>
+      <li class="lvl-e"><b>Maîtrise des flux</b> : une plateforme d'IA d'organisation bien conçue vérifie ce qui sort, envoie les demandes sensibles vers des modèles hébergés en interne et garde une trace des usages.</li>
+      <li class="lvl-a"><b>Maîtrise des flux</b> : une plateforme d'IA d'organisation bien conçue contrôle ce qui sort (classement de la sensibilité des demandes, pseudonymisation, journalisation), oriente les demandes sensibles vers des modèles hébergés en interne et garde une trace des usages.</li>
+      <li><b>Sobriété</b> : faire fonctionner de grands modèles consomme beaucoup d'énergie, d'eau et de matériel, et la dépense varie énormément selon l'usage. Bon réflexe : le plus petit modèle qui fait correctement le travail, et pas d'IA quand un outil simple suffit. Le module 09 détaille ces choix.</li>
+    </ul>
+  </div>
+
+  <section class="demo" id="usage-demo">
+    <div class="demo-head">
+      <h3>Exercice : dans quel cadre puis-je le faire ?</h3>
+      <span class="tag interactive">Interactif</span>
+    </div>
+    <p class="hint" style="min-height:0;margin-top:-.4rem">Pour chaque situation, choisissez une réponse. Repères généraux : <b>la charte de votre organisation prévaut</b>.</p>
+    <div id="usagelist"></div>
+    <p class="quiz-result" id="usagescore" aria-live="polite"></p>
+  </section>
+
+  <div class="prose">
+    <h2 class="health-h">7. Focus santé : un secteur aux exigences renforcées</h2>
+    <p>La santé cumule les sujets précédents à leur niveau le plus élevé : des données parmi les plus sensibles, des décisions qui engagent la vie des personnes, une relation de confiance. Plusieurs règles s'y ajoutent.</p>
+
+    <h3>Des repères éthiques propres au soin</h3>
+    <p class="lvl-e">Les quatre principes du début de ce module viennent de l'éthique médicale. L'Organisation mondiale de la santé et, en France, les comités nationaux d'éthique les ont déclinés pour l'IA : garder le soignant au centre de la décision, informer le patient, veiller à ce que l'outil profite à tous, et éviter que les soignants s'en remettent peu à peu à la machine.</p>
+    <ul class="lvl-a">
+      <li>L'<b>Organisation mondiale de la santé</b> a publié en 2021 six principes pour l'IA en santé : protéger l'autonomie humaine ; promouvoir le bien-être, la sécurité et l'intérêt public ; garantir la transparence et l'intelligibilité ; favoriser la responsabilité ; garantir l'inclusion et l'équité ; promouvoir une IA réactive et durable. Elle les a complétés en 2024 pour les grands modèles génératifs.</li>
+      <li>En France, le <b>Comité consultatif national d'éthique</b> et le <b>Comité national pilote d'éthique du numérique</b> ont rendu en 2023 un avis commun sur le diagnostic médical et l'IA. Il insiste sur la <b>garantie humaine</b>, l'information du patient et le risque que les soignants délèguent peu à peu leur jugement.</li>
+    </ul>
+    <p>D'autres biais sont bien documentés en santé : les bases d'images de dermatologie comportent très majoritairement des peaux claires, et les oxymètres de pouls surestiment plus souvent la saturation en oxygène des patients à peau foncée ; un modèle entraîné sur ces données en hérite.</p>
+
+    <h3>Informer le patient, prouver le bénéfice</h3>
+    <p>En France, la loi de bioéthique de 2021 prévoit que le patient soit <b>informé</b> lorsqu'un dispositif médical <span class="lvl-e">utilisant l'IA</span><span class="lvl-a">utilisant un traitement algorithmique issu de l'apprentissage</span> intervient dans sa prise en charge<span class="lvl-a"> (article L.4001-3 du Code de la santé publique)</span>. Et un outil n'a de valeur que s'il améliore ce qui compte pour les patients (complications, délais, survie), démontré par étapes : validation dans d'autres établissements, étude prospective, idéalement essai clinique.</p>
+    <p class="lvl-a">Des grilles internationales aident à juger la qualité d'une étude : <b>TRIPOD+AI</b> (2024) pour les modèles de prédiction, <b>DECIDE-AI</b> pour les premières évaluations cliniques, <b>CONSORT-AI</b> et <b>SPIRIT-AI</b> pour les essais randomisés. Une publication qui ne les respecte pas mérite une lecture prudente.</p>
+
+    <h3>Les données de santé</h3>
+    <ul>
+      <li><b>Secret professionnel</b> : les informations sur un patient ne sont partagées qu'entre professionnels qui participent à sa prise en charge. Les envoyer à un service en ligne extérieur n'entre pas dans ce cadre.</li>
+      <li><b>Hébergement de données de santé (HDS)</b> : en France, un prestataire qui héberge des données de santé pour le compte d'un établissement doit être certifié HDS. <span class="lvl-e">Les données doivent alors être stockées en Europe.</span><span class="lvl-a">Le référentiel révisé en 2024 impose notamment un stockage des données dans l'Espace économique européen.</span></li>
+      <li class="lvl-e"><b>Entraîner un modèle sur les données de l'établissement</b>, c'est réutiliser des données de soins pour un autre but que le soin. Cela se fait dans un cadre précis : en général un <b>entrepôt de données de santé</b> déclaré, l'information des patients, et un projet validé avec le délégué à la protection des données.</li>
+      <li class="lvl-a"><b>Réutiliser des données de soins pour entraîner un modèle</b> : c'est un traitement distinct du soin, avec sa propre finalité. En France, il passe le plus souvent par un <b>entrepôt de données de santé</b> conforme au référentiel de la CNIL, par une méthodologie de référence (comme la MR-004 pour la recherche n'impliquant pas la personne humaine) ou par une autorisation de la CNIL, avec l'information des patients et leur droit d'opposition. Le Health Data Hub et, à l'échelle européenne, l'<b>Espace européen des données de santé</b> (règlement (UE) 2025/327) organisent l'accès à des données de santé pour la recherche et l'innovation.</li>
+    </ul>
+
+    <h3>Les dispositifs médicaux</h3>
+    <ul>
+      <li class="lvl-e">Les logiciels d'IA à finalité médicale sont des <b>dispositifs médicaux</b> (marquage CE). Dès qu'ils doivent être évalués par un organisme indépendant, ce qui est le cas de la plupart des logiciels d'aide au diagnostic ou à la décision, ils relèvent du <b>haut risque</b> de l'AI Act, à partir d'août 2028.</li>
+      <li class="lvl-a">Les logiciels d'IA à finalité médicale sont des <b>dispositifs médicaux</b> au sens du règlement (UE) 2017/745. Ils relèvent du <b>haut risque</b> (annexe I de l'AI Act, obligations applicables au 2 août 2028) lorsque leur marquage CE exige l'intervention d'un organisme notifié, c'est-à-dire à partir de la classe IIa. La règle 11 du règlement sur les dispositifs médicaux classe la plupart des logiciels d'aide au diagnostic ou à la décision en classe IIa ou au-delà : le haut risque est donc le cas général.</li>
+      <li>Un incident avec un dispositif médical, logiciel compris, se signale par la <b>matériovigilance</b> (module 10).</li>
+    </ul>
+  </div>
+
+  <div class="prose">
+    <h2>En résumé : sept réflexes</h2>
+    <ol>
+      <li><b>Comprendre</b> : un modèle prédit à partir de ses données ; il ne sait pas, il estime.</li>
+      <li><b>Vérifier</b> : tout chiffre, toute référence, toute recommandation qui engage.</li>
+      <li><b>Protéger</b> : jamais de données personnelles ou confidentielles hors des outils validés.</li>
+      <li><b>Questionner les performances</b> : mesurées où, sur qui, et pour chaque sous-groupe ?</li>
+      <li><b>Garder la décision</b> : le professionnel reste responsable et doit pouvoir contredire l'outil.</li>
+      <li><b>Informer</b> : les personnes concernées et les équipes, sur l'usage qui est fait de l'IA.</li>
+      <li><b>Rester sobre</b> : la bonne taille de modèle, pour le bon usage.</li>
+    </ol>
+    <p>Et, face à un cas difficile, nommer les principes en tension (bienfaisance, non-malfaisance, autonomie, justice) avant de décider, plutôt que de laisser l'outil trancher par défaut.</p>
+
+    <details class="deeper">
+      <summary>Pour aller plus loin : textes de référence</summary>
+      <ul>
+        <li>Règlement (UE) 2016/679, dit RGPD, notamment l'article 9 sur les catégories particulières de données, l'article 22 sur les décisions entièrement automatisées et l'article 35 sur l'analyse d'impact.</li>
+        <li>Règlement (UE) 2024/1689 établissant des règles harmonisées concernant l'intelligence artificielle (AI Act), dont l'article 4 sur la maîtrise de l'IA, l'article 50 sur la transparence, l'article 86 sur le droit à l'explication et les annexes I et III sur le haut risque, modifié par le règlement (UE) 2026/1744 du 8 juillet 2026 (« omnibus numérique »), qui décale le calendrier du haut risque (article 113) et réécrit l'article 4.</li>
+        <li>Groupe d'experts de haut niveau sur l'IA de la Commission européenne, <i>Lignes directrices en matière d'éthique pour une IA digne de confiance</i> (2019). OCDE, <i>Principes sur l'IA</i> (2019, révisés en 2024). UNESCO, <i>Recommandation sur l'éthique de l'intelligence artificielle</i> (2021).</li>
+        <li>L. Floridi et J. Cowls, <i>A Unified Framework of Five Principles for AI in Society</i> (2019). J. Buolamwini et T. Gebru, <i>Gender Shades</i> (2018). Z. Obermeyer et al., <i>Science</i> (2019).</li>
+        <li>CNIL : recommandations sur le développement et le déploiement des systèmes d'IA.</li>
+        <li><b>Santé</b> : règlement (UE) 2017/745 relatif aux dispositifs médicaux ; règlement (UE) 2025/327 relatif à l'Espace européen des données de santé ; Code de la santé publique, articles L.1110-4 (secret professionnel et partage d'informations), L.1111-8 (hébergement de données de santé) et L.4001-3 (information du patient sur l'usage d'un traitement algorithmique, issu de la loi de bioéthique de 2021) ; recommandations de la Haute Autorité de santé sur l'évaluation des dispositifs médicaux numériques ; référentiel de la CNIL sur les entrepôts de données de santé et méthodologies de référence (MR-004).</li>
+        <li><b>Santé</b> : grilles TRIPOD+AI (BMJ, 2024), DECIDE-AI (2022), CONSORT-AI et SPIRIT-AI (2020) ; Organisation mondiale de la santé, <i>Ethics and governance of artificial intelligence for health</i> (2021), complété en 2024 ; avis commun du CCNE (n° 141) et du CNPEN (n° 4), <i>Diagnostic médical et intelligence artificielle : enjeux éthiques</i> (2023).</li>
+      </ul>
+      <p>Ces repères sont pédagogiques et ne remplacent pas l'avis de votre délégué à la protection des données ou de vos référents juridiques.</p>
+    </details>
+  </div>
+
+  <section class="quiz prose" data-module="m8">
+    <h2>Quiz</h2>
+
+    <div class="q" data-answer="1">
+      <p>1. Un outil de détection annonce 92 % de réussite. Quelle est la question la plus importante à poser ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Quel algorithme a été utilisé ?</button>
+        <button class="opt" type="button">Sur quelles personnes a-t-il été évalué, et quelle est sa performance pour chaque sous-groupe ?</button>
+        <button class="opt" type="button">Combien de temps a duré l'entraînement ?</button>
+      </div>
+      <div class="explain">Une performance globale peut masquer un échec sur un groupe sous-représenté. Il faut savoir sur qui elle a été mesurée, et si ces personnes ressemblent à celles qu'on sert.</div>
+    </div>
+
+    <div class="q" data-answer="2">
+      <p>2. Un fichier clients dont on a retiré les noms est-il anonyme ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Oui, dès que les noms sont retirés</button>
+        <button class="opt" type="button">Oui, s'il est chiffré pendant l'envoi</button>
+        <button class="opt" type="button">Non : âge, adresse, dates ou situation rare permettent souvent de retrouver les personnes</button>
+      </div>
+      <div class="explain">L'anonymisation véritable est difficile. Des données pseudonymisées restent des données personnelles, soumises au RGPD.</div>
+    </div>
+
+    <div class="q" data-answer="0">
+      <p>3. Selon l'AI Act, un outil qui présélectionne des candidatures pour un recrutement relève de quelle catégorie ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Haut risque</button>
+        <button class="opt" type="button">Risque minimal</button>
+        <button class="opt" type="button">Risque inacceptable (interdit)</button>
+      </div>
+      <div class="explain">L'emploi figure parmi les domaines à haut risque, comme l'éducation, l'accès au crédit ou les dispositifs médicaux : obligations fortes pour le fournisseur et pour l'organisation qui l'utilise.</div>
+    </div>
+
+    <div class="q" data-answer="1">
+      <p>4. Qu'est-ce que le biais d'automatisation ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Un défaut de programmation de l'IA</button>
+        <button class="opt" type="button">La tendance humaine à suivre une machine, même lorsqu'elle se trompe</button>
+        <button class="opt" type="button">L'automatisation des tâches administratives</button>
+      </div>
+      <div class="explain">C'est un biais humain : face à un outil souvent fiable, on vérifie moins. D'où l'importance de garder la maîtrise de la décision.</div>
+    </div>
+
+    <div class="q" data-answer="2">
+      <p>5. Quel est le bon réflexe face à une réponse d'IA qui contient un chiffre précis qui engage (un montant, une date limite, une posologie) ?</p>
+      <div class="opts">
+        <button class="opt" type="button">L'appliquer si la réponse cite une source</button>
+        <button class="opt" type="button">L'appliquer si le modèle est récent</button>
+        <button class="opt" type="button">Le vérifier dans une source de référence ; la décision reste celle du professionnel</button>
+      </div>
+      <div class="explain">Un chiffre précis est exactement le type d'information qu'un modèle peut halluciner, et une source citée peut elle-même être inventée.</div>
+    </div>
+
+    <div class="q" data-answer="0">
+      <p>6. Un modèle d'octroi de crédit devient plus précis en utilisant le code postal des demandeurs. Quels principes éthiques sont en tension ?</p>
+      <div class="opts">
+        <button class="opt" type="button">La bienfaisance (un outil plus précis) et la justice (un risque de traiter différemment les personnes selon leur origine sociale)</button>
+        <button class="opt" type="button">Aucun : un outil plus précis est toujours préférable</button>
+        <button class="opt" type="button">Uniquement la sobriété énergétique</button>
+      </div>
+      <div class="explain">Le code postal est souvent un indicateur indirect de la situation sociale, voire de l'origine. Il faut expliciter ce choix, mesurer l'effet par groupe, et souvent y renoncer.</div>
+    </div>
+
+    <div class="q" data-answer="0">
+      <p>7. Focus santé : une IA intégrée à un dispositif médical d'aide au diagnostic relève en général de quelle catégorie de l'AI Act ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Haut risque</button>
+        <button class="opt" type="button">Risque minimal</button>
+        <button class="opt" type="button">Risque inacceptable (interdite)</button>
+      </div>
+      <div class="explain">Les systèmes d'IA à finalité médicale sont des dispositifs médicaux et relèvent en général du haut risque (dès que leur marquage CE fait intervenir un organisme notifié), avec des obligations fortes pour le fournisseur et pour l'établissement qui les déploie.</div>
+    </div>
+
+    <p class="quiz-result" aria-live="polite"></p>
+  </section>
+
+  <nav class="pager prose">
+    <a href="07-agents.html">◀ 07-agents<small>Les agents IA</small></a>
+    <a href="09-cloud-edge.html">09-cloud-edge ▶<small>Cloud, local, edge : la bonne taille</small></a>
+  </nav>
+</main>
+
+<footer class="site"><div class="wrap">homelci/comprendre-l-ia<br>Repères pédagogiques : ne remplacent pas l'avis de vos référents juridiques et du délégué à la protection des données.<br>conçu et hébergé par <a href="https://cv.homelci.fr" target="_blank" rel="noopener" title="Olivier Leuci : CV (s'ouvre dans un nouvel onglet)">olivier.leuci</a></div></footer>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/assistant.js"></script>
+<script src="../assets/js/ethique.js"></script>
+</body>
+</html>

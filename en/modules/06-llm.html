@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06. Large language models | Understanding AI</title>
+<meta name="description" content="What happens inside a large language model: tokens, next-word prediction, temperature, hallucinations, RAG and fine-tuning, with demos.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Understanding AI">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="06. Large language models | Understanding AI">
+<meta property="og:description" content="What happens inside a large language model: tokens, next-word prediction, temperature, hallucinations, RAG and fine-tuning, with demos.">
+<meta property="og:url" content="https://ai-course.homelci.fr/en/modules/06-llm.html">
+<meta property="og:image" content="https://ai-course.homelci.fr/assets/img/og-en-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Understanding AI: ten modules to see how AI really works, by doing rather than reading.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="fr" href="https://ai-course.homelci.fr/modules/06-llm.html">
+<link rel="alternate" hreflang="en" href="https://ai-course.homelci.fr/en/modules/06-llm.html">
+<link rel="alternate" hreflang="x-default" href="https://ai-course.homelci.fr/modules/06-llm.html">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/level.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <div class="brandbox"><a class="brand-mark" href="https://cv.homelci.fr" target="_blank" rel="noopener" aria-label="Olivier Leuci: CV (opens in a new tab)" title="Olivier Leuci: CV (opens in a new tab)">OL<span>_</span></a><a class="brand" href="../" aria-label="Understanding AI, course home"><span class="name">understanding-ai</span><span class="home" aria-hidden="true">~</span></a></div>
+    <div class="crumb"><a href="../#parcours">/ modules</a> / <b>06-llm</b></div>
+    <div class="tools"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow"><span class="ps">$</span> module 06 / <span class="lvl-e">25</span><span class="lvl-a">35</span> minutes</div>
+    <h1>Large language models<span class="cur few" aria-hidden="true">_</span></h1>
+    <div class="cli" role="img" aria-label="Command: python predict.py &quot;The heart pumps&quot;. Output: most likely next word: blood, probability 0.87."><div aria-hidden="true"><span class="ps">$</span> <span class="cmd" style="--n:35">python predict.py &quot;The heart pumps&quot;</span></div><div class="out" aria-hidden="true"><span class="k">blood</span>   (p = <span class="v">0.87</span>)</div></div>
+    <p class="lede">ChatGPT, Claude, Mistral, Llama: behind these assistants sits a <b>large language model</b> (LLM). <span class="lvl-e">It is a program</span><span class="lvl-a">It is a Transformer (module 05)</span> trained on a gigantic amount of text for a task that looks modest: <b>predicting the next word</b>. This module opens the box, to understand both its abilities and its flaws.</p>
+  </section>
+
+  <div class="prose">
+    <div class="callout warm">
+      <strong>The most important idea in this module</strong>
+      An LLM does not <b>look up</b> an answer in a knowledge base: it <b>computes</b>, word after word, a plausible continuation of the text it was given, choosing each word from among the most likely ones. A plausible answer is often right, but not always. Everything else in this module follows from that point.
+    </div>
+
+    <h2>1. Tokens: how the model reads</h2>
+    <p class="lvl-e">An LLM reads neither letter by letter nor word by word: it cuts the text into small pieces called <b>tokens</b>. A common word is a single piece; a rare or technical word is split into several, a little as we break down “cardio-logy” to understand it. The model knows a few tens of thousands of these pieces, and can write any text with them.</p>
+    <p class="lvl-a">An LLM sees neither letters nor words, but <b>tokens</b>: pieces of text produced by a splitting scheme learnt in advance. Common words form a single token, rare or technical words are cut into several pieces. Each token corresponds to a number in a vocabulary of roughly 50,000 to 250,000 entries.</p>
+  </div>
+
+  <section class="demo" id="tok-demo">
+    <div class="demo-head">
+      <h3>Demo: splitting a text into tokens</h3>
+      <span class="tag interactive">Interactive</span>
+    </div>
+    <p class="hint" style="min-height:0;margin-top:-.4rem">Type or edit the text. This is a <b>simplified</b> splitter, inspired by <span class="lvl-e">the one real models use</span><span class="lvl-a">real tokenizers</span>: exact figures vary from one model to another.</p>
+    <textarea id="tokinput" class="textin" rows="3" aria-label="Text to split into tokens">Please confirm the meeting with the client service team on Thursday at 2 pm before noon.</textarea>
+    <div class="btn-row" style="margin:.6rem 0 1rem">
+      <button class="btn ghost" type="button" data-ex="0">Everyday sentence</button>
+      <button class="btn ghost" type="button" data-ex="1">Medical jargon</button>
+      <button class="btn ghost" type="button" data-ex="2">French</button>
+    </div>
+    <div class="tokchips" id="tokout" aria-live="polite"></div>
+    <div class="stats" style="margin-top:1rem;grid-template-columns:repeat(3,1fr)">
+      <div class="stat"><b id="tokn">-</b><span>tokens</span></div>
+      <div class="stat"><b id="tokw">-</b><span>words</span></div>
+      <div class="stat"><b id="tokr">-</b><span>tokens per word</span></div>
+    </div>
+    <p class="hint" id="tokhint" aria-live="polite" style="min-height:0;margin-top:.6rem"></p>
+  </section>
+
+  <div class="prose">
+    <h3>Why this is worth knowing</h3>
+    <ul>
+      <li><b>How much a model can read</b> (its “context window”) is counted in tokens: a few thousand for the first models, several hundred thousand today, or even more than a million. Beyond that, the start of the text is simply not seen.</li>
+      <li><b>The cost</b> of AI services is billed per token, for input and output alike. Specialised jargon (medical, legal, technical), split into more pieces, costs a little more. So does a language that is less represented in the training texts.</li>
+      <li><b>Some errors</b> are explained this way: counting the letters of a word or handling digits is hard for a model that only sees pieces.</li>
+    </ul>
+
+    <h2><span class="lvl-e">2. A map of meaning</span><span class="lvl-a">2. Embeddings: meaning becomes geometry</span></h2>
+    <p class="lvl-e">Each piece of text is then turned into a long list of numbers, which gives it a place on a huge <b>map of meaning</b>. On this map, words with similar meanings are neighbours: “fever” next to “chills”, “hospital” next to “clinic”. The model then moves each word according to the sentence it appears in: “cold” does not sit in the same place in “a nasty cold” and in “a cold room”. That is how it takes context into account.</p>
+    <p class="lvl-a">Each token is then converted into a long list of numbers, its <b>embedding</b> (seen in module 01 with word2vec). You can picture this list as a position in a space: words with similar meanings end up close to one another. The attention layers then refine these positions according to the context: “cold” does not land in the same place in “a nasty cold” and in “a cold room”.</p>
+    <svg viewBox="0 0 700 330" role="img" aria-label="Illustrative two-dimensional map: groups of words close in meaning: symptoms, organs, medicines, professionals, facilities" style="width:100%;height:auto;margin:.4rem 0 .2rem;background:var(--paper);border:1px solid var(--line);border-radius:12px">
+      <g font-family="system-ui, sans-serif" font-size="14" font-weight="600">
+        <ellipse cx="140" cy="85" rx="115" ry="58" fill="#fbe6dd"/><text x="140" y="40" text-anchor="middle" fill="#a2421f" font-size="12">SYMPTOMS</text>
+        <text x="92" y="78" fill="#17233b">fever</text><text x="155" y="72" fill="#17233b">cough</text><text x="80" y="108" fill="#17233b">pain</text><text x="150" y="104" fill="#17233b">nausea</text><text x="200" y="88" fill="#17233b">chills</text>
+        <ellipse cx="560" cy="80" rx="115" ry="55" fill="#dcefed"/><text x="560" y="38" text-anchor="middle" fill="#0b5a57" font-size="12">ORGANS</text>
+        <text x="500" y="76" fill="#17233b">heart</text><text x="565" y="70" fill="#17233b">lung</text><text x="510" y="104" fill="#17233b">liver</text><text x="575" y="102" fill="#17233b">kidney</text><text x="620" y="80" fill="#17233b">brain</text>
+        <ellipse cx="150" cy="245" rx="125" ry="58" fill="#efe7d0"/><text x="150" y="200" text-anchor="middle" fill="#7a5a10" font-size="12">MEDICINES</text>
+        <text x="62" y="240" fill="#17233b">paracetamol</text><text x="170" y="232" fill="#17233b">ibuprofen</text><text x="75" y="270" fill="#17233b">amoxicillin</text><text x="190" y="266" fill="#17233b">insulin</text>
+        <ellipse cx="370" cy="185" rx="105" ry="52" fill="#e4ecf5"/><text x="370" y="146" text-anchor="middle" fill="#3d5f85" font-size="12">PROFESSIONALS</text>
+        <text x="312" y="182" fill="#17233b">doctor</text><text x="385" y="176" fill="#17233b">nurse</text><text x="315" y="210" fill="#17233b">pharmacist</text><text x="405" y="206" fill="#17233b">midwife</text>
+        <ellipse cx="575" cy="255" rx="110" ry="52" fill="#ece6f4"/><text x="575" y="216" text-anchor="middle" fill="#5d4486" font-size="12">FACILITIES</text>
+        <text x="515" y="250" fill="#17233b">hospital</text><text x="595" y="246" fill="#17233b">clinic</text><text x="510" y="280" fill="#17233b">care home</text><text x="600" y="276" fill="#17233b">hospice</text>
+        <text x="350" y="318" text-anchor="middle" fill="#4a5670" font-size="12" font-weight="400">Illustrative map in 2 dimensions. A real model uses several thousand.</text>
+      </g>
+    </svg>
+
+    <h2>3. Predicting the next word</h2>
+    <p class="lvl-e">To learn, the model reads an immense amount of text: web pages, books, articles. It practises a single exercise on it: read the start of a sentence, guess the next word, compare with the real one, and correct itself a tiny bit. Repeated billions of times, this simple exercise forces it to pick up grammar, common facts, simple reasoning, the tone of a text.</p>
+    <p class="lvl-a">During its <b>pre-training</b>, the model reads trillions of tokens (web pages, books, articles, code). At each position, it tries to guess the next token, compares with the real one, and corrects its weights by gradient descent (module 04). Over time, to predict well, it has to pick up grammar, common facts, simple reasoning, the tone of a text.</p>
+    <p>To generate an answer, it computes the probability of every possible <span class="lvl-e">piece</span><span class="lvl-a">token</span>, <b>draws one at random</b> according to these probabilities, adds it to the text and starts again. The demo below does exactly that with a tiny model.</p>
+  </div>
+
+  <section class="demo" id="lm-demo">
+    <div class="demo-head">
+      <h3>Demo: a mini language model</h3>
+      <span class="tag interactive">Interactive</span>
+    </div>
+    <p class="hint" style="min-height:0;margin-top:-.4rem">This model has “learnt” from <b id="lmcorpus">-</b> fictitious sentences in a hospital style. It predicts each word from the two before it, by counting what it has seen. <span class="lvl-e">A real LLM follows the same principle, but with billions of internal settings and taking whole pages of text into account.</span><span class="lvl-a">A real LLM does the same with billions of parameters and a far longer context.</span></p>
+    <div class="demo-grid">
+      <div>
+        <div style="font-size:.85rem;font-weight:600;margin-bottom:.35rem">Start of the sentence</div>
+        <div class="seg seg-wrap" id="lmstart" style="margin-bottom:1rem">
+          <button type="button" data-st="the patient" aria-pressed="true">The patient</button>
+          <button type="button" data-st="the doctor">The doctor</button>
+          <button type="button" data-st="the nurse">The nurse</button>
+        </div>
+        <div class="gen" id="lmtext" aria-live="polite"></div>
+        <p class="hint" id="lmnovel" style="margin-top:.6rem"></p>
+        <div class="btn-row">
+          <button class="btn" type="button" id="lmnext">Next word</button>
+          <button class="btn ghost" type="button" id="lmall">Finish the sentence</button>
+          <button class="btn ghost" type="button" id="lmreset">↺ Start again</button>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="ctrl"><label for="lmtemp">Temperature <output id="lmtempv"></output></label><input type="range" id="lmtemp" min="0.05" max="2.5" step="0.05" value="1"></div>
+        <div class="ctrl lvl-a"><label for="lmtopk">Top-k <output id="lmtopkv"></output></label><input type="range" id="lmtopk" min="1" max="11" step="1" value="11"></div>
+        <div class="ctrl lvl-a"><label for="lmtopp">Top-p <output id="lmtoppv"></output></label><input type="range" id="lmtopp" min="0.1" max="1" step="0.05" value="1"></div>
+        <div style="font-size:.85rem;font-weight:600">Probabilities of the next word</div>
+        <div class="bars" id="lmbars"></div>
+        <p class="hint" id="lmhint"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="prose">
+    <h3>Temperature</h3>
+    <p><b>Temperature</b> sets how much chance goes into the draw. When it is low, the model almost always picks the most likely word: answers are stable, repetitive, predictable. When it is high, it tries less likely words: more variety, but more inconsistencies. For professional use where accuracy comes first, a low temperature is preferred.</p>
+
+    <p class="lvl-e">Other settings exist, often fixed by the tool's administrator: the maximum length of the answer, the <b>system prompt</b> (the standing instructions given to the model: role, tone, rules), the “thinking” mode. The In depth level covers them in detail.</p>
+    <div class="lvl-a">
+    <h3>A model's other settings</h3>
+    <p>Temperature is not the only dial. Two other settings act on the draw of the next word, and you can try them in the demo above:</p>
+    <ul>
+      <li><b>Top-k</b>: the model only draws from the <i>k</i> most likely words; the others are excluded. With k = 1, it always takes the first one.</li>
+      <li><b>Top-p</b>: it only keeps the leading words whose combined probabilities reach <i>p</i> (for example 90%). When the model is confident, one or two candidates remain; when it hesitates, more remain.</li>
+    </ul>
+    <p>These two settings cut off the “long tail” of unlikely words, where things go off the rails, while keeping some variety. Other common settings, in tools as well as in programming interfaces:</p>
+    <table class="recap">
+      <thead><tr><th>Setting</th><th>What it does</th><th>Rule of thumb</th></tr></thead>
+      <tbody>
+        <tr><td><b>Temperature</b></td><td>Amount of chance in choosing the next word.</td><td>Low (0 to 0.3) to extract, summarise or classify; medium (about 0.7) to draft or rephrase.</td></tr>
+        <tr><td><b>Top-p, top-k</b></td><td>Restrict the draw to the most likely words.</td><td>Usually left at their defaults (top-p 0.9 to 0.95). Change either temperature or top-p, not both at once.</td></tr>
+        <tr><td><b>Maximum length</b> (<i>max tokens</i>)</td><td>Number of tokens after which the answer is cut off.</td><td>An answer that stops in mid-sentence has often hit this limit. Also used to keep costs under control.</td></tr>
+        <tr><td><b>System prompt</b></td><td>Standing instructions given to the model before the conversation: role, tone, rules, format.</td><td>This is where the framework of a company or public-sector assistant is set (“answer in English, cite your sources, say when you do not know”).</td></tr>
+        <tr><td><b>Repetition penalty</b></td><td>Penalises tokens already used.</td><td>Useful against loops; too strong, it pushes the model to avoid even the terms it ought to repeat.</td></tr>
+        <tr><td><b>Seed</b></td><td>Fixes the random draw.</td><td>Same seed, same question, same settings: in principle the same answer. Useful for testing and comparing.</td></tr>
+        <tr><td><b>“Thinking” mode</b></td><td>The model writes out intermediate reasoning before answering.</td><td>Better on multi-step problems, but slower and more expensive: pointless for rephrasing an email.</td></tr>
+        <tr><td><b>Context window</b></td><td>Amount of text (in tokens) the model can read at once.</td><td>Beyond it, the start of the conversation or document is truncated: the model “forgets”.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="callout warm" style="margin-top:1.2rem">
+      <strong>A setting does not make a model reliable</strong>
+      Even at temperature 0, a model can hallucinate: it will simply make the <i>same</i> mistake every time. Settings act on the variety of answers, not on their accuracy. Accuracy calls for sources (RAG, below) and for a human review.
+    </div>
+    <details class="deeper">
+      <summary>Going further: temperature as a formula</summary>
+      <p>For each candidate token <i>i</i>, the model computes a score <i>z<sub>i</sub></i>. The probability of choosing it is given by the <i>softmax</i> function, where the temperature <i>T</i> divides the scores:</p>
+      <div class="formula">p<sub>i</sub> = exp(z<sub>i</sub> / T) / Σ<sub>j</sub> exp(z<sub>j</sub> / T)</div>
+      <p>As <i>T</i> approaches 0, all the probability concentrates on the best score (this is called “greedy” decoding); as <i>T</i> grows, the distribution flattens towards uniform chance. Top-k and top-p are applied next: the excluded candidates are set to zero, then the rest is renormalised so that it sums to 1. In the demo, a word's score is the logarithm of the number of times it followed the two previous words in the corpus.</p>
+      <p>Names and default values vary from one tool to another; in chat interfaces, these settings are usually found in the model's “advanced parameters”, and the administrator can fix them for everyone.</p>
+    </details>
+
+    <h3>From autocomplete to assistant</h3>
+    <p>A model that has only been pre-trained continues a text; it does not answer questions. To turn it into an assistant, two steps are added:</p>
+    <ol>
+      <li><b>Instruction tuning</b>: it is trained on tens of thousands of examples of questions and good answers, written by humans.</li>
+      <li><b><span class="lvl-e">Learning from human preferences</span><span class="lvl-a">Reinforcement learning</span></b> (module 02): humans compare several answers from the model, and it learns to produce the ones that are preferred (more useful, more honest, less dangerous).<span class="lvl-a"> In the original method (RLHF), their choices are first used to train a “reward model” that scores answers; the assistant is then trained to get good scores. More recent methods (such as DPO) learn directly from the pairs of compared answers.</span></li>
+    </ol>
+    <p>The most recent so-called “reasoning” models also learn to write a draft of their thinking, step by step, before giving their answer<span class="lvl-a">: they are trained by reinforcement on problems whose answer can be checked automatically (mathematics, programming)</span>. This clearly improves results on multi-step problems, at the cost of a longer response time.</p>
+
+    <h2>4. Hallucinations</h2>
+    <p>Since it produces the most plausible text, an LLM can confidently produce information that is <b>false but believable</b>: a bibliographic reference that does not exist, a wrong dosage, a made-up section of law. This is called a <b>hallucination</b>. The mini-model above shows it on a small scale: it produces sentences it has never seen, grammatically correct, with no guarantee that they are true.</p>
+    <div class="callout warm">
+      <strong>Risky situations</strong>
+      Very specialised or rare questions (little present in the training texts), precise figures (doses, dates, statistics), references and quotations, information from after the model's training, and questions whose wording contains a mistake that the model takes on board.
+    </div>
+    <p>Recent models hallucinate far less, but the risk does not go away. The most effective safeguard is to give the model the right sources at the moment the question is asked.</p>
+
+    <h2>5. RAG: giving the model the right sources</h2>
+    <p class="lvl-e"><b>RAG</b> (short for “retrieval-augmented generation”) turns a closed-book exam into an <b>open-book</b> one. When a question is asked, the system first looks for the useful passages in a chosen set of documents (internal procedures, guidelines, standards). It gives them to the model with the instruction to answer <b>from these excerpts only</b> and to cite them. The model no longer has to remember: it reads and rephrases.</p>
+    <p class="lvl-a"><b>RAG</b> (<i>Retrieval-Augmented Generation</i>) combines a search engine with an LLM. When a question is asked, the system starts by looking for the relevant passages in a chosen document base (internal procedures, guidelines, standards). It places them in the prompt with the instruction to answer <b>from these excerpts only</b> and to cite them. The model no longer has to remember: it reads and rephrases.</p>
+  </div>
+
+  <section class="demo" id="rag-demo">
+    <div class="demo-head">
+      <h3>Demo: what a RAG system does before answering</h3>
+      <span class="tag interactive">Interactive</span>
+    </div>
+    <p class="hint" style="min-height:0;margin-top:-.4rem">Document base: 6 internal procedures of a <b>fictitious</b> organisation (a company or a public body). Ask a question or pick an example. Simplified search: the score counts the words shared with the question, with rare words weighing more. Real systems often compare meaning (the embeddings seen above) and also find a question phrased in other words.</p>
+    <div class="ragq">
+      <input type="text" id="ragq" class="textin" value="How many days of remote working per week?" aria-label="Question asked to the system">
+      <button class="btn" type="button" id="raggo">Search</button>
+    </div>
+    <div class="btn-row" style="margin:.6rem 0 1rem">
+      <button class="btn ghost" type="button" data-q="What should I do if a colleague is injured at the office?">Accident at the office</button>
+      <button class="btn ghost" type="button" data-q="Can I paste a client document into ChatGPT to summarise it?">AI and client data</button>
+      <button class="btn ghost" type="button" data-q="What is the capital of Australia?">Off topic</button>
+    </div>
+    <div class="demo-grid">
+      <div>
+        <div style="font-size:.85rem;font-weight:600;margin-bottom:.35rem">Step 1: search the base</div>
+        <div id="ragresults"></div>
+      </div>
+      <div>
+        <div style="font-size:.85rem;font-weight:600;margin-bottom:.35rem">Step 2: the prompt actually sent to the LLM</div>
+        <pre class="prompt" id="ragprompt"></pre>
+        <p class="hint" id="raghint"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="prose">
+    <h3>The limits of RAG</h3>
+    <ul>
+      <li>The answer is only as good as the <b>search</b>: if the wrong passage is retrieved, the answer will be wrong, yet presented with a source.</li>
+      <li>The base must be <b>up to date</b>: an outdated procedure produces outdated answers.</li>
+      <li>You need to control <b>who can access which documents</b>: RAG must not become a way to read what you would not be allowed to open.</li>
+    </ul>
+
+    <h3>Agents</h3>
+    <p>The latest development: the model is given <b>tools</b> (search, calculate, query a piece of software, send a message) and left to chain actions together to reach a goal. These are called <b>agents</b>. Their potential for automating administrative tasks is real, but each action makes errors more costly: an agent must have limited rights, and sensitive actions must be approved by a human. <a href="07-agents.html">Module 07</a> is devoted to them.</p>
+
+    <h2>6. Specialising a model: prompt, RAG or fine-tuning?</h2>
+    <p>A general-purpose model knows neither your procedures, nor your vocabulary, nor your document formats. To adapt it, there are three levers, from the lightest to the heaviest:</p>
+    <ul>
+      <li><b>The prompt</b>: you explain the task precisely, and give the context and a few examples of what you expect, directly in the request. For an assistant, these instructions are placed once and for all in the system prompt. Nothing in the model is changed.</li>
+      <li><b>RAG</b> (previous section): for each question, the model is given the relevant excerpts from your documents. The model is not changed either; it reads the sources at the moment it answers.</li>
+      <li class="lvl-e"><b>Fine-tuning</b>: you <b>continue training</b> the model on your own examples, a few hundred to a few thousand questions with the expected answer. This time, the model itself is changed: it is additional, made-to-measure training.</li>
+      <li class="lvl-a"><b>Fine-tuning</b>: you <b>continue training</b> the model on your own examples, from a few hundred to a few thousand “question, expected answer” pairs. This time, the model's parameters change. It is the same mechanism as the instruction tuning seen above, applied to your need.</li>
+    </ul>
+    <p>Fine-tuning mainly teaches the model a <b>way of doing things</b>: a style, a format, a vocabulary, a precise and repetitive task (structuring a report according to an in-house template, sorting mail, extracting information always in the same format). On the other hand, it is poorly suited to teaching it <b>facts</b>, especially facts that change: the model retains them badly, cannot cite its source, and would have to be retrained at every update. That is what RAG is for.</p>
+    <table class="recap lvl-a">
+      <thead><tr><th>Lever</th><th>What changes</th><th>What it takes</th><th>Ideal for</th></tr></thead>
+      <tbody>
+        <tr><td><b>Prompt</b></td><td>Nothing in the model; immediate effect</td><td>Time to phrase things well, a few examples</td><td>Framing a task, a tone, a format</td></tr>
+        <tr><td><b>RAG</b></td><td>Nothing in the model; a document base is added. Updating: just change the documents</td><td>Up-to-date, well-organised documents, access rights management</td><td>Answering from the organisation's own knowledge, with sources</td></tr>
+        <tr><td><b>Fine-tuning</b></td><td>The model's parameters. Updating: new training run</td><td>Hundreds to thousands of quality examples, computing power, skills, an evaluation</td><td>A specialised, repetitive task, a very precise style or format; making a small model as good as a large one on that task</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:1rem"><b>Rule of thumb</b>: start with the prompt, move to RAG if the model needs your knowledge, and only consider fine-tuning last, for a precise need that the first two do not cover. The last two are often combined: a model fine-tuned for the format, fed by RAG for the content.</p>
+    <div class="callout warm">
+      <strong>Fine-tuning and sensitive data: be careful</strong>
+      A model can <b>memorise</b> passages from its training data and reproduce them, sometimes word for word. A model fine-tuned on personal data (patients, customers, employees) or confidential data therefore becomes sensitive data itself: it must be hosted, protected and logged like that data, and the project calls for a data protection impact assessment with the data protection officer (DPO). Pseudonymising the examples reduces the risk without removing it. Another pitfall: fine-tuning can <b>degrade</b> other abilities of the model, or its safeguards. The model must be re-evaluated after each training run.
+    </div>
+    <details class="deeper">
+      <summary>Going further: LoRA, transfer learning, distillation</summary>
+      <ul>
+        <li><b>Transfer learning</b>: the principle is an old one. In imaging, people have long started from a network already trained on millions of photos, and retrained only its last layers on a few thousand medical images. The lower layers, which detect edges and textures (module 05), are reused as they are.</li>
+        <li><b>Full or lightweight fine-tuning</b>: retraining all the parameters of a large model takes a lot of memory and computation. So-called “lightweight” methods, the most widespread being <b>LoRA</b>, freeze the original model and train only small added matrices, often less than 1% of the parameters. A single graphics card can be enough, and you get a small “adapter” that can be switched on, removed or replaced without touching the base model. <b>QLoRA</b> combines LoRA with a compressed model (this is called quantisation) to reduce the memory needed even further.</li>
+        <li><b>Distillation</b>: a large model generates example answers, on which a smaller model, cheaper to run, is trained. Watch out for the terms of use of the models used as “teachers”.</li>
+        <li><b>Evaluating</b>: as in module 02, you set aside examples the model has never seen to measure the result, and compare with the starting model given a simple good prompt. The gap is often smaller than you might think.</li>
+      </ul>
+    </details>
+
+    <h2>7. Using an LLM well at work</h2>
+    <ul>
+      <li><b>Give the context</b>: who you are, who the answer is for, the expected format, the sources to use. The more precise the request, the better the answer.</li>
+      <li><b>Check</b> every figure, every reference and every statement that commits you, as you would review the work of a brilliant but sometimes overconfident intern.</li>
+      <li><b>Never enter personal data</b> (patients, customers, colleagues) or confidential information into a consumer service: this data leaves the organisation, with no guarantee about where it is hosted or how it is reused. Only use the tools approved by your organisation (module 08).</li>
+      <li><b>Keep the decision</b>: the model suggests, the professional decides and remains accountable.</li>
+    </ul>
+
+    <details class="deeper">
+      <summary>Going further: orders of magnitude</summary>
+      <ul>
+        <li><b>Parameters</b>: from a few billion (models that can run on an in-house server) to several hundred billion or more for the largest.</li>
+        <li><b>Pre-training data</b>: from 15 to more than 30 trillion tokens for recent large open models (Llama 3, Qwen3).</li>
+        <li><b>“Open” models</b> (Llama, Mistral, Qwen, Gemma): their weights can be downloaded and hosted in-house, which is valuable for sensitive data. “Closed” models: only available through their vendor's interface or API.</li>
+        <li><b>Mixture of experts</b>: an architecture where only part of the parameters is used for each token. The model is large but cheaper to run.</li>
+        <li>The mini-model in the demo is a <b>trigram</b> model: it counts sequences of three words. These “n-gram” models, with contexts of three to five words and smoothing techniques, remained the state of the art until the early 2010s, notably in speech recognition and machine translation.</li>
+      </ul>
+    </details>
+  </div>
+
+  <section class="quiz prose" data-module="m6">
+    <h2>Quiz: check what you have learned</h2>
+
+    <div class="q" data-answer="1">
+      <p>1. What does an LLM fundamentally do when it answers?</p>
+      <div class="opts">
+        <button class="opt" type="button">It looks up the answer in a verified knowledge base</button>
+        <button class="opt" type="button">It produces, token after token, a plausible continuation of the text</button>
+        <button class="opt" type="button">It copies passages from websites</button>
+      </div>
+      <div class="explain">An LLM computes probabilities for the next token. That is what makes it fluent, and also able to make things up with confidence.</div>
+    </div>
+
+    <div class="q" data-answer="2">
+      <p>2. For a task where accuracy comes first, which temperature should you choose?</p>
+      <div class="opts">
+        <button class="opt" type="button">High, for more creativity</button>
+        <button class="opt" type="button">It makes no difference</button>
+        <button class="opt" type="button">Low, so that the model picks the most likely tokens</button>
+      </div>
+      <div class="explain">A low temperature makes the model more stable and more predictable. A high temperature favours variety at the expense of consistency.</div>
+    </div>
+
+    <div class="q" data-answer="0">
+      <p>3. What is a hallucination?</p>
+      <div class="opts">
+        <button class="opt" type="button">False but believable information, presented with confidence</button>
+        <button class="opt" type="button">A bug that makes the model crash</button>
+        <button class="opt" type="button">A deliberately untruthful answer</button>
+      </div>
+      <div class="explain">The model has no intention to deceive: it produces plausible text, which is sometimes wrong. Hence the importance of checking.</div>
+    </div>
+
+    <div class="q" data-answer="1">
+      <p>4. What is the principle of RAG?</p>
+      <div class="opts">
+        <button class="opt" type="button">Retraining the model on the organisation's documents</button>
+        <button class="opt" type="button">Searching a document base for the relevant passages and giving them to the model with the question</button>
+        <button class="opt" type="button">Forbidding the model to answer</button>
+      </div>
+      <div class="explain">No retraining: the relevant excerpts are added to the prompt, and the model answers based on them, citing its sources.</div>
+    </div>
+
+    <div class="q" data-answer="2">
+      <p>5. A colleague wants a consumer chatbot to summarise a patient's hospital discharge summary. What do you tell them?</p>
+      <div class="opts">
+        <button class="opt" type="button">It is fine if they remove the patient's name</button>
+        <button class="opt" type="button">It is fine if the summary is reviewed</button>
+        <button class="opt" type="button">No: health data must only be processed in tools approved by the organisation</button>
+      </div>
+      <div class="explain">Removing the name is not enough to anonymise a report (age, dates, place, a rare condition often make it possible to re-identify someone). Health data falls under a strict framework, detailed in module 08.</div>
+    </div>
+
+    <div class="q" data-answer="1">
+      <p>6. An assistant's temperature is set to 0. What can you expect?</p>
+      <div class="opts">
+        <button class="opt" type="button">It can no longer hallucinate</button>
+        <button class="opt" type="button">Its answers become more stable and reproducible, but can still be wrong</button>
+        <button class="opt" type="button">It answers faster</button>
+      </div>
+      <div class="explain">Temperature acts on variety, not on accuracy: at 0, the model always picks the most likely token, and will repeat the same mistake if it is wrong.</div>
+    </div>
+
+    <div class="q" data-answer="1">
+      <p>7. Your internal procedures change every month and you want an assistant that can answer questions about them. Which lever should you favour?</p>
+      <div class="opts">
+        <button class="opt" type="button">Fine-tuning the model every month on the new procedures</button>
+        <button class="opt" type="button">RAG on the procedures base, kept up to date</button>
+        <button class="opt" type="button">A higher temperature</button>
+      </div>
+      <div class="explain">RAG relies on the documents at the moment it answers: you just update the base, and the assistant can cite its sources. Fine-tuning is rather for learning a style or a task, not facts that change.</div>
+    </div>
+
+    <p class="quiz-result" aria-live="polite"></p>
+  </section>
+
+  <nav class="pager prose">
+    <a href="05-architectures.html">◀ 05-architectures<small>The main architectures</small></a>
+    <a href="07-agents.html">07-agents ▶<small>AI agents</small></a>
+  </nav>
+</main>
+
+<footer class="site"><div class="wrap">homelci/understanding-ai<br>Entirely fictitious data.<br>designed and hosted by <a href="https://cv.homelci.fr" target="_blank" rel="noopener" title="Olivier Leuci: CV (opens in a new tab)">olivier.leuci</a></div></footer>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/assistant.js"></script>
+<script src="../../assets/js/llm.js"></script>
+</body>
+</html>

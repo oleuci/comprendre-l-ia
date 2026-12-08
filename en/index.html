@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understanding AI: a guided tour</title>
+<meta name="description" content="A guided tour of artificial intelligence: history, principles, neural networks, LLMs, agents, ethics and regulation, cloud, local and frugal AI, deployment in organisations.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Understanding AI">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Understanding AI: a guided tour">
+<meta property="og:description" content="A guided tour of artificial intelligence: history, principles, neural networks, LLMs, agents, ethics and regulation, cloud, local and frugal AI, deployment in organisations.">
+<meta property="og:url" content="https://ai-course.homelci.fr/en/">
+<meta property="og:image" content="https://ai-course.homelci.fr/assets/img/og-en-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Understanding AI: ten modules to see how AI really works, by doing rather than reading.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="fr" href="https://ai-course.homelci.fr/">
+<link rel="alternate" hreflang="en" href="https://ai-course.homelci.fr/en/">
+<link rel="alternate" hreflang="x-default" href="https://ai-course.homelci.fr/">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/level.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <div class="brandbox"><a class="brand-mark" href="https://cv.homelci.fr" target="_blank" rel="noopener" aria-label="Olivier Leuci: CV (opens in a new tab)" title="Olivier Leuci: CV (opens in a new tab)">OL<span>_</span></a><a class="brand" href="./" aria-label="Understanding AI, course home"><span class="name">understanding-ai</span><span class="home" aria-hidden="true">~</span></a></div>
+    <div class="crumb"><a href="#parcours">path</a> &nbsp; <a href="#orientation">level</a> &nbsp; <a href="a-propos.html">about</a></div>
+    <div class="tools"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero hero-grid">
+    <div>
+      <div class="eyebrow"><span class="ps">$</span> cat path.md</div>
+      <h1>Understanding<br>AI<span class="cur" aria-hidden="true">_</span></h1>
+      <div class="cli" id="epochs" role="img" aria-label="Command: python learn.py --epochs 10. Your progress: 0 modules completed out of 10.">
+        <div aria-hidden="true"><span class="ps">$</span> <span class="cmd" style="--n:27">python learn.py --epochs 10</span></div>
+        <div class="out" aria-hidden="true"><span class="k">epoch</span> <span id="ep-n">0/10</span>  <span id="ep-bar"><span class="d">░░░░░░░░░░</span></span>  <span class="k">loss</span> <span class="v" id="ep-loss">1.00</span></div>
+      </div>
+      <p class="lede">From Turing to ChatGPT, ten modules to see how AI really works, by trying things out rather than just reading. To use it at work responsibly and frugally, whatever your field, with a particular focus on healthcare.</p>
+      <div class="cta">
+        <a class="btn-cli" id="resume" href="modules/01-histoire.html">./start --module 01 <span aria-hidden="true">▶</span></a>
+        <a class="btn-cli ghost" href="#orientation">./level-test <span class="dim">(2 min)</span></a>
+      </div>
+    </div>
+    <nav class="tree" aria-label="The ten modules">
+      <div class="tree-head"><span>~/understanding-ai</span><span id="tree-count">0/10</span></div>
+      <ol>
+        <li data-m="m1"><a href="modules/01-histoire.html"><span class="br">├─</span>01 history<span class="st"></span></a></li>
+        <li data-m="m2"><a href="modules/02-donnees.html"><span class="br">├─</span>02 data<span class="st"></span></a></li>
+        <li data-m="m3"><a href="modules/03-neurone.html"><span class="br">├─</span>03 neuron<span class="st"></span></a></li>
+        <li data-m="m4"><a href="modules/04-reseaux.html"><span class="br">├─</span>04 networks<span class="st"></span></a></li>
+        <li data-m="m5"><a href="modules/05-architectures.html"><span class="br">├─</span>05 architectures<span class="st"></span></a></li>
+        <li data-m="m6"><a href="modules/06-llm.html"><span class="br">├─</span>06 llm<span class="st"></span></a></li>
+        <li data-m="m7"><a href="modules/07-agents.html"><span class="br">├─</span>07 agents<span class="st"></span></a></li>
+        <li data-m="m8"><a href="modules/08-ethique.html"><span class="br">├─</span>08 ethics<span class="st"></span></a></li>
+        <li data-m="m9"><a href="modules/09-cloud-edge.html"><span class="br">├─</span>09 cloud-edge<span class="st"></span></a></li>
+        <li data-m="m10"><a href="modules/10-organisation.html"><span class="br">└─</span>10 organisation<span class="st"></span></a></li>
+      </ol>
+    </nav>
+  </section>
+
+  <div class="facts">
+    <div><b>10</b><span>modules, each with a quiz</span></div>
+    <div><b class="lvl-e">3 h 20</b><b class="lvl-a">5 h 15</b><span>at the <span class="lvl-e">Essentials</span><span class="lvl-a">In depth</span> level</span></div>
+    <div><b>3</b><span>levels, switch whenever you like</span></div>
+    <div><b>0</b><span>cookies, accounts or audience tracking</span></div>
+  </div>
+
+  <section id="orientation" class="prose" style="max-width:none">
+    <h2>Which level is right for you?</h2>
+    <div class="levels">
+      <div class="levelcard" data-lv="b">
+        <h3>basic</h3>
+        <p>The discovery path: to understand the main ideas if computers are not familiar to you. Six short steps, each with a small game guided step by step, and sheets for running it as a workshop.</p>
+        <p><b>About 1 h 20</b> in total.</p>
+        <a class="btn" href="decouverte/">Follow the discovery path</a>
+      </div>
+      <div class="levelcard" data-lv="e">
+        <h3>essentials</h3>
+        <p>The key ideas, without formulas, with the demos. For every professional who uses or will use AI, whatever their job.</p>
+        <p><b>About 3 h 20</b> in total.</p>
+        <button class="btn" type="button" data-setlv="e">Follow the Essentials level</button>
+      </div>
+      <div class="levelcard" data-lv="a">
+        <h3>in-depth</h3>
+        <p>All the content: the mechanisms in detail, the formulas, the lesser-known model families, the references. For those who design, evaluate or want a thorough understanding.</p>
+        <p><b>About 5 h 15</b> in total.</p>
+        <button class="btn" type="button" data-setlv="a">Follow the In depth level</button>
+      </div>
+    </div>
+    <p class="lvl-note">You can switch levels at any time, at the top of every page. The In depth level is open to everyone: once you have finished Essentials, it lets you go further without starting from scratch.</p>
+    <p id="lvlnext" class="callout" hidden></p>
+    <details class="orientq" id="orientq">
+      <summary>Not sure? Answer 6 questions (2 minutes)</summary>
+      <p class="orient-basic">Not at ease with digital tools? No need to answer the questions: start with the <a href="decouverte/">discovery path</a>, in six short steps.</p>
+      <div id="orientlist" style="margin-top:1rem"></div>
+      <div id="orientres" class="orientres" hidden aria-live="polite"></div>
+    </details>
+  </section>
+
+  <div class="eyebrow" style="margin-top:3.5rem"><span class="ps">$</span> ls modules/</div>
+  <h2 id="parcours" style="margin-top:.4rem">The path</h2>
+  <div class="path">
+    <a class="mod" href="modules/01-histoire.html" data-module="m1">
+      <span class="num">module 01</span>
+      <h3>A brief history of AI</h3>
+      <p>More than seventy years of hopes, winters and breakthroughs: understanding why AI “works” now.</p>
+      <div class="meta"><span class="tag lvl-e">15 min</span><span class="tag lvl-a">20 min</span><span class="tag interactive">Interactive timeline</span></div>
+    </a>
+    <a class="mod" href="modules/02-donnees.html" data-module="m2">
+      <span class="num">module 02</span>
+      <h3>Learning from data</h3>
+      <p>Supervised and unsupervised learning, error, overfitting: what “training” a model means, and why it can fail in real life.</p>
+      <div class="meta"><span class="tag lvl-e">15 min</span><span class="tag lvl-a">20 min</span><span class="tag interactive">2 demos</span></div>
+    </a>
+    <a class="mod" href="modules/03-neurone.html" data-module="m3">
+      <span class="num">module 03</span>
+      <h3>The artificial neuron</h3>
+      <p>The smallest building block of a network, which you will tune yourself before watching it learn. Then, from score to decision: choosing a threshold, sensitivity and specificity.</p>
+      <div class="meta"><span class="tag lvl-e">15 min</span><span class="tag lvl-a">30 min</span><span class="tag interactive lvl-e">2 demos</span><span class="tag interactive lvl-a">3 demos</span></div>
+    </a>
+    <a class="mod" href="modules/04-reseaux.html" data-module="m4">
+      <span class="num">module 04</span>
+      <h3>Networks and gradient descent</h3>
+      <p>Stacking neurons to get past the XOR wall, and how the network corrects its mistakes layer after layer.</p>
+      <div class="meta"><span class="tag lvl-e">15 min</span><span class="tag lvl-a">30 min</span><span class="tag interactive lvl-e">2 demos</span><span class="tag interactive lvl-a">3 demos</span></div>
+    </a>
+    <a class="mod" href="modules/05-architectures.html" data-module="m5">
+      <span class="num">module 05</span>
+      <h3>The main architectures</h3>
+      <p>CNNs for images, RNNs and reservoir computing for sequences, GNNs for graphs, Transformers, self-organising networks (SOM, GNG) and recent directions.</p>
+      <div class="meta"><span class="tag lvl-e">20 min</span><span class="tag lvl-a">60 min</span><span class="tag interactive lvl-e">3 demos</span><span class="tag interactive lvl-a">6 demos</span></div>
+    </a>
+    <a class="mod" href="modules/06-llm.html" data-module="m6">
+      <span class="num">module 06</span>
+      <h3>Large language models</h3>
+      <p>Tokens, embeddings, next-word prediction, settings, hallucinations, RAG and fine-tuning.</p>
+      <div class="meta"><span class="tag lvl-e">25 min</span><span class="tag lvl-a">35 min</span><span class="tag interactive">3 demos</span></div>
+    </a>
+    <a class="mod" href="modules/07-agents.html" data-module="m7">
+      <span class="num">module 07</span>
+      <h3>AI agents</h3>
+      <p>When AI takes action: tools, the action loop, levels of autonomy, prompt injection and safeguards.</p>
+      <div class="meta"><span class="tag lvl-e">15 min</span><span class="tag lvl-a">20 min</span><span class="tag interactive">Simulation</span></div>
+    </a>
+    <a class="mod" href="modules/08-ethique.html" data-module="m8">
+      <span class="num">module 08</span>
+      <h3>Ethics and regulation</h3>
+      <p>Ethical principles and dilemmas, bias, explainability, personal data and the GDPR, the AI Act, sovereignty. With a healthcare focus: medical devices, health data, clinical evaluation.</p>
+      <div class="meta"><span class="tag lvl-e">30 min</span><span class="tag lvl-a">40 min</span><span class="tag interactive">Exercises</span><span class="tag health">Healthcare focus</span></div>
+    </a>
+    <a class="mod" href="modules/09-cloud-edge.html" data-module="m9">
+      <span class="num">module 09</span>
+      <h3>Cloud, local, edge: the right size</h3>
+      <p>Apps, APIs, local servers or devices: where to run a model. Memory, which decides everything, small models that get the job done, the levers that cut the compute bill, and frugality as a responsibility.</p>
+      <div class="meta"><span class="tag lvl-e">20 min</span><span class="tag lvl-a">30 min</span><span class="tag interactive">2 demos</span></div>
+    </a>
+    <a class="mod" href="modules/10-organisation.html" data-module="m10">
+      <span class="num">module 10</span>
+      <h3>Deploying AI in the organisation</h3>
+      <p>Governance, procurement and contracts, cybersecurity, the human side, intellectual property, long-term monitoring and good practice.</p>
+      <div class="meta"><span class="tag lvl-e">25 min</span><span class="tag lvl-a">30 min</span><span class="tag interactive">Exercises</span></div>
+    </a>
+  </div>
+
+  <div class="callout" style="margin-top:2.5rem">
+    <strong>Your data stays with you</strong>
+    All the demos run in your browser and your progress is only saved on this device. Only the assistant, if you open it, sends your question to our server, after a confidentiality check: <a href="a-propos.html#assistant">see how</a>.
+  </div>
+</main>
+
+<footer class="site"><div class="wrap">homelci/understanding-ai<br>educational content, fictitious data, demos run in your browser<br>designed and hosted by <a href="https://cv.homelci.fr" target="_blank" rel="noopener" title="Olivier Leuci: CV (opens in a new tab)">olivier.leuci</a></div></footer>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/assistant.js"></script>
+<script src="../assets/js/orientation.js"></script>
+</body>
+</html>

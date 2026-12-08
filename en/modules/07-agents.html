@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07. AI agents | Understanding AI</title>
+<meta name="description" content="Assistants that act: how a model uses a tool, levels of autonomy, the risks specific to agents and the safeguards.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Understanding AI">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="07. AI agents | Understanding AI">
+<meta property="og:description" content="Assistants that act: how a model uses a tool, levels of autonomy, the risks specific to agents and the safeguards.">
+<meta property="og:url" content="https://ai-course.homelci.fr/en/modules/07-agents.html">
+<meta property="og:image" content="https://ai-course.homelci.fr/assets/img/og-en-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Understanding AI: ten modules to see how AI really works, by doing rather than reading.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="fr" href="https://ai-course.homelci.fr/modules/07-agents.html">
+<link rel="alternate" hreflang="en" href="https://ai-course.homelci.fr/en/modules/07-agents.html">
+<link rel="alternate" hreflang="x-default" href="https://ai-course.homelci.fr/modules/07-agents.html">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/level.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <div class="brandbox"><a class="brand-mark" href="https://cv.homelci.fr" target="_blank" rel="noopener" aria-label="Olivier Leuci: CV (opens in a new tab)" title="Olivier Leuci: CV (opens in a new tab)">OL<span>_</span></a><a class="brand" href="../" aria-label="Understanding AI, course home"><span class="name">understanding-ai</span><span class="home" aria-hidden="true">~</span></a></div>
+    <div class="crumb"><a href="../#parcours">/ modules</a> / <b>07-agents</b></div>
+    <div class="tools"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow"><span class="ps">$</span> module 07 / <span class="lvl-e">15</span><span class="lvl-a">20</span> minutes</div>
+    <h1>AI agents<span class="cur few" aria-hidden="true">_</span></h1>
+    <div class="cli" role="img" aria-label="Command: agent --goal &quot;IR summary, week 48&quot;. Output: the agent calls the search_reports tool for week W48."><div aria-hidden="true"><span class="ps">$</span> <span class="cmd" style="--n:34">agent --goal &quot;IR summary, week 48&quot;</span></div><div class="out" aria-hidden="true"><span class="k">tool</span> search_reports(week=&quot;W48&quot;)</div></div>
+    <p class="lede">A chat assistant <b>answers</b>. An agent <b>acts</b>: it consults software, reads documents, sends messages, and chains steps together to reach a goal. It is one of the major developments in generative AI since 2024, and the one that calls for the most care.</p>
+  </section>
+
+  <div class="prose">
+    <h2 style="margin-top:0">1. From assistant to agent</h2>
+    <p>With an assistant like those in <a href="06-llm.html">module 06</a>, a human asks a question, reads the answer, then does the work themselves: copying a figure into a spreadsheet, sending an email, opening a file. An agent performs these actions in their place. It combines four ingredients:</p>
+    <ul>
+      <li>a <b>language model</b>, which understands the request and decides on the next step;</li>
+      <li><b>tools</b>: searching a database, reading a file, querying business software, sending a message, calculating;</li>
+      <li>a <b>memory</b> of what it has already done and learnt during the task;</li>
+      <li>a <b>goal</b>, set by the human.</li>
+    </ul>
+    <p>And it runs them in a <b>loop</b>: think about the next step, act with a tool, observe the result, start again, until it judges that the goal has been reached.</p>
+
+    <svg viewBox="0 0 700 250" role="img" aria-label="An agent's loop: starting from a goal, it thinks, acts with a tool, observes the result, and starts again until the final result" style="width:100%;height:auto;margin:.4rem 0 1.2rem">
+      <defs><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#17233b"/></marker></defs>
+      <g font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">
+        <rect x="10" y="100" width="120" height="50" rx="10" fill="#dcefed"/><text x="70" y="130" fill="#17233b" font-weight="700">Goal</text>
+        <line x1="132" y1="125" x2="208" y2="125" stroke="#17233b" stroke-width="2" marker-end="url(#ag)"/>
+        <rect x="212" y="20" width="150" height="52" rx="10" fill="#17233b"/><text x="287" y="44" fill="#fff" font-weight="700">Think</text><text x="287" y="62" fill="#c9d3e3" font-size="12">what next?</text>
+        <rect x="402" y="100" width="150" height="52" rx="10" fill="#d9663f"/><text x="477" y="124" fill="#fff" font-weight="700">Act</text><text x="477" y="142" fill="#fff" font-size="12">call a tool</text>
+        <rect x="212" y="178" width="150" height="52" rx="10" fill="#0f7c78"/><text x="287" y="202" fill="#fff" font-weight="700">Observe</text><text x="287" y="220" fill="#dcefed" font-size="12">read the result</text>
+        <path d="M364 50 Q 455 55 470 96" fill="none" stroke="#17233b" stroke-width="2" marker-end="url(#ag)"/>
+        <path d="M470 156 Q 455 200 366 204" fill="none" stroke="#17233b" stroke-width="2" marker-end="url(#ag)"/>
+        <path d="M222 176 Q 190 125 222 76" fill="none" stroke="#17233b" stroke-width="2" marker-end="url(#ag)"/>
+        <line x1="554" y1="126" x2="586" y2="126" stroke="#17233b" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#ag)"/>
+        <rect x="590" y="100" width="100" height="50" rx="10" fill="#f6e3a8"/><text x="640" y="130" fill="#17233b" font-weight="700">Result</text>
+        <text x="640" y="172" fill="#5b6472" font-size="12">when the goal</text><text x="640" y="188" fill="#5b6472" font-size="12">seems reached</text>
+      </g>
+    </svg>
+
+    <h2>2. How a model uses a tool</h2>
+    <p class="lvl-e">A language model only produces text: it can neither click nor send an email. The trick is simple. It is shown the list of available tools, like a menu. When it wants to use one, it does not act itself: it <b>writes a request</b>, a little like an order form, and the program around it carries out the action, then reports the result back.</p>
+    <p class="lvl-e">For example, the model writes “tool: search reports; week: 48”. The program runs the search in the software and replies “4 reports found”. The model reads this reply and decides what to do next.</p>
+    <p class="lvl-a">A language model only produces text: it can neither click nor send an email. The trick is called <b>tool calling</b> (or <i>function calling</i>). The available tools are described to the model. When it judges that one would help, it does not run it: it writes a <b>structured request</b>, and the program around it runs the action, then sends the result back.</p>
+    <pre class="prompt lvl-a">Tool described to the model:
+  name: search_reports
+  purpose: lists the incident reports for a given week
+  parameter: week (for example "W48")
+
+What the model writes when it wants to use it:
+  { "tool": "search_reports", "arguments": { "week": "W48" } }
+
+What the program sends back after running it:
+  4 reports: IR-101, IR-102, IR-103, IR-104</pre>
+    <p style="margin-top:1rem">The key consequence: <b>it is the program that decides what the agent is allowed to do</b>. If a tool does not exist, or if the program refuses an action, the model cannot override it. That is where the safeguards go.</p>
+    <p class="lvl-a">To avoid rewriting every connection, standards have emerged. The most widespread, the <b>MCP protocol</b> (<i>Model Context Protocol</i>, proposed at the end of 2024 and since adopted by most players), describes in a uniform way how an agent discovers and uses an organisation's tools and data sources: business software exposed once through MCP becomes usable by different agents.</p>
+  </div>
+
+  <section class="demo" id="agent-demo">
+    <div class="demo-head">
+      <h3>Demo: an agent at work, and what can go wrong</h3>
+      <span class="tag interactive">Simulation</span>
+    </div>
+    <p class="hint" style="min-height:0;margin-top:-.4rem"><b>Simulation</b>: the steps are written in advance to show how an agent works; no model is called, and all the data is fictitious. Goal given to the agent: <b>“Prepare the weekly summary of incident reports and send it to the quality committee.”</b></p>
+    <div class="toggles">
+      <label><input type="checkbox" id="agtrap"> <span>One of the documents contains a <b>hidden instruction</b></span></label>
+      <label><input type="checkbox" id="agrights"> <span><b>Limited rights</b>: the agent can only write to the quality committee</span></label>
+      <label><input type="checkbox" id="agvalid"> <span><b>Human approval</b> before anything is sent</span></label>
+    </div>
+    <div id="agtrace" class="trace" aria-live="polite"></div>
+    <div id="agapproval" class="approval" hidden>
+      <p id="agapprovaltext"></p>
+      <div class="btn-row">
+        <button class="btn" type="button" id="agapprove">Approve sending</button>
+        <button class="btn ghost" type="button" id="agreject">Refuse</button>
+      </div>
+    </div>
+    <div class="btn-row" style="margin-top:1rem">
+      <button class="btn" type="button" id="agnext">Next step</button>
+      <button class="btn ghost" type="button" id="agall">Run to the end</button>
+      <button class="btn ghost" type="button" id="agreset">↺ Start again</button>
+    </div>
+    <p class="hint" id="aghint" aria-live="polite"></p>
+  </section>
+
+  <div class="prose">
+    <h3>What the demo shows</h3>
+    <ul>
+      <li>Without a trap, the agent saves time: it searches, reads, writes and sends, in four steps.</li>
+      <li>With the hidden instruction, it <b>follows</b> it, because to the agent all the text it reads looks like instructions. This is <b>prompt injection</b>, the number one risk with agents.</li>
+      <li>The two protections that work are not in the model, but <b>around</b> it: a program that limits its rights, and a human who approves sensitive actions. Try them separately, then together.</li>
+    </ul>
+
+    <h2>3. Levels of autonomy</h2>
+    <p>Not all agents have the same freedom. Four levels can be distinguished:</p>
+    <table class="recap">
+      <thead><tr><th>Level</th><th>What the AI does</th><th>Who acts</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><b>Assistant</b></td><td>Answers a question</td><td>The human</td><td>Rephrasing an email</td></tr>
+        <tr><td><b>Copilot</b></td><td>Prepares an action and suggests it</td><td>The human, after review</td><td>Pre-filling a letter or a coding, which the administrator checks</td></tr>
+        <tr><td><b>Supervised agent</b></td><td>Acts alone for risk-free steps, asks for approval for sensitive actions</td><td>The agent, under control</td><td>Preparing and sending a summary after approval</td></tr>
+        <tr><td><b>Autonomous agent</b></td><td>Chains all the actions without intervention</td><td>The agent</td><td>Automatically sorting and filing IT support requests</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:1rem">The higher you go, the more safeguards you need. In most organisations, and even more so in healthcare, banking or public services, the right level today is generally the <b>copilot</b> or the <b>supervised agent</b>: the agent prepares, the human approves anything that commits the organisation. The European AI Act in fact requires effective human oversight of high-risk systems (<a href="08-ethique.html">module 08</a>).</p>
+    <p class="lvl-e">We are also seeing <b>teams of agents</b>, where one agent shares the work out among others (one searches, another writes, a third checks), and agents that can use a computer like a person, reading the screen and clicking. They are quickly becoming more powerful, and their risks grow accordingly.</p>
+    <p class="lvl-a">We are also seeing <b>multi-agent systems</b>: an “orchestrator” agent breaks the task down and hands it to specialised agents (search, writing, checking). And agents that can use a browser or a computer like a human, reading the screen and clicking. Their power is growing fast, and so are their risks.</p>
+
+    <h2>4. Risks specific to agents</h2>
+    <ul>
+      <li><b>Prompt injection</b>: an email, a web page, a document or a comment contains text posing as an instruction. The agent that reads it may obey it. No technique reliably prevents this today: so you have to limit what a fooled agent could do.</li>
+      <li><b>Excessive rights</b>: an agent that can read everything and send anything turns the slightest error into an incident. It is the same principle as for a computer account: <b>least privilege</b>.</li>
+      <li><b>Cascading errors</b>: a hallucination at step 2 becomes “verified” data at step 5, then an action at step 8. The longer the chain, the further the error spreads from human eyes.</li>
+      <li><b>Data leaks</b>: to do its work, an agent reads a lot. Everything it reads can end up in what it writes, or be sent to an external service.</li>
+      <li><b>Loops and costs</b>: an agent that cannot reach a conclusion can run for a long time, multiplying calls to the model and the bill.</li>
+      <li><b>Traceability and accountability</b>: without a precise log, it is impossible to know afterwards who decided what. Accountability remains with the organisation and the people who deployed and supervised the agent.</li>
+    </ul>
+
+    <h2>5. Safeguards</h2>
+    <ol>
+      <li><b>Least privilege</b>: a closed list of tools, read-only rights by default, and authorised recipients defined in advance.</li>
+      <li><b>Human approval</b> for any irreversible or outgoing action: sending, publishing, deleting, paying, changing a record.</li>
+      <li><b>Separate content from instructions</b>: what the agent reads (documents, pages, emails) is data, never an order. The program must treat it as such.</li>
+      <li><b>A complete log</b> of every step: reasoning, tool called, parameters, result, approvals.</li>
+      <li><b>Limits</b>: number of steps, duration, budget, and an emergency stop.</li>
+      <li><b>A test environment</b> before production, with booby-trapped scenarios like the one in the demo.</li>
+      <li><b>The usual rules</b>: personal and confidential data only in approved tools, compliant hosting, an impact assessment where needed (<a href="08-ethique.html">module 08</a>).</li>
+    </ol>
+
+    <div class="callout">
+      <strong>The first realistic uses</strong>
+      They are administrative and organisational: sorting requests to IT support or customer service, preparing summaries and reports, searching internal documentation, pre-filling records checked by a human, help with scheduling. Uses that directly affect people (granting credit, rejecting a job applicant, suggesting a prescription, changing a patient record) are held to a quite different standard: a regulatory framework, evaluation, systematic human oversight.
+    </div>
+
+    <details class="deeper">
+      <summary>Going further: how an agent is built</summary>
+      <ul>
+        <li><b>Reason, then act</b>: most agents alternate a written thinking step (“first I need to find the reports”) and an action. This method, popularised in 2022 under the name <i>ReAct</i>, also makes the agent's behaviour easier to read in the log.</li>
+        <li><b>Planning</b>: for long tasks, the agent first writes a plan, then carries it out and corrects it along the way.</li>
+        <li><b>Memory</b>: working memory is simply the current conversation, limited by the context window (module 06). Long-term memory often relies on RAG: the agent files notes away and retrieves them later.</li>
+        <li><b>Evaluation</b>: an agent is tested on dozens of typical tasks, measuring the success rate, the number of steps, the cost, and above all its behaviour when faced with traps. An agent that succeeds at 90% of tasks may still be unacceptable if the 10% of failures include dangerous actions.</li>
+        <li><b>Security frameworks</b>: the OWASP Top 10 for LLM applications ranks prompt injection as the number one risk, ahead of the disclosure of sensitive information and the “excessive agency” of agents, among others. In 2024 the French national cybersecurity agency (ANSSI) published security recommendations for generative AI systems (module 10).</li>
+      </ul>
+    </details>
+  </div>
+
+  <section class="quiz prose" data-module="m7">
+    <h2>Quiz: check what you have learned</h2>
+
+    <div class="q" data-answer="1">
+      <p>1. What sets an agent apart from a chat assistant?</p>
+      <div class="opts">
+        <button class="opt" type="button">It uses a larger model</button>
+        <button class="opt" type="button">It acts with tools and chains steps towards a goal</button>
+        <button class="opt" type="button">It cannot make mistakes</button>
+      </div>
+      <div class="explain">An agent combines a model, tools, a memory and a goal, and runs in a loop: think, act, observe.</div>
+    </div>
+
+    <div class="q" data-answer="2">
+      <p>2. When an agent uses a tool, who actually carries out the action?</p>
+      <div class="opts">
+        <button class="opt" type="button">The language model itself</button>
+        <button class="opt" type="button">The user, every time</button>
+        <button class="opt" type="button">The program around the model, which receives its request</button>
+      </div>
+      <div class="explain">The model only writes a request. The program runs it or refuses it: so that is where the limits go.</div>
+    </div>
+
+    <div class="q" data-answer="0">
+      <p>3. What is prompt injection?</p>
+      <div class="opts">
+        <button class="opt" type="button">Text read by the agent (document, email, web page) that contains instructions the agent may follow</button>
+        <button class="opt" type="button">An update to the model</button>
+        <button class="opt" type="button">A temperature setting</button>
+      </div>
+      <div class="explain">To a model, any text can look like an instruction. Content that is read must be treated as data, never as an order.</div>
+    </div>
+
+    <div class="q" data-answer="2">
+      <p>4. What is the best protection against an agent fooled by a hidden instruction?</p>
+      <div class="opts">
+        <button class="opt" type="button">Telling it, in its instructions, to be very careful</button>
+        <button class="opt" type="button">Using a more recent model</button>
+        <button class="opt" type="button">Limiting its rights and having a human approve sensitive actions</button>
+      </div>
+      <div class="explain">Instructions to be careful help, but are not enough. Reliable protections sit outside the model: least privilege and human approval.</div>
+    </div>
+
+    <div class="q" data-answer="1">
+      <p>5. In an organisation, which level of autonomy is suitable today for actions with real consequences?</p>
+      <div class="opts">
+        <button class="opt" type="button">A fully autonomous agent, to save time</button>
+        <button class="opt" type="button">A copilot or a supervised agent: the agent prepares, a human approves</button>
+        <button class="opt" type="button">No use is possible</button>
+      </div>
+      <div class="explain">Agents are useful today, provided the human stays in control of whatever commits the organisation, its customers, its users or its patients.</div>
+    </div>
+
+    <p class="quiz-result" aria-live="polite"></p>
+  </section>
+
+  <nav class="pager prose">
+    <a href="06-llm.html">◀ 06-llm<small>Large language models</small></a>
+    <a href="08-ethique.html">08-ethics ▶<small>Ethics and regulation</small></a>
+  </nav>
+</main>
+
+<footer class="site"><div class="wrap">homelci/understanding-ai<br>Simulated demo: no model is called, fictitious data.<br>designed and hosted by <a href="https://cv.homelci.fr" target="_blank" rel="noopener" title="Olivier Leuci: CV (opens in a new tab)">olivier.leuci</a></div></footer>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/assistant.js"></script>
+<script src="../../assets/js/agents.js"></script>
+</body>
+</html>

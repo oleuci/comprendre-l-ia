@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04. Networks and gradient descent | Understanding AI</title>
+<meta name="description" content="Neurons in layers and gradient descent: how a network learns by correcting its mistakes, shown step by step.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Understanding AI">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="04. Networks and gradient descent | Understanding AI">
+<meta property="og:description" content="Neurons in layers and gradient descent: how a network learns by correcting its mistakes, shown step by step.">
+<meta property="og:url" content="https://ai-course.homelci.fr/en/modules/04-reseaux.html">
+<meta property="og:image" content="https://ai-course.homelci.fr/assets/img/og-en-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Understanding AI: ten modules to see how AI really works, by doing rather than reading.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="fr" href="https://ai-course.homelci.fr/modules/04-reseaux.html">
+<link rel="alternate" hreflang="en" href="https://ai-course.homelci.fr/en/modules/04-reseaux.html">
+<link rel="alternate" hreflang="x-default" href="https://ai-course.homelci.fr/modules/04-reseaux.html">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/level.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <div class="brandbox"><a class="brand-mark" href="https://cv.homelci.fr" target="_blank" rel="noopener" aria-label="Olivier Leuci: CV (opens in a new tab)" title="Olivier Leuci: CV (opens in a new tab)">OL<span>_</span></a><a class="brand" href="../" aria-label="Understanding AI, course home"><span class="name">understanding-ai</span><span class="home" aria-hidden="true">~</span></a></div>
+    <div class="crumb"><a href="../#parcours">/ modules</a> / <b>04-networks</b></div>
+    <div class="tools"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow"><span class="ps">$</span> module 04 / <span class="lvl-e">15</span><span class="lvl-a">30</span> minutes</div>
+    <h1>Networks and gradient descent<span class="cur few" aria-hidden="true">_</span></h1>
+    <div class="cli" role="img" aria-label="Command: python train.py --epochs 50. Output: epoch 50 of 50, loss 0.08, at the start 2.31."><div aria-hidden="true"><span class="ps">$</span> <span class="cmd" style="--n:27">python train.py --epochs 50</span></div><div class="out" aria-hidden="true"><span class="k">epoch</span> 50/50  <span class="k">loss</span> <span class="v">0.08</span>  (at the start: 2.31)</div></div>
+    <p class="lede">In module 03, a single neuron came up against the “exclusive OR” problem: it can only draw a straight line. The solution is to <b>assemble neurons in layers</b>: the idea was known as early as the 1960s, but the method for training such networks efficiently only spread in the 1980s. This module shows why that changes everything, and how a whole network learns by correcting its mistakes.</p>
+  </section>
+
+  <div class="prose">
+    <h2 style="margin-top:0">Neurons as a team</h2>
+    <div class="lvl-e">
+    <p>A single neuron can only draw a straight line. The idea is to get <b>several of them to work together</b>, organised in successive tiers called <b>layers</b>:</p>
+    <ul>
+      <li>in the first tier, each neuron looks at the data (our two indicators A and B) and asks its own simple question;</li>
+      <li>in the last tier, one neuron combines their answers and delivers the final decision.</li>
+    </ul>
+    <p>It is a bit like a multidisciplinary meeting: each specialist gives a partial opinion, and the decision takes all of them into account. By combining several straight lines, the network can mark out zones of any shape: a corridor, a circle, a spiral. The intermediate tiers are called <b>hidden layers</b>, simply because you cannot directly see what they compute.</p>
+    </div>
+    <div class="lvl-a">
+    <p>A neural network is organised in <b>layers</b>:</p>
+    <ul>
+      <li>the <b>input layer</b> receives the data (here, our two indicators A and B);</li>
+      <li>one or more <b>hidden layers</b>: each neuron in them draws its own dividing line, exactly like the neuron in module 03;</li>
+      <li>the <b>output layer</b> combines the opinions of the hidden neurons to produce the final decision.</li>
+    </ul>
+    <p>By combining several straight lines, the network can mark out zones of any shape: a corridor, a circle, a spiral. With enough neurons, a network can in theory approximate any decision boundary.</p>
+    </div>
+    <div class="callout">
+      <strong>A picture to help</strong>
+      Each hidden neuron asks a simple question, such as “is indicator A rather high?”. The output layer combines the answers, for example “A high <i>but not</i> B”. This is how the network solves XOR, which the single neuron could not.
+    </div>
+  </div>
+
+  <section class="demo" id="net-demo">
+    <div class="demo-head">
+      <h3>Demo: build your network</h3>
+      <span class="tag interactive">Interactive</span>
+    </div>
+    <p class="hint lvl-e" style="min-height:0;margin-top:-.4rem">Choose a set of fictitious patients, choose the number of intermediate tiers and neurons, then start training. Below the chart, the diagram shows what each neuron “sees”: orange where it activates, green where it stays quiet.</p>
+    <p class="hint lvl-a" style="min-height:0;margin-top:-.4rem">Choose a set of fictitious patients, set the size of the network and start training. The diagram shows what each neuron “sees”: the small squares indicate, for each area of the chart, whether that neuron activates (orange) or not (green).</p>
+
+    <div class="demo-grid">
+      <div>
+        <canvas class="plot" id="netplot" width="560" height="560" aria-label="Fictitious patients and the decision boundary learned by the network"></canvas>
+        <div class="legend" style="margin-top:.6rem">
+          <span><i style="background:var(--viz-pos)"></i>Monitor</span>
+          <span><i style="background:var(--viz-neg)"></i>No alert</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div>
+          <div style="font-size:.85rem;font-weight:600;margin-bottom:.35rem">Dataset (fictitious)</div>
+          <div class="seg" id="netds">
+            <button type="button" data-ds="xor" aria-pressed="true">XOR</button>
+            <button type="button" data-ds="circle">Circle</button>
+            <button type="button" data-ds="spiral">Spiral</button>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:.85rem;font-weight:600;margin-bottom:.35rem"><span class="lvl-e">Intermediate tiers (hidden layers)</span><span class="lvl-a">Hidden layers</span></div>
+          <div class="seg" id="netlayers">
+            <button type="button" data-l="0">None</button>
+            <button type="button" data-l="1" aria-pressed="true">1</button>
+            <button type="button" data-l="2">2</button>
+          </div>
+        </div>
+        <div class="ctrl"><label for="netwidth"><span class="lvl-e">Neurons per tier</span><span class="lvl-a">Neurons per hidden layer</span> <output id="netwidthv"></output></label><input type="range" id="netwidth" min="1" max="8" step="1" value="4"></div>
+        <div class="ctrl lvl-a"><label for="netlr">Learning rate <output id="netlrv"></output></label><input type="range" id="netlr" min="0.005" max="0.5" step="0.005" value="0.1"></div>
+
+        <div class="stats">
+          <div class="stat"><b id="netacc">-</b><span>of patients correctly classified</span></div>
+          <div class="stat"><b id="netepoch">0</b><span><span class="lvl-e">passes over the data</span><span class="lvl-a">passes over the data (epochs)</span></span></div>
+        </div>
+        <canvas id="netloss" width="400" height="110" style="width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:var(--paper)" aria-label="How the error changes during training"></canvas>
+
+        <div class="btn-row">
+          <button class="btn" type="button" id="nettrain">▶ Train</button>
+          <button class="btn ghost" type="button" id="netreset"><span class="lvl-e">↺ Fresh start</span><span class="lvl-a">↺ New weights</span></button>
+        </div>
+        <p class="hint" id="nethint" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:1.2rem">Inside the network <span style="font-family:var(--sans);font-size:.85rem;font-weight:400;color:var(--ink-soft)"><span class="lvl-e">(the thickness of the lines shows how much each link matters)</span><span class="lvl-a">(orange lines: positive weights, blue: negative; thickness = importance)</span></span></h3>
+    <canvas id="netdiagram" width="640" height="320" style="width:100%;max-width:760px;height:auto;display:block;margin:0 auto" aria-label="Diagram of the network: what each neuron sees"></canvas>
+  </section>
+
+  <div class="prose">
+    <h3>What you can observe</h3>
+    <ul>
+      <li><b>Without <span class="lvl-e">an intermediate tier</span><span class="lvl-a">a hidden layer</span></b>, the network is just one neuron: it runs into the limitation from module 03 and levels off on XOR.</li>
+      <li><b>With <span class="lvl-e">one tier of 2 to 4 neurons</span><span class="lvl-a">one hidden layer of 2 to 4 neurons</span></b>, XOR is solved. Look at the diagram: each <span class="lvl-e">intermediate</span><span class="lvl-a">hidden</span> neuron has learned a different line, and the output combines them.</li>
+      <li><b>The circle</b> needs at least 3 hidden neurons: it takes at least three lines to enclose an area.</li>
+      <li><b>The spiral</b> is much harder. It needs more neurons and often two <span class="lvl-e">tiers</span><span class="lvl-a">layers</span>. This is the point of <i>deep</i> networks (the “deep” in <i>deep learning</i>): successive layers build increasingly complex shapes from simple ones.</li>
+      <li>Start again with “<span class="lvl-e">Fresh start</span><span class="lvl-a">New weights</span>”: the network does not always find the same solution, and it sometimes fails. The starting point matters.</li>
+    </ul>
+  </div>
+
+  <div class="prose">
+    <h2>How the network learns: gradient descent</h2>
+    <div class="lvl-e">
+    <p>At the start, the network's settings are drawn at random: its answers are poor. Its <b>errors</b> on the training examples are counted. Picture a mountain landscape: each spot corresponds to one way of setting up the network, and the altitude to the number of errors. The peaks are bad settings, the valleys good ones.</p>
+    <p>Learning means going down towards a valley. But the network is like a hiker in fog: it cannot see the valley, it only feels the <b>slope under its feet</b>. It takes a step in the direction that goes down the most, then starts again. This is <b>gradient descent</b> (the gradient is the slope). The length of each step is an important setting.</p>
+    </div>
+    <div class="lvl-a">
+    <p>A network starts with weights drawn at random: its answers are poor. Its <b>error</b> on the training examples is measured. Each possible setting of the weights corresponds to an error value: you can picture this as a <b>landscape</b>, with hills (many errors) and valleys (few errors).</p>
+    <p>Learning means going down through this landscape. But the network is like a hiker in fog: it cannot see the valley, it only feels the <b>slope under its feet</b>. So it takes a step in the direction that goes down the most, then starts again. This slope is called the <b>gradient</b>, and the length of the step is the <b>learning rate</b>.</p>
+    </div>
+  </div>
+
+  <section class="demo" id="gd-demo">
+    <div class="demo-head">
+      <h3>Demo: the ball in the error landscape</h3>
+      <span class="tag interactive">Interactive</span>
+    </div>
+    <p class="hint lvl-e" style="min-height:0;margin-top:-.4rem">A map seen from above: each point is one way of setting up the network. The darker it is, the fewer errors it makes. <b>Click on the map</b> to place the ball, then start the descent.</p>
+    <p class="hint lvl-a" style="min-height:0;margin-top:-.4rem">Each point on the map is a possible setting of two weights. The darker it is, the lower the error. <b>Click on the map</b> to place the ball, then start the descent.</p>
+    <div class="demo-grid">
+      <div>
+        <canvas class="plot" id="gdplot" width="560" height="560" aria-label="Map of an error landscape and the gradient descent path"></canvas>
+      </div>
+      <div class="controls">
+        <div>
+          <div style="font-size:.85rem;font-weight:600;margin-bottom:.35rem">Landscape</div>
+          <div class="seg" id="gdland">
+            <button type="button" data-land="bowl" aria-pressed="true">Bowl</button>
+            <button type="button" data-land="valley">Narrow valley</button>
+            <button type="button" data-land="multi">Several hollows</button>
+          </div>
+        </div>
+        <div class="ctrl"><label for="gdlr"><span class="lvl-e">Step size</span><span class="lvl-a">Learning rate</span> <output id="gdlrv"></output></label><input type="range" id="gdlr" min="0.01" max="1.2" step="0.01" value="0.1"></div>
+        <div class="stats">
+          <div class="stat"><b id="gdsteps">0</b><span>steps taken</span></div>
+          <div class="stat"><b id="gdloss">-</b><span>error at the ball's position</span></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" type="button" id="gdrun">▶ Descend</button>
+          <button class="btn ghost" type="button" id="gdstep">One step</button>
+          <button class="btn ghost" type="button" id="gdreset">↺ Reset</button>
+        </div>
+        <p class="hint" id="gdhint" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="prose">
+    <h3>Lessons from the ball</h3>
+    <ul>
+      <li><b>Step too small</b>: the ball goes down surely, but very slowly. Training a large model would then cost weeks of extra computation.</li>
+      <li><b>Step too large</b>: in the narrow valley, the ball bounces from one slope to the other, or is even thrown out. Training diverges.</li>
+      <li><b>Several hollows</b>: the ball stops in the first hollow it meets, which is not necessarily the deepest. This is called a <b>local minimum</b>: a correct solution, but not the best one. This is why two training runs of the same network can give different results.</li>
+    </ul>
+    <p class="lvl-a">An important nuance for large networks: with millions of dimensions, it is rare to be stuck in a hollow with no way out, because there is almost always a direction that still goes down. The real obstacles are rather <b>plateaus</b> and <b>passes</b> (saddle points), where the slope is almost zero and training slows down. And the hollows reached are often roughly as good as each other. The local minimum remains a good picture for small networks, like the ones in this module.</p>
+    <p class="lvl-e">A real network does not have two settings but thousands, or even hundreds of billions for large language models: impossible to draw its landscape. Yet the principle is exactly that of the ball.</p>
+    <p class="lvl-a">A real network does not move over a two-dimensional map but in a space with <b>as many dimensions as weights</b>: a few dozen in the demo above, and hundreds of billions in large language models. Yet the principle is exactly the same.</p>
+
+    <h2>Backpropagation: whose fault is it?</h2>
+    <p class="lvl-e">One question remains: when the network gets it wrong, which of its thousands of settings should be corrected, and by how much? The method, popularised in the 1980s, is called <b>backpropagation</b>. It starts from the error observed at the output and goes back up the network tier by tier, towards the input, calculating each setting's share of responsibility. Each one is then corrected in proportion to its responsibility.</p>
+    <p class="lvl-a">One question remains: when the network gets it wrong, how do we know which weight to correct, and by how much? This is the role of <b>backpropagation</b> (1986, see <a href="01-histoire.html">module 01</a>). The error observed at the output is “passed back” layer by layer, towards the input. At each step, each weight's share of responsibility for the final error is calculated. Each weight is then corrected in proportion.</p>
+    <p>You can compare this to analysing an adverse event: you start from the outcome and work back up the chain of causes to assign each step its contribution, then correct each step accordingly.</p>
+    <p class="lvl-a">The next demo does this calculation by hand, on a tiny network: two inputs, two hidden neurons, one output, and a single patient.</p>
+  </div>
+
+  <section class="demo lvl-a" id="bp-demo">
+    <div class="demo-head">
+      <h3>Demo: backpropagation step by step</h3>
+      <span class="tag interactive">Interactive</span>
+    </div>
+    <p class="hint" style="min-height:0;margin-top:-.4rem">A <b>fictitious</b> patient: indicator A = 1, indicator B = 0, and they really should be “monitored” (target y = 1). The neurons use the sigmoid, the error is cross-entropy, the learning rate η is 1. Go forward step by step.</p>
+    <div class="demo-grid">
+      <div>
+        <svg id="bpsvg" viewBox="0 0 600 270" class="bp-svg" role="img" aria-label="Network with two inputs, two hidden neurons and one output, showing the weights, computed values and gradients"></svg>
+        <div class="legend" style="margin-top:.4rem">
+          <span><i style="background:var(--viz-ink)"></i>Weights</span>
+          <span><i style="background:var(--viz-neg)"></i>Values (forward pass)</span>
+          <span><i style="background:var(--viz-pos)"></i>Gradients (backward pass)</span>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="stats">
+          <div class="stat"><b id="bpiter">0</b><span>updates made</span></div>
+          <div class="stat"><b id="bploss">-</b><span>error on this patient</span></div>
+        </div>
+        <div class="bp-step"><b id="bptitle"></b><div id="bpcalc" class="bp-calc" aria-live="polite"></div></div>
+        <div class="btn-row">
+          <button class="btn" type="button" id="bpnext">Next step</button>
+          <button class="btn ghost" type="button" id="bpfast">+ 20 updates</button>
+          <button class="btn ghost" type="button" id="bpreset">↺ Start again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="prose">
+    <h2>Avoiding learning by heart</h2>
+    <p>A large network has enough <span class="lvl-e">settings</span><span class="lvl-a">parameters</span> to learn its examples by heart: this is the overfitting seen in module 02. A few simple techniques prevent it, and every serious network uses them:</p>
+    <ul>
+      <li><b>early stopping</b>: the error on the validation data is watched during training, and training stops when it starts rising, even if the training error is still falling;</li>
+      <li><b>data augmentation</b>: the network is shown variants of the examples (an image slightly rotated, cropped, brightened), so that it retains the essentials rather than the details;</li>
+      <li><b>regularisation</b>: <span class="lvl-e">overly extreme settings are penalised, or part of the neurons are randomly “switched off” at each pass, so that the network does not depend on any one in particular.</span><span class="lvl-a">weights that are too large are penalised (<i>weight decay</i>), or part of the neurons are randomly deactivated at each pass (<i>dropout</i>), so that the network does not depend on any one in particular.</span></li>
+    </ul>
+
+    <details class="deeper">
+      <summary>Going further: vocabulary and formulas</summary>
+      <ul>
+        <li><b>Parameters</b>: all the weights and biases of the network. The network in the demo has a few dozen. GPT-3 (2020) had 175 billion.</li>
+        <li><b>Epoch</b>: one complete pass over all the training data.</li>
+        <li><b>Mini-batch</b>: in practice, the slope is not computed on all the data at once but on a small batch drawn at random (<i>stochastic</i> gradient descent). It is faster, and the resulting “noise” helps escape some local minima.</li>
+        <li><b>Activation function</b>: without it, stacking layers would be pointless, because a combination of linear functions remains linear (a straight line). The demo uses the <b>hyperbolic tangent</b> (tanh) in the hidden layers. Large networks tend to use <b>ReLU</b>: max(0, z).</li>
+        <li><b>Optimisers</b>: variants of gradient descent (<i>momentum</i>, Adam) adapt the step automatically. The network demo uses gradient descent with momentum.</li>
+        <li><b>Vanishing gradient</b>: the chain rule (below) multiplies derivatives layer after layer. With the sigmoid these derivatives are small, and in a deep network their product becomes tiny: the first layers barely learn any more. ReLU, good weight initialisation, layer normalisation and residual connections (ResNet, 2015, module 05) removed this obstacle.</li>
+      </ul>
+      <p>The update of a weight w is written:</p>
+      <p class="formula">w ← w − η · ∂E/∂w</p>
+      <p>where η is the learning rate and ∂E/∂w the derivative of the error E with respect to this weight. Backpropagation computes all these derivatives in a single backward pass thanks to the <b>chain rule</b>: the derivative with respect to a weight in a deep layer is the product of the derivatives of the layers that separate it from the output.</p>
+    </details>
+  </div>
+
+  <section class="quiz prose" data-module="m4">
+    <h2>Quiz: check what you have learned</h2>
+
+    <div class="q" data-answer="1">
+      <p>1. Why does a multi-layer network succeed where a single neuron fails (XOR, circle)?</p>
+      <div class="opts">
+        <button class="opt" type="button">Because it computes faster</button>
+        <button class="opt" type="button">Because it combines several dividing lines to form boundaries of any shape</button>
+        <button class="opt" type="button">Because it has more data</button>
+      </div>
+      <div class="explain">Each hidden neuron draws a line. The next layer combines these lines to mark out complex zones.</div>
+    </div>
+
+    <div class="q" data-answer="0">
+      <p>2. What happens if the correction steps (the “learning rate”) are too large?</p>
+      <div class="opts">
+        <button class="opt" type="button">Training oscillates, or even diverges</button>
+        <button class="opt" type="button">The model learns better</button>
+        <button class="opt" type="button">The model becomes more accurate but slower</button>
+      </div>
+      <div class="explain">Like the ball in the narrow valley: steps that are too large make it jump from one slope to the other instead of going down.</div>
+    </div>
+
+    <div class="q" data-answer="2">
+      <p>3. What is a local minimum?</p>
+      <div class="opts">
+        <button class="opt" type="button">The best possible setting of the network</button>
+        <button class="opt" type="button">A programming error</button>
+        <button class="opt" type="button">A hollow in the error landscape where training stops, without it necessarily being the best setting</button>
+      </div>
+      <div class="explain">Gradient descent only sees the local slope. It can stop in a hollow that is not the deepest.</div>
+    </div>
+
+    <div class="q" data-answer="1">
+      <p>4. What is backpropagation for?</p>
+      <div class="opts">
+        <button class="opt" type="button">Moving the data from the input to the output</button>
+        <button class="opt" type="button">Calculating each weight's share of responsibility for the error, in order to know how to correct it</button>
+        <button class="opt" type="button">Saving the network</button>
+      </div>
+      <div class="explain">The error is passed back from the output to the input, layer by layer. Each weight thus receives the correction that concerns it.</div>
+    </div>
+
+    <div class="q lvl-a" data-answer="2">
+      <p>5. In the step-by-step demo, why do the weights coming from indicator B not change?</p>
+      <div class="opts">
+        <button class="opt" type="button">Because they are already optimal</button>
+        <button class="opt" type="button">Because backpropagation only corrects the last layer</button>
+        <button class="opt" type="button">Because B is 0 for this patient: their gradient, equal to δ × B, is zero</button>
+      </div>
+      <div class="explain">A weight's gradient is the product of the receiving neuron's responsibility and the activity passed on. A zero input passes nothing on, so it receives no correction on this example.</div>
+    </div>
+
+    <p class="quiz-result" aria-live="polite"></p>
+  </section>
+
+  <nav class="pager prose">
+    <a href="03-neurone.html">◀ 03-neuron<small>The artificial neuron</small></a>
+    <a href="05-architectures.html">05-architectures ▶<small>The main architectures</small></a>
+  </nav>
+</main>
+
+<footer class="site"><div class="wrap">homelci/understanding-ai<br>Entirely fictitious data.<br>designed and hosted by <a href="https://cv.homelci.fr" target="_blank" rel="noopener" title="Olivier Leuci: CV (opens in a new tab)">olivier.leuci</a></div></footer>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/assistant.js"></script>
+<script src="../../assets/js/network.js"></script>
+<script src="../../assets/js/backprop.js"></script>
+</body>
+</html>

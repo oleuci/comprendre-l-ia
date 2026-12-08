@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01. Une brève histoire de l'IA | Comprendre l'IA</title>
+<meta name="description" content="Soixante-dix ans d&#x27;histoire de l&#x27;IA, de Turing à ChatGPT : les enthousiasmes, les hivers et les percées qui expliquent l&#x27;IA d&#x27;aujourd&#x27;hui.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Comprendre l&#x27;IA">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="01. Une brève histoire de l'IA | Comprendre l'IA">
+<meta property="og:description" content="Soixante-dix ans d&#x27;histoire de l&#x27;IA, de Turing à ChatGPT : les enthousiasmes, les hivers et les percées qui expliquent l&#x27;IA d&#x27;aujourd&#x27;hui.">
+<meta property="og:url" content="https://ai-course.homelci.fr/modules/01-histoire.html">
+<meta property="og:image" content="https://ai-course.homelci.fr/assets/img/og-fr-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Comprendre l&#x27;IA : dix modules pour voir comment l&#x27;IA fonctionne vraiment, en manipulant au lieu de lire.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="fr" href="https://ai-course.homelci.fr/modules/01-histoire.html">
+<link rel="alternate" hreflang="en" href="https://ai-course.homelci.fr/en/modules/01-histoire.html">
+<link rel="alternate" hreflang="x-default" href="https://ai-course.homelci.fr/modules/01-histoire.html">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/level.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <div class="brandbox"><a class="brand-mark" href="https://cv.homelci.fr" target="_blank" rel="noopener" aria-label="Olivier Leuci : CV (s'ouvre dans un nouvel onglet)" title="Olivier Leuci : CV (s'ouvre dans un nouvel onglet)">OL<span>_</span></a><a class="brand" href="../" aria-label="Comprendre l'IA, accueil du parcours"><span class="name">comprendre-l-ia</span><span class="home" aria-hidden="true">~</span></a></div>
+    <div class="crumb"><a href="../#parcours">/ modules</a> / <b>01-histoire</b></div>
+    <div class="tools"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow"><span class="ps">$</span> module 01 / <span class="lvl-e">15</span><span class="lvl-a">20</span> minutes</div>
+    <h1>Une brève histoire de l'IA<span class="cur few" aria-hidden="true">_</span></h1>
+    <div class="cli" role="img" aria-label="Commande : git log --reverse --oneline ia/. Résultat : premier commit en 1950 : « Les machines peuvent-elles penser ? »."><div aria-hidden="true"><span class="ps">$</span> <span class="cmd" style="--n:31">git log --reverse --oneline ia/</span></div><div class="out" aria-hidden="true"><span class="k">1950</span>  premier commit : « Les machines peuvent-elles penser ? »</div></div>
+    <p class="lede">L'intelligence artificielle n'est pas née avec ChatGPT. C'est une histoire de plus de soixante-dix ans faite d'enthousiasmes, de déceptions (les « hivers ») et de percées. La connaître aide à garder la tête froide face aux promesses d'aujourd'hui.</p>
+  </section>
+
+  <div class="prose">
+    <h2 style="margin-top:0">Deux familles d'idées</h2>
+    <p>Dès l'origine, deux approches se font concurrence :</p>
+    <ul>
+      <li><b>L'IA symbolique</b> : on écrit des règles explicites, à la main (« <i>si</i> fièvre <i>et</i> raideur de nuque, <i>alors</i> envisager une méningite »). Le raisonnement est lisible, mais il faut tout prévoir.</li>
+      <li><b>L'IA connexionniste</b> : on s'inspire (de loin) du cerveau. Un réseau de « neurones » artificiels <b>apprend lui-même</b> les règles à partir d'exemples. C'est puissant, mais plus difficile à expliquer.</li>
+    </ul>
+    <p>L'histoire de l'IA est en grande partie l'histoire du balancier entre ces deux familles. Aujourd'hui, le connexionnisme domine : tous les systèmes récents (reconnaissance d'images, traduction, ChatGPT) sont des réseaux de neurones.</p>
+  </div>
+
+  <h2>La frise</h2>
+  <p class="prose">Filtrez par période ou parcourez l'ensemble. Les points pleins signalent un jalon lié à la santé.</p>
+
+  <div class="eras" role="group" aria-label="Filtrer par période">
+    <button type="button" data-era="all" aria-pressed="true">Tout</button>
+    <button type="button" data-era="pionniers">Les pionniers</button>
+    <button type="button" data-era="hiver1">1er hiver</button>
+    <button type="button" data-era="experts">Systèmes experts</button>
+    <button type="button" data-era="hiver2">2e hiver</button>
+    <button type="button" data-era="stat">Apprentissage statistique</button>
+    <button type="button" data-era="deep">Deep learning</button>
+    <button type="button" data-era="gen">IA générative</button>
+  </div>
+
+  <ol class="timeline" id="timeline">
+    <!-- PIONNIERS -->
+    <li class="era-band" data-era="pionniers">Les pionniers<small>De 1943 à 1969 : l'optimisme des débuts</small></li>
+
+    <li class="event" data-era="pionniers"><div class="year">1943</div><div class="card">
+      <h3>Le neurone formel</h3>
+      <p>Warren McCulloch (neurologue) et Walter Pitts (logicien) proposent un modèle mathématique très simplifié du neurone : il reçoit des signaux, les additionne et « s'allume » si la somme dépasse un seuil.</p>
+      <p class="why"><b>Pourquoi c'est important :</b> c'est l'ancêtre direct de chaque neurone des réseaux actuels. Vous le manipulerez dans le module 03.</p>
+    </div></li>
+
+    <li class="event" data-era="pionniers"><div class="year">1950</div><div class="card">
+      <h3>Alan Turing : « Les machines peuvent-elles penser ? »</h3>
+      <p>Dans un article célèbre, Turing remplace cette question trop floue par un test concret, le « jeu de l'imitation » : une machine est jugée intelligente si un interlocuteur ne peut pas la distinguer d'un humain lors d'une conversation écrite.</p>
+      <p class="why"><b>Pourquoi c'est important :</b> en 2025, une étude a montré que des interlocuteurs prenaient un chatbot récent pour un humain dans environ trois conversations courtes sur quatre. Le résultat reste discuté, mais il rappelle qu'imiter une conversation et comprendre sont deux choses différentes : le test mesure l'illusion produite, pas l'intelligence.</p>
+    </div></li>
+
+    <li class="event" data-era="pionniers"><div class="year">1956</div><div class="card">
+      <h3>La conférence de Dartmouth : l'IA reçoit son nom</h3>
+      <p>John McCarthy, Marvin Minsky, Claude Shannon et Nathaniel Rochester réunissent des chercheurs pendant l'été. Leur projet affirme que chaque aspect de l'intelligence peut, en principe, être décrit assez précisément pour qu'une machine le simule.</p>
+      <p class="why"><b>Pourquoi c'est important :</b> c'est l'acte de naissance du domaine, et aussi de sa tendance à surpromettre : les organisateurs pensaient faire des progrès significatifs en un seul été.</p>
+    </div></li>
+
+    <li class="event" data-era="pionniers"><div class="year">1958</div><div class="card">
+      <h3>Le perceptron de Frank Rosenblatt</h3>
+      <p>Premier neurone artificiel <b>capable d'apprendre</b> : il ajuste lui-même <span class="lvl-e">ses réglages</span><span class="lvl-a">ses poids</span> à partir d'exemples. Rosenblatt construit une machine dédiée qui apprend à reconnaître des formes simples. La presse s'enflamme.</p>
+      <p class="why"><b>Pourquoi c'est important :</b> c'est la première fois qu'une machine apprend à partir d'exemples au lieu d'appliquer des règles écrites à la main.</p>
+    </div></li>
+
+    <li class="event health" data-era="pionniers"><div class="year">1966</div><div class="card">
+      <h3>ELIZA, la psychothérapeute de papier</h3>
+      <p>Joseph Weizenbaum (MIT) crée un programme qui imite une psychothérapeute en reformulant les phrases de l'utilisateur à l'aide de règles simples. Des utilisateurs s'y attachent et lui confient leur intimité, au grand malaise de son créateur.</p>
+      <p class="why"><b>Pourquoi c'est important :</b> l'« effet ELIZA », notre tendance à prêter de la compréhension à une machine qui produit du texte plausible, est plus que jamais d'actualité avec les LLM.</p>
+      <div class="tags"><span class="tag health">Santé</span></div>
+    </div></li>
+
+    <li class="event" data-era="pionniers"><div class="year">1969</div><div class="card">
+      <h3><i>Perceptrons</i> : Minsky et Papert sonnent la fin de la récréation</h3>
+      <p class="lvl-e">Leur livre démontre qu'un neurone artificiel isolé ne peut pas apprendre certains problèmes pourtant simples. Ce livre contribue à l'effondrement des financements de la recherche sur les réseaux de neurones.</p>
+      <p class="lvl-a">Leur livre démontre qu'un perceptron à une seule couche ne peut pas apprendre des problèmes pourtant simples, comme le « OU exclusif » (XOR). Avec la critique plus générale des promesses de l'IA, il contribue à l'effondrement des financements de la recherche sur les réseaux de neurones.</p>
+      <p class="why"><b>Pourquoi c'est important :</b> la limite était réelle, mais elle disparaît en <b><span class="lvl-e">assemblant plusieurs étages de neurones</span><span class="lvl-a">empilant plusieurs couches</span></b>, ce que l'on ne savait pas encore entraîner. Vous la constaterez vous-même dans la démo du module 03.</p>
+    </div></li>
+
+    <!-- HIVER 1 -->
+    <li class="era-band winter" data-era="hiver1">Le premier hiver de l'IA<small>Années 1970 : les promesses non tenues</small></li>
+
+    <li class="event winter" data-era="hiver1"><div class="year">1973</div><div class="card">
+      <h3>Le rapport Lighthill</h3>
+      <p>Commandé par le gouvernement britannique, ce rapport conclut que l'IA n'a tenu aucune de ses grandes promesses. Royaume-Uni et États-Unis réduisent fortement les crédits.</p>
+      <p class="why"><b>Pourquoi c'est important :</b> c'est le premier « hiver de l'IA », quand l'écart entre les promesses et les résultats provoque un retrait brutal. Le cycle se répétera.</p>
+    </div></li>
+
+    <!-- SYSTÈMES EXPERTS -->
+    <li class="era-band" data-era="experts">L'âge des systèmes experts<small>De 1975 à 1987 : le retour de l'IA symbolique</small></li>
+
+    <li class="event health" data-era="experts"><div class="year">1976</div><div class="card">
+      <h3>MYCIN, le conseiller en antibiothérapie</h3>
+      <p>Développé à Stanford, MYCIN identifie les bactéries responsables d'infections graves et propose un antibiotique, à l'aide d'environ 600 règles écrites avec des infectiologues. Il exprime aussi un degré de certitude. Évalué à l'aveugle, il fait jeu égal avec les experts.</p>
+      <p class="why"><b>Pourquoi c'est important :</b> MYCIN n'a pourtant <b>jamais été utilisé en clinique</b>. Les obstacles étaient la responsabilité en cas d'erreur, l'intégration au travail des soignants et le temps de saisie. La leçon reste vraie : un bon score ne suffit pas pour qu'un outil soit adopté.</p>
+      <div class="tags"><span class="tag health">Santé</span></div>
+    </div></li>
+
+    <li class="event" data-era="experts"><div class="year">1980</div><div class="card">
+      <h3>Les systèmes experts entrent en entreprise</h3>
+      <p>Chez le constructeur informatique DEC, le système XCON configure les commandes d'ordinateurs et fait économiser des sommes considérables. Les entreprises investissent massivement, et le Japon lance son ambitieux programme « Cinquième génération » (1982).</p>
+      <p class="why"><b>Pourquoi c'est important :</b> c'est le premier succès commercial de l'IA, mais ces systèmes sont coûteux à maintenir. Chaque règle doit être écrite et mise à jour à la main.</p>
+    </div></li>
+
+    <li class="event lvl-a" data-era="experts"><div class="year">1982</div><div class="card">
+      <h3>Hopfield et Kohonen : les réseaux de neurones reviennent</h3>
+      <p>Le physicien John Hopfield propose un réseau capable de servir de <b>mémoire associative</b> : il retrouve un souvenir complet à partir d'un fragment. La même année, Teuvo Kohonen publie ses <b>cartes auto-organisatrices</b> (SOM), qui rangent d'elles-mêmes des données sans étiquette sur une carte.</p>
+      <p class="why"><b>Pourquoi c'est important :</b> après le coup d'arrêt de 1969, ces travaux relancent l'intérêt pour les réseaux de neurones. Hopfield recevra le prix Nobel de physique en 2024 (module 05).</p>
+    </div></li>
+
+    <li class="event" data-era="experts"><div class="year">1986</div><div class="card">
+      <h3>La rétropropagation du gradient</h3>
+      <p class="lvl-e">David Rumelhart, Geoffrey Hinton et Ronald Williams popularisent une méthode pour entraîner des réseaux à <b>plusieurs étages</b> : l'erreur commise à la fin est renvoyée vers l'arrière, étage par étage, pour corriger chaque réglage.</p>
+      <p class="lvl-a">David Rumelhart, Geoffrey Hinton et Ronald Williams popularisent une méthode pour entraîner des réseaux à <b>plusieurs couches</b> : l'erreur commise en sortie est « remontée » couche par couche pour corriger chaque poids. Le principe mathématique était connu avant eux (Seppo Linnainmaa en 1970, Paul Werbos en 1974) : leur article montre qu'il permet aux couches cachées d'apprendre des représentations utiles.</p>
+      <p class="why"><b>Pourquoi c'est important :</b> c'est la réponse à la limite de 1969. C'est encore aujourd'hui la méthode qui entraîne la quasi-totalité des réseaux profonds, ChatGPT compris (module 04).</p>
+    </div></li>
+
+    <!-- HIVER 2 -->
+    <li class="era-band winter" data-era="hiver2">Le second hiver<small>De 1987 à 1993 : l'effondrement des systèmes experts</small></li>
+
+    <li class="event winter" data-era="hiver2"><div class="year">1987</div><div class="card">
+      <h3>Le marché s'effondre</h3>
+      <p>Les ordinateurs spécialisés pour l'IA sont dépassés par les PC ordinaires. Les systèmes experts se révèlent fragiles hors de leur domaine étroit et trop chers à maintenir. Le mot « IA » devient presque infréquentable : les chercheurs parlent plutôt d'« apprentissage automatique » ou de « systèmes à base de connaissances ».</p>
+      <p class="why"><b>Pourquoi c'est important :</b> c'est la deuxième leçon d'humilité. Des règles écrites à la main ne couvrent jamais toute la complexité du réel.</p>
+    </div></li>
+
+    <!-- STATISTIQUE -->
+    <li class="era-band" data-era="stat">L'apprentissage statistique<small>De 1989 à 2005 : des progrès discrets mais solides</small></li>
+
+    <li class="event" data-era="stat"><div class="year">1989</div><div class="card">
+      <h3>Yann LeCun et les réseaux convolutifs</h3>
+      <p>Aux Bell Labs, Yann LeCun entraîne un réseau <span class="lvl-e">spécialisé dans les images (dit « convolutif »)</span><span class="lvl-a">« convolutif » (CNN)</span> à lire les codes postaux manuscrits. Une version ultérieure lira une part importante des chèques bancaires américains à la fin des années 1990.</p>
+      <p class="why"><b>Pourquoi c'est important :</b> <span class="lvl-e">ces réseaux</span><span class="lvl-a">les CNN</span> sont l'architecture qui a révolutionné l'analyse d'images, notamment en imagerie médicale (module 05).</p>
+    </div></li>
+
+    <li class="event" data-era="stat"><div class="year">1997</div><div class="card">
+      <h3><span class="lvl-e">Deep Blue bat Kasparov</span><span class="lvl-a">Deep Blue bat Kasparov ; naissance des LSTM</span></h3>
+      <p class="lvl-e">L'ordinateur d'IBM bat le champion du monde d'échecs. Il n'apprend pas comme les réseaux actuels : il examine environ 200 millions de positions par seconde et les note avec des critères conçus par des experts.</p>
+      <p class="why lvl-e"><b>Pourquoi c'est important :</b> une machine peut battre un champion sans rien comprendre au jeu. La performance sur une tâche précise ne dit rien d'une intelligence générale.</p>
+      <p class="lvl-a">L'ordinateur d'IBM bat le champion du monde d'échecs, surtout par la force brute du calcul : environ 200 millions de positions examinées par seconde, notées par une fonction d'évaluation conçue par des experts et en partie réglée sur des parties de grands maîtres. La même année, Sepp Hochreiter et Jürgen Schmidhuber publient les LSTM, des réseaux capables de mémoriser des informations dans une séquence (texte, signal).</p>
+      <p class="why lvl-a"><b>Pourquoi c'est important :</b> les LSTM domineront la reconnaissance vocale et la traduction jusqu'à l'arrivée des Transformers en 2017.</p>
+    </div></li>
+
+    <li class="event lvl-a" data-era="stat"><div class="year">2001</div><div class="card">
+      <h3>Le reservoir computing</h3>
+      <p>Herbert Jaeger (<i>echo state networks</i>, 2001) puis Wolfgang Maass (<i>liquid state machines</i>, 2002) montrent qu'un réseau récurrent tiré au hasard, jamais entraîné, peut traiter des signaux temporels : il suffit d'apprendre la couche de sortie.</p>
+      <p class="why"><b>Pourquoi c'est important :</b> une approche frugale, qui intéresse aujourd'hui l'électronique embarquée et les ordinateurs neuromorphiques ou optiques (module 05).</p>
+    </div></li>
+
+    <li class="event" data-era="stat"><div class="year">2000s</div><div class="card">
+      <h3>L'IA devient invisible</h3>
+      <p>Filtres anti-spam, recommandations, détection de fraude : des méthodes statistiques<span class="lvl-e"></span><span class="lvl-a"> (machines à vecteurs de support, forêts aléatoires)</span> s'installent partout, souvent sans porter le nom d'« IA ».</p>
+      <p class="why"><b>Pourquoi c'est important :</b> l'apprentissage à partir de données a désormais pris le pas sur l'écriture de règles à la main.</p>
+    </div></li>
+
+    <!-- DEEP LEARNING -->
+    <li class="era-band" data-era="deep">La révolution du deep learning<small>De 2006 à 2016 : données, calcul et algorithmes</small></li>
+
+    <li class="event" data-era="deep"><div class="year">2006</div><div class="card">
+      <h3>Geoffrey Hinton relance les réseaux profonds</h3>
+      <p>Hinton et ses collègues montrent qu'on peut entraîner un réseau à <span class="lvl-e">nombreux étages</span><span class="lvl-a">nombreuses couches</span> en le préparant d'abord <span class="lvl-e">étage par étage</span><span class="lvl-a">couche par couche, sans étiquettes (pré-entraînement non supervisé)</span>. L'expression « deep learning » (apprentissage profond) s'impose dans les années qui suivent.</p>
+      <p class="why"><b>Pourquoi c'est important :</b> les réseaux profonds redeviennent un sujet de recherche sérieux. La technique sera vite remplacée par de meilleures méthodes, mais le mouvement est lancé.</p>
+    </div></li>
+
+    <li class="event" data-era="deep"><div class="year">2009</div><div class="card">
+      <h3>ImageNet et les cartes graphiques</h3>
+      <p>L'équipe de Fei-Fei Li publie ImageNet, une base d'images annotées à la main qui en comptera plus de 14 millions. Au même moment, les chercheurs découvrent que les cartes graphiques (GPU) des jeux vidéo accélèrent énormément l'entraînement des réseaux.</p>
+      <p class="why"><b>Pourquoi c'est important :</b> deux des trois ingrédients du succès sont réunis, beaucoup de données et beaucoup de puissance de calcul.</p>
+    </div></li>
+
+    <li class="event" data-era="deep"><div class="year">2012</div><div class="card">
+      <h3>AlexNet : le déclic</h3>
+      <p>Un réseau convolutif profond entraîné sur GPU (Krizhevsky, Sutskever, Hinton) remporte le concours ImageNet avec un taux d'erreur d'environ 15 %, contre 26 % pour le deuxième. L'écart stupéfie la communauté.</p>
+      <p class="why"><b>Pourquoi c'est important :</b> c'est le début de l'ère du « deep learning ». En quelques années, tous les domaines de l'IA adoptent les réseaux profonds.</p>
+    </div></li>
+
+    <li class="event" data-era="deep"><div class="year">2013</div><div class="card">
+      <h3><span class="lvl-e">Les mots deviennent des nombres</span><span class="lvl-a">Les mots deviennent des vecteurs</span></h3>
+      <p>Avec word2vec (Google), chaque mot est représenté par une liste de nombres<span class="lvl-e">, qui lui donne une place sur une carte du sens</span><span class="lvl-a">, son « embedding »</span>. Des mots de sens proche obtiennent des nombres proches, et l'on peut même calculer : « roi − homme + femme ≈ reine ».</p>
+      <p class="why"><b>Pourquoi c'est important :</b> les machines disposent enfin d'une représentation du <b>sens</b> des mots. C'est un ingrédient clé des LLM (module 06).</p>
+    </div></li>
+
+    <li class="event" data-era="deep"><div class="year">2014</div><div class="card">
+      <h3>Les GAN : une IA qui fabrique des images</h3>
+      <p>Ian Goodfellow propose les réseaux antagonistes génératifs (GAN) : un réseau « faussaire » produit des images, un réseau « expert » tente de les distinguer des vraies, et chacun progresse grâce à l'autre.</p>
+      <p class="why"><b>Pourquoi c'est important :</b> pour la première fois, des réseaux produisent des images réalistes. C'est le début de l'IA générative d'images (module 05).</p>
+    </div></li>
+
+    <li class="event health lvl-a" data-era="deep"><div class="year">2015</div><div class="card">
+      <h3>ResNet et U-Net</h3>
+      <p>Les réseaux résiduels (ResNet, Microsoft) ajoutent des « raccourcis » qui laissent passer l'information d'une couche à une couche plus lointaine : on peut désormais entraîner des réseaux de plus de cent couches. La même année, U-Net, conçu à Fribourg pour les images de microscopie, permet de délimiter précisément une structure sur une image (la segmentation).</p>
+      <p class="why"><b>Pourquoi c'est important :</b> les raccourcis résiduels se retrouvent dans presque tous les réseaux profonds, Transformers compris. U-Net reste l'architecture de référence pour la segmentation en imagerie médicale (organes, tumeurs, lésions).</p>
+      <div class="tags"><span class="tag health">Santé</span></div>
+    </div></li>
+
+    <li class="event" data-era="deep"><div class="year">2016</div><div class="card">
+      <h3>AlphaGo bat Lee Sedol</h3>
+      <p>Le programme de DeepMind bat l'un des meilleurs joueurs de go au monde (4 parties à 1). Le go était réputé hors de portée, car le nombre de parties possibles rend la force brute impossible.</p>
+      <p class="why"><b>Pourquoi c'est important :</b> AlphaGo combine réseaux de neurones et apprentissage par renforcement. Il apprend d'abord en imitant des millions de coups de parties humaines, puis progresse en jouant contre lui-même. Certains de ses coups ont surpris les meilleurs experts. Son successeur, AlphaGo Zero (2017), se passera même entièrement des parties humaines.</p>
+    </div></li>
+
+    <!-- IA GÉNÉRATIVE -->
+    <li class="era-band" data-era="gen">L'ère des Transformers et de l'IA générative<small>Depuis 2017</small></li>
+
+    <li class="event" data-era="gen"><div class="year">2017</div><div class="card">
+      <h3>« Attention Is All You Need »</h3>
+      <p>Des chercheurs de Google présentent le <b>Transformer</b>. Grâce au mécanisme d'<i>attention</i>, chaque mot d'un texte peut « regarder » tous les autres pour en préciser le sens, et <span class="lvl-e">l'ordinateur traite tous les mots en même temps, donc beaucoup plus vite</span><span class="lvl-a">le calcul se parallélise massivement</span>.</p>
+      <p class="why"><b>Pourquoi c'est important :</b> c'est l'architecture de tous les grands modèles de langage actuels (le « T » de GPT). Elle s'applique aussi aux images, à l'audio et aux protéines.</p>
+    </div></li>
+
+    <li class="event health" data-era="gen"><div class="year">2018</div><div class="card">
+      <h3>Premier diagnostic autonome autorisé</h3>
+      <p>Aux États-Unis, la FDA autorise IDx-DR, un système qui détecte la rétinopathie diabétique sur des photos du fond d'œil <b>sans interprétation par un médecin</b>. C'est une première.</p>
+      <p class="why"><b>Pourquoi c'est important :</b> l'IA entre dans le soin comme dispositif médical réglementé, évalué et responsable de son résultat. On est loin de MYCIN.</p>
+      <div class="tags"><span class="tag health">Santé</span></div>
+    </div></li>
+
+    <li class="event lvl-a" data-era="gen"><div class="year">2018</div><div class="card">
+      <h3>BERT, et un prix Turing pour le deep learning</h3>
+      <p>Google publie BERT, un Transformer pré-entraîné sur de grandes quantités de texte en devinant des mots masqués, puis spécialisé avec peu d'exemples pour chaque tâche. Yoshua Bengio, Geoffrey Hinton et Yann LeCun reçoivent le prix Turing 2018 (remis en 2019), la plus haute distinction en informatique.</p>
+      <p class="why"><b>Pourquoi c'est important :</b> le schéma « pré-entraîner une fois sans étiquettes, puis spécialiser » devient la norme. C'est l'apprentissage auto-supervisé (module 02).</p>
+    </div></li>
+
+    <li class="event" data-era="gen"><div class="year">2020</div><div class="card">
+      <h3>GPT-3 et les lois d'échelle</h3>
+      <p>OpenAI publie GPT-3, un modèle de langage de 175 milliards de <span class="lvl-e">réglages</span><span class="lvl-a">paramètres</span>, capable de réaliser une tâche à partir de quelques exemples donnés dans la demande. Des travaux montrent que les performances progressent de façon régulière et prévisible quand on augmente ensemble la taille du modèle, les données et le calcul.</p>
+      <p class="why"><b>Pourquoi c'est important :</b> ces « lois d'échelle » lancent la course aux très grands modèles, et avec elle des besoins énormes en calcul et en énergie (module 09).</p>
+    </div></li>
+
+    <li class="event health" data-era="gen"><div class="year">2020</div><div class="card">
+      <h3>AlphaFold résout le repliement des protéines</h3>
+      <p>AlphaFold 2 (DeepMind) prédit la forme 3D des protéines avec une précision proche de l'expérience, ce qui répond à un défi de biologie vieux de cinquante ans. Ses auteurs recevront le prix Nobel de chimie en 2024.</p>
+      <p class="why"><b>Pourquoi c'est important :</b> l'IA devient un outil de découverte scientifique, notamment pour la recherche de médicaments.</p>
+      <div class="tags"><span class="tag health">Santé</span></div>
+    </div></li>
+
+    <li class="event" data-era="gen"><div class="year">2022</div><div class="card">
+      <h3>Des images à partir d'une phrase</h3>
+      <p>DALL-E 2, Midjourney puis Stable Diffusion génèrent des images réalistes à partir d'une simple description. Ils reposent sur les <b>modèles de diffusion</b>, qui apprennent à retirer progressivement le bruit d'une image.</p>
+      <p class="why"><b>Pourquoi c'est important :</b> l'IA générative devient visible de tous. Elle pose aussi des questions nouvelles : droits d'auteur, images truquées, désinformation (module 10).</p>
+    </div></li>
+
+    <li class="event" data-era="gen"><div class="year">2022</div><div class="card">
+      <h3>ChatGPT</h3>
+      <p>OpenAI met en ligne une interface de conversation au-dessus de son modèle de langage. Un million d'utilisateurs en cinq jours : l'IA générative devient un sujet grand public.</p>
+      <p class="why"><b>Pourquoi c'est important :</b> la technologie n'était pas nouvelle (GPT existait depuis 2018). Ce qui a changé, c'est l'accès, l'entraînement à suivre des consignes<span class="lvl-a"> et à produire les réponses préférées par des évaluateurs humains (RLHF, module 06)</span>, et la qualité conversationnelle.</p>
+    </div></li>
+
+    <li class="event" data-era="gen"><div class="year">2024</div><div class="card">
+      <h3>Nobel et AI Act</h3>
+      <p>Le prix Nobel de physique récompense John Hopfield et Geoffrey Hinton pour leurs travaux fondateurs sur les réseaux de neurones. En Europe, le règlement sur l'IA (<i>AI Act</i>) entre en vigueur le 1<sup>er</sup> août. Il classe les usages par niveau de risque. Les dispositifs médicaux à base d'IA qui doivent être évalués par un organisme indépendant, c'est-à-dire la plupart des logiciels d'aide au diagnostic, sont « à haut risque ».</p>
+      <p class="why"><b>Pourquoi c'est important :</b> l'IA est désormais une technologie reconnue et encadrée. Ses obligations s'appliquent progressivement (module 08).</p>
+    </div></li>
+
+    <li class="event" data-era="gen"><div class="year">Depuis</div><div class="card">
+      <h3>Raisonnement, agents, modèles ouverts</h3>
+      <p>Les modèles « raisonnent » étape par étape avant de répondre, utilisent des outils (recherche, calcul, logiciels) et enchaînent des tâches de façon autonome : on parle d'<b>agents</b>. En parallèle, <span class="lvl-e">des modèles téléchargeables librement permettent</span><span class="lvl-a">des modèles aux poids ouverts permettent</span> de faire tourner une IA performante sur ses propres serveurs.</p>
+      <p class="why"><b>Pourquoi c'est important :</b> pour les données sensibles (santé, défense, secrets industriels, données personnelles), la possibilité d'héberger les modèles en interne, voire sur un simple ordinateur, change la donne en matière de souveraineté, de confidentialité et de sobriété (module 09).</p>
+    </div></li>
+  </ol>
+
+  <div class="prose">
+    <h2>Pourquoi ça marche maintenant ?</h2>
+    <p>Les idées de base (neurone formel, apprentissage, rétropropagation) ont plus de trente ans. Ce qui a changé depuis 2010, c'est la réunion de <b>trois ingrédients</b> :</p>
+    <ol>
+      <li><b>Les données</b> : le numérique produit des quantités massives de textes, d'images et de signaux pour apprendre.</li>
+      <li><b>Le calcul</b> : grâce aux GPU, puis à des puces spécialisées, le calcul consacré à l'entraînement des plus grands modèles a été multiplié par plus de cent millions depuis 2012.</li>
+      <li><b>Les algorithmes</b> : des améliorations patientes<span class="lvl-e"> des méthodes</span><span class="lvl-a"> (CNN, LSTM, attention, Transformers)</span> ont rendu l'entraînement de très grands réseaux possible et stable.</li>
+    </ol>
+
+    <div class="callout warm">
+      <strong>Trois leçons de l'histoire</strong>
+      <b>1. Méfiance face aux promesses :</b> l'IA a déjà connu deux « hivers » après des annonces excessives.<br>
+      <b>2. La performance ne suffit pas :</b> MYCIN était aussi bon que les experts mais n'a jamais servi. L'intégration au travail des équipes, la responsabilité et la confiance comptent autant que la précision, dans un hôpital comme dans une banque ou une usine.<br>
+      <b>3. Plausible ne veut pas dire juste :</b> de l'effet ELIZA aux hallucinations des LLM, une réponse bien formulée n'est pas une réponse vérifiée.
+    </div>
+
+    <details class="deeper">
+      <summary>Pour aller plus loin : IA, machine learning, deep learning, quelle différence ?</summary>
+      <p>Ces termes s'emboîtent comme des poupées russes :</p>
+      <ul>
+        <li><b>Intelligence artificielle</b> : l'objectif général, faire accomplir à une machine des tâches qui demandent de l'intelligence. Les systèmes à base de règles comme MYCIN en font partie.</li>
+        <li><b>Apprentissage automatique (<i>machine learning</i>)</b> : la sous-famille où la machine <i>apprend</i> à partir d'exemples au lieu de suivre des règles écrites.</li>
+        <li><b>Apprentissage profond (<i>deep learning</i>)</b> : le machine learning avec des réseaux de neurones à <i>nombreuses couches</i>. C'est ce qui domine depuis 2012.</li>
+        <li><b>IA générative</b> : des modèles (souvent profonds) qui <i>produisent</i> du contenu nouveau, texte, image ou son, au lieu de seulement classer ou prédire.</li>
+      </ul>
+    </details>
+  </div>
+
+  <section class="quiz prose" data-module="m1">
+    <h2>Quiz : vérifiez vos acquis</h2>
+
+    <div class="q lvl-e" data-answer="1">
+      <p>1. Quelle limite des premiers neurones artificiels, démontrée en 1969, a provoqué un premier désintérêt pour les réseaux de neurones ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Ils étaient trop lents sur les ordinateurs de l'époque</button>
+        <button class="opt" type="button">Un neurone isolé ne peut pas résoudre certains problèmes pourtant simples</button>
+        <button class="opt" type="button">Ils ne pouvaient traiter que du texte</button>
+      </div>
+      <div class="explain">Minsky et Papert l'ont démontré. La solution est d'assembler plusieurs étages de neurones, mais il a fallu attendre 1986 pour savoir les entraîner.</div>
+    </div>
+
+    <div class="q lvl-a" data-answer="1">
+      <p>1. Quelle limite du perceptron, démontrée en 1969, a provoqué un premier désintérêt pour les réseaux de neurones ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Il était trop lent sur les ordinateurs de l'époque</button>
+        <button class="opt" type="button">Une seule couche ne peut pas résoudre certains problèmes simples comme le « OU exclusif »</button>
+        <button class="opt" type="button">Il ne pouvait traiter que du texte</button>
+      </div>
+      <div class="explain">Minsky et Papert l'ont démontré. La solution est d'empiler plusieurs couches de neurones, mais il a fallu attendre la rétropropagation (1986) pour savoir les entraîner.</div>
+    </div>
+
+    <div class="q" data-answer="2">
+      <p>2. Pourquoi MYCIN, aussi performant que des experts, n'a-t-il jamais été utilisé en clinique ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Ses recommandations étaient dangereuses</button>
+        <button class="opt" type="button">Il était interdit par la loi</button>
+        <button class="opt" type="button">À cause de la responsabilité, de l'intégration au travail des soignants et du temps de saisie</button>
+      </div>
+      <div class="explain">C'est une leçon clé, en santé comme ailleurs : l'adoption dépend autant de l'organisation, de la confiance et du cadre juridique que de la performance brute.</div>
+    </div>
+
+    <div class="q" data-answer="0">
+      <p>3. Quels sont les trois ingrédients qui expliquent l'essor de l'IA depuis 2012 ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Les données, la puissance de calcul (GPU) et de meilleurs algorithmes</button>
+        <button class="opt" type="button">Internet, les smartphones et le cloud</button>
+        <button class="opt" type="button">Des règles mieux écrites par des experts</button>
+      </div>
+      <div class="explain">Les idées de base existaient depuis longtemps. Ce qui a changé, c'est l'abondance de données, la puissance des <span class="lvl-e">cartes graphiques</span><span class="lvl-a">GPU</span> et des améliorations algorithmiques successives.</div>
+    </div>
+
+    <div class="q" data-answer="1">
+      <p>4. Qu'est-ce que l'« effet ELIZA » ?</p>
+      <div class="opts">
+        <button class="opt" type="button">La capacité d'une IA à détecter les émotions</button>
+        <button class="opt" type="button">Notre tendance à prêter de la compréhension à une machine qui produit un texte plausible</button>
+        <button class="opt" type="button">Un bug des premiers chatbots</button>
+      </div>
+      <div class="explain">Dès 1966, des utilisateurs se confiaient à un programme qui ne faisait que reformuler leurs phrases. C'est un biais à garder en tête face aux LLM d'aujourd'hui.</div>
+    </div>
+
+    <p class="quiz-result" aria-live="polite"></p>
+  </section>
+
+  <nav class="pager prose">
+    <a href="../">◀ parcours<small>Retour à l'accueil</small></a>
+    <a href="02-donnees.html">02-donnees ▶<small>Apprendre à partir de données</small></a>
+  </nav>
+</main>
+
+<footer class="site"><div class="wrap">homelci/comprendre-l-ia<br>conçu et hébergé par <a href="https://cv.homelci.fr" target="_blank" rel="noopener" title="Olivier Leuci : CV (s'ouvre dans un nouvel onglet)">olivier.leuci</a></div></footer>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/assistant.js"></script>
+<script src="../assets/js/timeline.js"></script>
+</body>
+</html>

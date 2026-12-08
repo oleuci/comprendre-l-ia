@@ -1,0 +1,5 @@
+.DS_Store
+*.bak
+*.tmp
+deploy.env
+dist/

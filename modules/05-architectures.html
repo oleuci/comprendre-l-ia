@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05. Les grandes architectures | Comprendre l'IA</title>
+<meta name="description" content="Réseaux convolutifs, récurrents, de graphes et Transformers : pourquoi chaque forme de données (images, signaux, textes) a appelé son architecture.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Comprendre l&#x27;IA">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="05. Les grandes architectures | Comprendre l'IA">
+<meta property="og:description" content="Réseaux convolutifs, récurrents, de graphes et Transformers : pourquoi chaque forme de données (images, signaux, textes) a appelé son architecture.">
+<meta property="og:url" content="https://ai-course.homelci.fr/modules/05-architectures.html">
+<meta property="og:image" content="https://ai-course.homelci.fr/assets/img/og-fr-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Comprendre l&#x27;IA : dix modules pour voir comment l&#x27;IA fonctionne vraiment, en manipulant au lieu de lire.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="fr" href="https://ai-course.homelci.fr/modules/05-architectures.html">
+<link rel="alternate" hreflang="en" href="https://ai-course.homelci.fr/en/modules/05-architectures.html">
+<link rel="alternate" hreflang="x-default" href="https://ai-course.homelci.fr/modules/05-architectures.html">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/level.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <div class="brandbox"><a class="brand-mark" href="https://cv.homelci.fr" target="_blank" rel="noopener" aria-label="Olivier Leuci : CV (s'ouvre dans un nouvel onglet)" title="Olivier Leuci : CV (s'ouvre dans un nouvel onglet)">OL<span>_</span></a><a class="brand" href="../" aria-label="Comprendre l'IA, accueil du parcours"><span class="name">comprendre-l-ia</span><span class="home" aria-hidden="true">~</span></a></div>
+    <div class="crumb"><a href="../#parcours">/ modules</a> / <b>05-architectures</b></div>
+    <div class="tools"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow"><span class="ps">$</span> module 05 / <span class="lvl-e">20</span><span class="lvl-a">60</span> minutes</div>
+    <h1>Les grandes architectures<span class="cur few" aria-hidden="true">_</span></h1>
+    <div class="cli" role="img" aria-label="Commande : ls architectures/. Résultat : trois dossiers : cnn, rnn, transformer."><div aria-hidden="true"><span class="ps">$</span> <span class="cmd" style="--n:17">ls architectures/</span></div><div class="out" aria-hidden="true"><span class="v">cnn/</span>  <span class="v">rnn/</span>  <span class="v">transformer/</span></div></div>
+    <p class="lede">Le réseau du module 04 relie chaque neurone à tous ceux de la couche suivante. Ça marche pour deux indicateurs, mais pas pour une radiographie de plusieurs millions de pixels, un électrocardiogramme ou un texte de mille mots. Les chercheurs ont donc conçu des <b>architectures</b> : des façons de câbler les neurones adaptées à la forme des données.</p>
+  </section>
+
+  <div class="prose">
+    <h2 style="margin-top:0">Une architecture pour chaque forme de données</h2>
+    <p>Une même brique (le neurone) et une même méthode d'apprentissage (la descente de gradient) servent partout. Ce qui change, c'est la façon dont les neurones sont reliés. Elle reflète ce que l'on sait de la structure des données :</p>
+    <ul>
+      <li>une <b>image</b> est une grille : un pixel est lié à ses voisins, d'où les <b>réseaux convolutifs (CNN)</b> ;</li>
+      <li>un <b>signal</b> ou un <b>texte</b> est une séquence : l'ordre compte, d'où les <b>réseaux récurrents (RNN)</b> ;</li>
+      <li>une <b>molécule</b>, un <b>réseau social</b>, un réseau de transport ou un <b>réseau de soins</b> est un graphe : des éléments reliés de façon irrégulière, d'où les <b>réseaux de graphes (GNN)</b> ;</li>
+      <li>et une architecture plus générale, qui laisse chaque élément décider à quels autres prêter attention : les <b>Transformers</b>.</li>
+    </ul>
+    <p class="lvl-a">Une autre famille ne cherche pas à prédire une réponse connue, mais à <b>organiser seule</b> des données sans étiquette : ce sont les <b>réseaux auto-organisés</b> (cartes de Kohonen, gaz neuronaux), présentés en section 5.</p>
+  </div>
+
+  <!-- ============ CNN ============ -->
+  <div class="prose">
+    <h2>1. Les réseaux convolutifs (CNN) : voir</h2>
+    <p class="lvl-e">Pour repérer une forme sur une image, inutile de regarder toute l'image d'un coup : un contour, une texture, un coin se repèrent <b>localement</b>. Un CNN promène sur l'image une petite loupe, appelée <b>filtre</b>, qui réagit à un motif précis : un bord vertical, un contour, une zone floue. La même loupe sert sur toute l'image, ce qui est très économe. C'est ce passage de loupe qu'on appelle la <b>convolution</b>.</p>
+    <p class="lvl-a">Pour reconnaître une forme sur une image, inutile de regarder tous les pixels à la fois : un contour, une texture, un coin se repèrent <b>localement</b>. Un CNN fait glisser sur l'image une petite loupe de 3 × 3 pixels, appelée <b>filtre</b> (ou noyau). À chaque position, il multiplie les pixels par les 9 poids du filtre et additionne : c'est la <b>convolution</b>. Le même filtre est réutilisé sur toute l'image, ce qui économise énormément de paramètres.</p>
+  </div>
+
+  <section class="demo" id="cnn-demo">
+    <div class="demo-head">
+      <h3>Démo : faites passer un filtre sur une image</h3>
+      <span class="tag interactive">Interactif</span>
+    </div>
+    <p class="hint lvl-e" style="min-height:0;margin-top:-.4rem"><b>Dessinez</b> dans l'image de gauche (ou choisissez un exemple), puis choisissez un filtre : l'image de droite montre ce qu'il fait ressortir.</p>
+    <p class="hint lvl-a" style="min-height:0;margin-top:-.4rem"><b>Dessinez</b> dans l'image de gauche, choisissez un filtre, puis <b>survolez</b> une image pour voir le calcul à cet endroit.</p>
+    <div class="cnn-grid">
+      <div>
+        <div class="cnn-label">Image d'entrée</div>
+        <canvas class="plot" id="cnnin" width="320" height="320" aria-label="Image d'entrée, sur laquelle on peut dessiner"></canvas>
+        <div class="btn-row" style="margin-top:.6rem">
+          <button class="btn ghost" type="button" id="cnnshapes">Formes</button>
+          <button class="btn ghost" type="button" id="cnnscan">Pseudo-radio</button>
+          <button class="btn ghost" type="button" id="cnnclear">Effacer</button>
+        </div>
+      </div>
+      <div class="cnn-mid">
+        <div class="cnn-label">Filtre 3 × 3</div>
+        <div class="seg seg-wrap" id="cnnkernel">
+          <button type="button" data-k="vert" aria-pressed="true">Bords verticaux</button>
+          <button type="button" data-k="horiz">Bords horizontaux</button>
+          <button type="button" data-k="edges">Tous les contours</button>
+          <button type="button" data-k="blur">Flou</button>
+          <button type="button" data-k="sharp">Netteté</button>
+        </div>
+        <div class="kernel" id="kernelview" aria-label="Poids du filtre"></div>
+        <div class="cnn-calc lvl-a" id="cnncalc" aria-live="polite"></div>
+      </div>
+      <div>
+        <div class="cnn-label">Carte produite par le filtre</div>
+        <canvas class="plot" id="cnnout" width="320" height="320" aria-label="Résultat de la convolution"></canvas>
+        <p class="hint" id="cnnhint" style="margin-top:.6rem"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="prose">
+    <h3>De la convolution à la reconnaissance</h3>
+    <p class="lvl-e">Dans un vrai CNN, <b>personne ne choisit les filtres</b> : le réseau les apprend seul, à partir d'exemples. Et il retrouve de lui-même des détecteurs de contours comme ceux de la démo. Les étages suivants assemblent ces contours en formes (coins, courbes, textures), puis en éléments de plus en plus parlants (une côte, un nodule, une lésion). Comme un œil qui passerait des traits aux objets.</p>
+    <p class="lvl-a">Dans un vrai CNN, <b>personne ne choisit les filtres</b> : ce sont des poids comme les autres, appris par descente de gradient. Et on constate que les premières couches apprennent d'elles-mêmes des détecteurs de contours très proches de ceux de la démo. Les couches suivantes combinent ces contours en motifs (coins, textures, courbes), puis en éléments de plus en plus abstraits (une côte, un nodule, une lésion). Entre les couches, une opération de <b>regroupement</b> (<i>pooling</i>) réduit la taille de l'image pour que les filtres suivants « voient » une zone de plus en plus large.</p>
+    <div class="callout">
+      <strong>Où les trouve-t-on ?</strong>
+      Partout où il y a des images : contrôle qualité sur les chaînes de production, lecture des adresses par les services postaux, reconnaissance des panneaux par les voitures, analyse d'images satellite pour l'agriculture ou le suivi des forêts, déverrouillage d'un téléphone par le visage. En santé, ils sont à la base de la plupart des outils d'analyse d'images médicales : détection de nodules pulmonaires, rétinopathie diabétique (l'IDx-DR du module 01), dermatologie, anatomopathologie numérique, mammographie.
+    </div>
+    <p>En analyse d'images, on distingue trois tâches : <b>classer</b> une image entière (« pièce conforme ou non », « rétinopathie ou non »), <b>détecter</b> et localiser des objets (encadrer un piéton, un nodule), et <b>segmenter</b>, c'est-à-dire délimiter précisément un contour, pixel par pixel : les parcelles d'une image satellite, ou un organe à protéger avant une radiothérapie. Pour la segmentation, l'architecture de référence s'appelle <b>U-Net</b> (2015) : <span class="lvl-e">elle résume d'abord l'image en descendant les étages, puis remonte vers une image de même taille où chaque pixel reçoit son étiquette.</span><span class="lvl-a">une branche descendante résume l'image comme un CNN classique, une branche montante reconstruit une carte de même taille, et des liens directs entre les deux branches conservent les détails fins.</span></p>
+    <p class="lvl-a">Autre avancée décisive de 2015 : les <b>connexions résiduelles</b> (ResNet). Chaque bloc ajoute sa contribution à son entrée au lieu de la remplacer, ce qui laisse l'erreur remonter sans s'évanouir pendant la rétropropagation (module 04). On entraîne ainsi des réseaux de plus de cent couches, et ces raccourcis se retrouvent aujourd'hui dans presque toutes les architectures, Transformers compris.</p>
+  </div>
+
+  <!-- ============ RNN ============ -->
+  <div class="prose">
+    <h2>2. Les réseaux récurrents (RNN) : se souvenir</h2>
+    <p class="lvl-e">Un électrocardiogramme, une courbe de constantes vitales ou une phrase se lisent <b>dans l'ordre</b> : le sens d'un élément dépend de ce qui précède. Un réseau récurrent lit la séquence élément par élément, comme on lit une phrase, et garde une <b>mémoire</b> de ce qu'il a déjà lu, qu'il met à jour à chaque pas.</p>
+    <p class="lvl-a">Un électrocardiogramme, une courbe de constantes vitales ou une phrase se lisent <b>dans l'ordre</b>, et le sens d'un élément dépend de ce qui précède. Un réseau récurrent lit la séquence élément par élément et entretient une <b>mémoire</b> (un « état caché ») qu'il met à jour à chaque pas et qu'il transmet au pas suivant.</p>
+    <svg viewBox="0 0 700 170" role="img" aria-label="Schéma d'un réseau récurrent déroulé dans le temps : à chaque pas, le même bloc lit un élément et transmet sa mémoire au pas suivant" style="width:100%;height:auto;margin:.5rem 0 1rem">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#17233b"/></marker></defs>
+      <g font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">
+        <g><rect x="40" y="55" width="100" height="56" rx="10" fill="#17233b"/><text x="90" y="88" fill="#fff" font-weight="600">mémoire</text>
+           <text x="90" y="160" fill="#4a5670">« Le »</text><line x1="90" y1="140" x2="90" y2="114" stroke="#17233b" stroke-width="2" marker-end="url(#ar)"/></g>
+        <g><rect x="210" y="55" width="100" height="56" rx="10" fill="#17233b"/><text x="260" y="88" fill="#fff" font-weight="600">mémoire</text>
+           <text x="260" y="160" fill="#4a5670">« patient »</text><line x1="260" y1="140" x2="260" y2="114" stroke="#17233b" stroke-width="2" marker-end="url(#ar)"/></g>
+        <g><rect x="380" y="55" width="100" height="56" rx="10" fill="#17233b"/><text x="430" y="88" fill="#fff" font-weight="600">mémoire</text>
+           <text x="430" y="160" fill="#4a5670">« tousse »</text><line x1="430" y1="140" x2="430" y2="114" stroke="#17233b" stroke-width="2" marker-end="url(#ar)"/></g>
+        <g><rect x="550" y="55" width="100" height="56" rx="10" fill="#0f7c78"/><text x="600" y="88" fill="#fff" font-weight="600">mémoire</text>
+           <text x="600" y="160" fill="#4a5670">« depuis »</text><line x1="600" y1="140" x2="600" y2="114" stroke="#17233b" stroke-width="2" marker-end="url(#ar)"/>
+           <line x1="600" y1="52" x2="600" y2="24" stroke="#0f7c78" stroke-width="2" marker-end="url(#ar)"/><text x="600" y="16" fill="#0f7c78" font-weight="600">sortie</text></g>
+        <line x1="140" y1="83" x2="206" y2="83" stroke="#d9663f" stroke-width="3" marker-end="url(#ar)"/>
+        <line x1="310" y1="83" x2="376" y2="83" stroke="#d9663f" stroke-width="3" marker-end="url(#ar)"/>
+        <line x1="480" y1="83" x2="546" y2="83" stroke="#d9663f" stroke-width="3" marker-end="url(#ar)"/>
+      </g>
+    </svg>
+    <p class="lvl-e">Deux défauts ont limité ces réseaux. Leur mémoire <b>s'efface</b> : en fin de phrase, le début est oublié (des versions améliorées, les LSTM, ont en partie corrigé ce problème). Et ils lisent <b>forcément dans l'ordre</b>, un élément après l'autre : impossible de répartir le travail sur des milliers de calculateurs en parallèle. C'est ce second défaut que les Transformers ont levé.</p>
+    <p class="lvl-a">Deux défauts ont limité les RNN. D'abord, la mémoire <b>s'efface</b> au fil des pas : en fin de phrase, le début est oublié. Les <b>LSTM</b> (1997) ont en partie résolu ce problème en ajoutant des « portes » qui décident quoi retenir et quoi oublier. Ensuite, la lecture est <b>forcément séquentielle</b> : impossible de traiter le mot 100 avant le mot 99, donc impossible de profiter pleinement des GPU. C'est ce second défaut qu'ont levé les Transformers.</p>
+    <p><i>Usages</i> : prévision de la consommation électrique ou des ventes, détection de pannes à partir des vibrations d'une machine, et longtemps la reconnaissance vocale et la traduction automatique. En santé : analyse de signaux (ECG, EEG), prédiction à partir de séries de mesures en réanimation.</p>
+
+    <h3 class="lvl-a">Une variante frugale : le <i>reservoir computing</i></h3>
+    <p class="lvl-a">Entraîner un réseau récurrent est difficile et coûteux. Au début des années 2000, deux équipes (Herbert Jaeger avec les <i>echo state networks</i>, Wolfgang Maass avec les <i>liquid state machines</i>) proposent une idée radicale : <b>ne pas entraîner le réseau récurrent du tout</b>. On crée un « réservoir » de neurones reliés au hasard, que l'on ne touche plus. Le signal le traverse et y laisse des échos, un peu comme une pierre jetée dans l'eau. Chaque neurone réagit différemment à l'histoire récente du signal. Il suffit alors d'apprendre une simple <b>couche de sortie</b>, qui lit l'état du réservoir : c'est une régression linéaire, calculée en une fraction de seconde.</p>
+  </div>
+
+  <section class="demo lvl-a" id="rc-demo">
+    <div class="demo-head">
+      <h3>Démo : un réservoir aléatoire prédit une courbe de pression</h3>
+      <span class="tag interactive">Interactif</span>
+    </div>
+    <p class="hint" style="min-height:0;margin-top:-.4rem">Une courbe de pression artérielle <b>fictive</b> traverse le réservoir. La couche de sortie apprend sur les 36 premières secondes à prédire la valeur future ; on la teste ensuite sur la suite du signal, qu'elle n'a jamais vue.</p>
+    <div class="demo-grid">
+      <div>
+        <canvas id="rcplot" width="560" height="330" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:var(--paper)" aria-label="Activité de quelques neurones du réservoir, et comparaison entre le signal réel et la prédiction"></canvas>
+        <div class="legend" style="margin-top:.6rem">
+          <span><i style="background:var(--viz-ink)"></i>Signal réel</span>
+          <span><i style="background:var(--viz-pos)"></i>Prédiction</span>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="ctrl"><label for="rcn">Neurones dans le réservoir <output id="rcnv"></output></label><input type="range" id="rcn" min="10" max="200" step="10" value="100"></div>
+        <div class="ctrl"><label for="rch">Prédire à l'avance de <output id="rchv"></output></label><input type="range" id="rch" min="1" max="15" step="1" value="10"></div>
+        <div class="btn-row"><button class="btn ghost" type="button" id="rcnew">↻ Tirer un autre réservoir au hasard</button></div>
+        <div class="stats" style="grid-template-columns:1fr">
+          <div class="stat"><b id="rcr2">-</b><span>de la variation du signal correctement prédite (période de test)</span></div>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="rcfixed">-</b><span>poids tirés au hasard, jamais entraînés</span></div>
+          <div class="stat"><b id="rctrained">-</b><span>poids appris (la sortie seulement)</span></div>
+        </div>
+        <p class="hint" id="rchint" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="prose lvl-a">
+    <p>Le reservoir computing est moins puissant que les grands réseaux entraînés de bout en bout, mais il apprend <b>vite</b>, avec <b>peu de données</b> et <b>peu d'énergie</b>. Il intéresse donc les dispositifs embarqués (capteurs industriels, objets connectés, appareils de santé portables) et les ordinateurs d'un nouveau genre : le « réservoir » peut être un circuit électronique, un dispositif optique, voire un matériau physique, du moment qu'il réagit de façon riche au signal.</p>
+    <details class="deeper">
+      <summary>Pour aller plus loin : pourquoi un réseau aléatoire peut-il servir à quelque chose ?</summary>
+      <p>L'état du réservoir est une transformation non linéaire de toute l'histoire récente de l'entrée. Avec assez de neurones variés, cette transformation contient « par hasard » les ingrédients nécessaires, et une combinaison linéaire bien choisie suffit pour en extraire la prédiction. Une condition : le réservoir doit oublier progressivement le passé lointain (propriété d'« écho »), ce que l'on obtient en réglant l'intensité des connexions internes (leur <i>rayon spectral</i>, souvent réglé autour de 1 ; ici 1,1, ce qui reste stable grâce au taux de fuite qui amortit la dynamique et à la saturation des neurones). Trop faible, le réservoir oublie tout de suite ; trop fort, il devient chaotique.</p>
+      <p>Dans la démo, augmenter la taille du réservoir améliore la prédiction, et viser plus loin la dégrade : la mémoire d'un réservoir est limitée. Tirer un autre réservoir au hasard change un peu le résultat, mais pas l'ordre de grandeur.</p>
+    </details>
+  </div>
+
+  <!-- ============ GNN ============ -->
+  <div class="prose">
+    <h2>3. Les réseaux de graphes (GNN) : relier</h2>
+    <p class="lvl-e">Beaucoup de données ne sont ni des images ni des séquences, mais des <b>réseaux d'éléments reliés</b>, qu'on appelle des <b>graphes</b> : les atomes d'une molécule, les personnes d'un réseau social, les gares d'un réseau ferré, les établissements entre lesquels circulent les patients. Chaque élément peut avoir un voisin ou cinquante.</p>
+    <p class="lvl-e">Un réseau de graphes fonctionne par <b>échange de messages</b> : à chaque étape, chaque élément récupère l'information de ses voisins directs. Après une étape, il connaît ses voisins ; après deux, les voisins de ses voisins, et ainsi de suite, comme une information qui se propage de proche en proche.</p>
+    <p class="lvl-a">Beaucoup de données ne sont ni des grilles ni des séquences, mais des <b>graphes</b> : des éléments (les <i>nœuds</i>) reliés par des liens (les <i>arêtes</i>). Une molécule est un graphe d'atomes. Un réseau social, les virements entre comptes bancaires, un réseau électrique, les parcours de patients entre établissements sont aussi des graphes. Leur forme est irrégulière : un nœud peut avoir un voisin ou cinquante.</p>
+    <p class="lvl-a">Un GNN fonctionne par <b>échange de messages</b> : à chaque couche, chaque nœud collecte l'information de ses voisins directs et met à jour son propre état. Après une couche, un nœud connaît ses voisins ; après deux couches, les voisins de ses voisins ; et ainsi de suite.</p>
+  </div>
+
+  <section class="demo" id="gnn-demo">
+    <div class="demo-head">
+      <h3>Démo : l'information circule dans un réseau de soins</h3>
+      <span class="tag interactive">Interactif</span>
+    </div>
+    <p class="hint" style="min-height:0;margin-top:-.4rem">Un territoire fictif : les liens représentent les transferts habituels de patients. <b>Cliquez sur un établissement</b> pour y placer un signal (par exemple un foyer infectieux), puis faites passer les couches du GNN une à une.</p>
+    <div class="demo-grid">
+      <div>
+        <svg id="gnnsvg" viewBox="0 0 560 440" class="gnn-svg" role="img" aria-label="Graphe des établissements fictifs et propagation du signal"></svg>
+      </div>
+      <div class="controls">
+        <div class="stats">
+          <div class="stat"><b id="gnnlayers">0</b><span>couches de GNN appliquées</span></div>
+          <div class="stat"><b id="gnnreach">1</b><span>établissements atteints par le signal</span></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" type="button" id="gnnstep">+ 1 couche</button>
+          <button class="btn ghost" type="button" id="gnnreset">↺ Réinitialiser</button>
+        </div>
+        <p class="hint" id="gnnhint" aria-live="polite"></p>
+        <details class="deeper" style="margin:0">
+          <summary>La règle utilisée ici</summary>
+          <p>À chaque couche, chaque établissement prend comme nouvelle valeur la moitié de la sienne plus la moitié de la moyenne de ses voisins. Dans un vrai GNN, ce mélange est pondéré par des <b>poids appris</b>, et chaque nœud transporte non pas une valeur mais un vecteur de caractéristiques (taille, activité, spécialités).</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="prose">
+    <div class="callout">
+      <strong>Où les trouve-t-on ?</strong>
+      Détection de réseaux de fraude parmi les virements bancaires, recommandation de produits ou de contenus, prévision du trafic routier, optimisation d'un réseau électrique. En santé et en chimie : prédiction des propriétés de molécules candidates et découverte de médicaments, détection d'interactions médicamenteuses, analyse de parcours de soins ou de la circulation de bactéries résistantes entre établissements. AlphaFold (module 01) s'appuie lui aussi sur un raisonnement de type graphe entre les acides aminés d'une protéine.
+    </div>
+  </div>
+
+  <!-- ============ TRANSFORMERS ============ -->
+  <div class="prose">
+    <h2>4. Les Transformers : faire attention</h2>
+    <p>En 2017, les Transformers ont posé une question simple : et si, au lieu de lire dans l'ordre, chaque mot pouvait <b>regarder directement tous les autres</b> et décider lesquels comptent pour lui ? C'est le mécanisme d'<b>attention</b>. Pour comprendre « il » dans une phrase, le modèle cherche à quel nom il renvoie, que ce nom soit juste avant ou trente mots plus tôt.</p>
+    <p class="lvl-e">Deux avantages décisifs : à l'intérieur du texte qu'il peut lire, rien ne s'efface avec la distance, et tous les mots sont traités <b>en même temps</b>, ce qui permet de répartir le calcul sur les cartes graphiques (GPU). C'est ce qui a permis d'entraîner des modèles gigantesques sur des quantités énormes de texte.</p>
+    <p class="lvl-a">Deux avantages décisifs : à l'intérieur de la fenêtre de contexte, rien ne s'efface avec la distance, et tous les mots sont traités <b>en même temps</b>, ce qui exploite à fond les GPU. C'est ce qui a permis d'entraîner des modèles gigantesques sur des quantités énormes de texte.</p>
+    <p class="lvl-a">Revers de ce traitement simultané : l'attention seule ignore l'ordre des mots (« le chien mord l'homme » et « l'homme mord le chien » lui paraîtraient identiques). On ajoute donc à chaque mot une information sur sa position dans la phrase, l'<b>encodage de position</b>.</p>
+  </div>
+
+  <section class="demo" id="att-demo">
+    <div class="demo-head">
+      <h3>Démo : à quoi chaque mot fait-il attention ?</h3>
+      <span class="tag interactive">Interactif</span>
+    </div>
+    <p class="hint" style="min-height:0;margin-top:-.4rem"><b>Cliquez sur un mot</b> : l'intensité de couleur des autres mots indique l'attention qu'il leur porte. Poids <b>illustratifs</b>, choisis à la main pour l'exemple.</p>
+    <div class="seg seg-wrap" id="attsent" style="margin-bottom:1rem">
+      <button type="button" data-s="0" aria-pressed="true">Le pronom « il »</button>
+      <button type="button" data-s="1">« Elle » : la radio ou l'opacité ?</button>
+      <button type="button" data-s="2">Deux pronoms</button>
+    </div>
+    <div class="tokens" id="atttokens"></div>
+    <p class="hint" id="atthint" aria-live="polite" style="margin-top:1rem"></p>
+  </section>
+
+  <div class="prose">
+    <p class="lvl-e">Dans un vrai Transformer, ces liens ne sont pas choisis à la main : le modèle apprend seul à quoi faire attention, et il le fait de plusieurs façons à la fois (certaines semblent suivre les pronoms, d'autres la grammaire, mais leurs rôles sont rarement aussi nets). Le <a href="06-llm.html">module 06</a> montre comment cette architecture devient un grand modèle de langage. Elle ne se limite pas au texte : on l'applique aussi aux images, au son, à l'ADN ou aux dossiers patients.</p>
+    <p class="lvl-a">Un vrai Transformer ne calcule pas une seule attention mais des dizaines en parallèle (les « têtes »). Certaines semblent se spécialiser (suivre les pronoms, la syntaxe), mais la plupart jouent des rôles diffus, difficiles à interpréter. Il empile ensuite des dizaines de couches. Les poids d'attention ne sont pas écrits à la main : ils <b>découlent de paramètres appris</b> par descente de gradient. Le <a href="06-llm.html">module 06</a> montre comment cette architecture devient un grand modèle de langage.</p>
+    <p class="lvl-a">Les Transformers ne se limitent pas au texte : découpée en petits carrés, une image devient une séquence de « mots visuels » (<i>Vision Transformers</i>), et l'on applique le même principe au son, aux séquences d'ADN ou aux dossiers patients.</p>
+
+    <details class="deeper">
+      <summary>Pour aller plus loin : comment l'attention est calculée</summary>
+      <p>Chaque mot est représenté par un vecteur (son <i>embedding</i>, voir module 06). Le modèle en tire trois vecteurs par multiplication avec des matrices apprises : une <b>requête</b> Q (« ce que je cherche »), une <b>clé</b> K (« ce que je propose ») et une <b>valeur</b> V (« ce que je transmets »). L'attention du mot i pour le mot j est le produit scalaire de la requête de i et de la clé de j, normalisé pour que les poids fassent 100 % :</p>
+      <p class="formula">Attention(Q, K, V) = softmax(Q·Kᵀ / √d) · V</p>
+      <p>La nouvelle représentation de chaque mot est la moyenne des valeurs de tous les mots (lui compris), pondérée par ces poids d'attention. Dans un modèle qui génère du texte, un mot ne peut regarder que ceux qui le précèdent (attention « causale »). Le coût de ce calcul croît avec le carré de la longueur du texte, d'où la notion de « fenêtre de contexte » maximale des LLM.</p>
+    </details>
+
+  </div>
+
+  <section class="demo lvl-a" id="attcalc-demo">
+    <div class="demo-head">
+      <h3>Démo : le calcul de l'attention, pas à pas</h3>
+      <span class="tag interactive">Interactif</span>
+    </div>
+    <p class="hint" style="min-height:0;margin-top:-.4rem">Une phrase de cinq mots, avec des vecteurs de dimension 4 <b>choisis à la main</b> pour l'exemple (dans un vrai modèle, ils sont calculés à partir de paramètres appris, et en dimension bien plus grande). Choisissez le mot qui « pose la question ».</p>
+    <div class="seg seg-wrap" id="acword" style="margin-bottom:1rem"></div>
+    <div class="table-wrap">
+      <table class="recap ac-table">
+        <thead><tr><th>Mot j</th><th>Clé K<sub>j</sub></th><th>Q·K<sub>j</sub></th><th>÷ √d</th><th>Poids d'attention (softmax)</th></tr></thead>
+        <tbody id="acbody"></tbody>
+      </table>
+    </div>
+    <div class="btn-row" style="margin-top:.8rem;align-items:center">
+      <label class="ac-toggle"><input type="checkbox" id="acscale" checked> <span>Diviser les scores par √d (ici √4 = 2)</span></label>
+    </div>
+    <p class="hint" id="achint" aria-live="polite"></p>
+  </section>
+
+  <div class="prose lvl-a">
+    <h2>5. Les réseaux qui s'organisent seuls : SOM et GNG</h2>
+    <p>Les CNN, RNN, GNN et Transformers apprennent par descente de gradient, en corrigeant une erreur par rapport à une réponse attendue (le reservoir computing, lui, se contente d'une régression sur sa sortie). Il existe une autre famille, plus ancienne, qui apprend <b>sans réponse attendue et sans étiquette</b> : on lui présente des exemples, et ses neurones se répartissent d'eux-mêmes sur les données. C'est l'<b>apprentissage compétitif</b> : à chaque exemple, les neurones « se disputent » l'exemple, le plus proche gagne et se rapproche de lui.</p>
+    <ul>
+      <li>La <b>carte auto-organisatrice</b> de Teuvo Kohonen (<i>Self-Organizing Map</i>, SOM, 1982) range ses neurones sur une grille. Le gagnant entraîne avec lui ses voisins sur la grille, si bien que des neurones voisins finissent par représenter des données semblables. On obtient une <b>carte en deux dimensions</b> de données qui en ont beaucoup plus : un outil de visualisation et d'exploration.</li>
+      <li>Le <b>gaz neuronal croissant</b> de Bernd Fritzke (<i>Growing Neural Gas</i>, GNG, 1995) n'a pas de grille : il part de deux neurones, en <b>ajoute</b> là où les données sont mal représentées, crée des liens entre neurones qui gagnent ensemble et supprime ceux qui ne servent plus. Le réseau épouse la forme des données et se fragmente en morceaux, autant de groupes trouvés sans qu'on en fixe le nombre.</li>
+    </ul>
+    <p>Une précision qui revient souvent : ces réseaux <b>apprennent</b> bel et bien, leurs poids changent à chaque exemple. Ce qu'ils n'ont pas, ce sont des étiquettes, ni d'entraînement préalable sur d'autres données.</p>
+  </div>
+
+  <section class="demo lvl-a" id="som-demo">
+    <div class="demo-head">
+      <h3>Démo : un panier de fruits trié sans étiquette</h3>
+      <span class="tag interactive">Interactif</span>
+    </div>
+    <p class="hint" style="min-height:0;margin-top:-.4rem">240 fruits <b>fictifs</b>, décrits par leur diamètre, leur poids et leur couleur. Le réseau ne connaît pas leur nom. Le graphique ne montre que 2 des 3 caractéristiques : pommes et oranges s'y superposent, mais leur couleur les distingue.</p>
+    <div class="demo-grid">
+      <div>
+        <canvas class="plot" id="sominplot" width="440" height="440" aria-label="Fruits selon leur diamètre et leur poids, et position des neurones du réseau"></canvas>
+      </div>
+      <div class="controls">
+        <div class="seg" id="somalgo">
+          <button type="button" data-a="som" aria-pressed="true">Carte de Kohonen (SOM)</button>
+          <button type="button" data-a="gng">Gaz neuronal (GNG)</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn" type="button" id="somplay">▶ Apprendre</button>
+          <button class="btn ghost" type="button" id="somstep">+500 fruits</button>
+          <button class="btn ghost" type="button" id="somreset">↺ Recommencer</button>
+        </div>
+        <button class="btn ghost" type="button" id="somreveal">Révéler les vrais fruits</button>
+        <div class="stats" style="grid-template-columns:1fr 1fr 1fr">
+          <div class="stat"><b id="somseen">0</b><span>fruits présentés</span></div>
+          <div class="stat"><b id="somneurons">-</b><span>neurones</span></div>
+          <div class="stat"><b id="somthird">-</b><span id="somthirdlbl"></span></div>
+        </div>
+        <div id="sommapwrap">
+          <div style="font-size:.85rem;font-weight:600;margin-bottom:.35rem">La carte : 8 × 8 neurones, colorés selon la couleur qu'ils représentent</div>
+          <canvas id="sommap" width="240" height="240" style="width:100%;max-width:240px;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:var(--paper)" aria-label="Carte de Kohonen : chaque case est un neurone, les traits épais marquent les frontières entre groupes"></canvas>
+        </div>
+        <div id="gnglist" class="grplist" hidden></div>
+        <p class="hint" id="somhint" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="prose lvl-a">
+    <p>Comparez avec les k-moyennes du <a href="02-donnees.html">module 02</a> : elles aussi regroupent des données sans étiquette, mais il faut leur dire combien de groupes chercher. La SOM ajoute une carte lisible des ressemblances, le GNG trouve lui-même le nombre de groupes et leur forme, même irrégulière.</p>
+    <p><i>Usages</i> : segmenter une clientèle, visualiser des données à nombreuses variables, surveiller une machine en repérant les mesures qui ne ressemblent à aucun état connu. En santé : explorer une cohorte pour faire émerger des profils de patients, repérer des sous-types d'une maladie à partir de biomarqueurs, visualiser des données d'expression de gènes, détecter des mesures atypiques sur des capteurs. Comme toujours en apprentissage non supervisé, les groupes trouvés sont des <b>hypothèses</b> à interpréter et valider par des experts, pas des diagnostics.</p>
+    <details class="deeper">
+      <summary>Pour aller plus loin : les règles d'apprentissage</summary>
+      <p><b>SOM</b> : pour un exemple x, on trouve le neurone gagnant b (le plus proche). Chaque neurone i se déplace vers x d'une fraction η × h(i, b), où h est une cloche centrée sur b <i>dans la grille</i> (pas dans l'espace des données) :</p>
+      <p class="formula">wᵢ ← wᵢ + η · exp(−d²grille(i, b) / 2σ²) · (x − wᵢ)</p>
+      <p>Le taux η et la largeur σ diminuent au fil de l'apprentissage : la carte se déplie d'abord grossièrement, puis s'ajuste localement. Sur la carte, la distance entre neurones voisins (traits épais de la démo) forme ce qu'on appelle la <i>matrice U</i>, qui révèle les frontières entre groupes.</p>
+      <p><b>GNG</b> : à chaque exemple, le gagnant et le deuxième plus proche sont reliés ; le gagnant se rapproche fortement de l'exemple, ses voisins faiblement ; les liens vieillissent et disparaissent s'ils ne sont pas rafraîchis. Tous les λ exemples (ici 100), un neurone est inséré entre le neurone qui accumule le plus d'erreur et son pire voisin. Dans la démo, le réseau est limité à 40 neurones.</p>
+    </details>
+  </div>
+
+  <div class="prose">
+    <h2>Et aussi : les architectures génératives</h2>
+    <p class="lvl-e">Les architectures précédentes <i>analysent</i> des données. D'autres apprennent à en <b>produire</b> : des images, des sons, des textes. Les générateurs d'images à partir d'une phrase en font partie. En santé, on s'en sert par exemple pour créer des images médicales de synthèse qui aident la recherche sans exposer de vrais patients, à condition de vérifier qu'elles sont fidèles. Certains de ces modèles servent aussi à repérer l'inhabituel : ce qu'ils peinent à reproduire est sans doute anormal.</p>
+    <p class="lvl-a">Les architectures précédentes <i>analysent</i> des données. D'autres apprennent à en <b>produire</b> :</p>
+    <ul class="lvl-a">
+      <li>les <b>autoencodeurs</b> compressent une donnée en un petit résumé puis la reconstruisent. Ils servent notamment à détecter des anomalies : ce qui se reconstruit mal est inhabituel ;</li>
+      <li>les <b>GAN</b> (2014) opposent un faussaire et un expert qui progressent ensemble ;</li>
+      <li>les <b>modèles de diffusion</b> apprennent à retirer progressivement du bruit d'une image. Ce sont eux qui génèrent les images à partir de texte. En santé, ils servent à créer des images médicales synthétiques pour la recherche, avec des précautions sur leur fidélité.</li>
+    </ul>
+
+    <p class="lvl-note lvl-e">Le niveau Approfondi présente aussi d'autres familles : le <i>reservoir computing</i> (un réseau aléatoire qui n'est presque pas entraîné), les réseaux qui s'organisent seuls (cartes de Kohonen, gaz neuronaux), et les pistes de recherche récentes.</p>
+
+    <div class="lvl-a">
+    <h2>Et aussi : des familles moins connues, et des pistes récentes</h2>
+    <p>Le paysage ne se limite pas aux grandes architectures. Quelques familles à connaître, de la plus ancienne à la plus récente :</p>
+    <ul>
+      <li><b>Réseaux de Hopfield et machines de Boltzmann</b> (1982, 1985) <span class="tag">Fondateurs</span> : des <b>mémoires associatives</b>, capables de retrouver un souvenir complet à partir d'un fragment ou d'une version bruitée. Inspirés de la physique, ils ont valu à John Hopfield et Geoffrey Hinton le prix Nobel de physique 2024. Des travaux récents ont même montré une parenté mathématique entre l'attention des Transformers et des versions modernes des réseaux de Hopfield.</li>
+      <li><b>Apprentissage auto-supervisé et modèles de fondation</b> <span class="tag">En usage</span> : plutôt que d'annoter des millions d'exemples, on fait apprendre au modèle une tâche qu'il peut vérifier seul (deviner une partie masquée d'une image, le mot suivant d'un texte). C'est ainsi que sont pré-entraînés les LLM, et de plus en plus de <b>modèles de fondation</b> en imagerie médicale ou en anatomopathologie, ensuite spécialisés avec peu d'exemples annotés. Les plus récents sont <b>multimodaux</b> : un même modèle lit des images, du texte, voire des signaux.</li>
+      <li><b>Mélange d'experts</b> <span class="tag">En usage</span> : un grand modèle découpé en « experts » dont seuls quelques-uns travaillent pour chaque token ; beaucoup de grands LLM récents l'utilisent (module 06).</li>
+      <li><b>Modèles à espace d'états</b> (par exemple Mamba, 2023) <span class="tag">Émergent</span> : un retour de l'idée récurrente, revue pour s'entraîner en parallèle. Leur coût croît seulement en proportion de la longueur de la séquence, là où l'attention croît avec son carré : une piste pour les très longues séquences (génome, enregistrements de plusieurs heures). Certains modèles récents les combinent avec l'attention.</li>
+      <li><b>Réseaux informés par la physique</b> et équations différentielles neuronales <span class="tag">Émergent</span> : le réseau apprend en respectant des lois connues (écoulement sanguin, diffusion d'un médicament dans l'organisme). Il lui faut moins de données, et ses prédictions restent physiquement cohérentes.</li>
+      <li><b>Réseaux à impulsions et puces neuromorphiques</b> <span class="tag">Recherche</span> : des neurones qui communiquent, comme les neurones biologiques, par impulsions brèves, et ne calculent que lorsqu'il se passe quelque chose. Sur des puces dédiées, ils consomment très peu : une piste pour les implants et les capteurs portés. Le reservoir computing y trouve aussi un terrain naturel.</li>
+      <li><b>Réseaux de Kolmogorov-Arnold</b> (KAN, 2024) <span class="tag">Recherche</span> : au lieu de fonctions d'activation fixes dans les neurones, ils apprennent une fonction sur chaque connexion. Promesse : des modèles plus compacts et plus lisibles ; leur intérêt pratique fait encore débat.</li>
+    </ul>
+    </div>
+
+    <h2>Le récapitulatif</h2>
+    <div class="table-wrap">
+      <table class="recap">
+        <thead><tr><th>Forme des données</th><th>Architecture</th><th>Idée clé</th><th>Exemples d'usage</th></tr></thead>
+        <tbody>
+          <tr><td>Tableau de quelques variables</td><td>Réseau dense (module 04)</td><td>Chaque neurone voit tout</td><td>Score de risque, prévision d'une consommation</td></tr>
+          <tr><td>Image (grille)</td><td>CNN, U-Net pour segmenter</td><td>Filtres locaux réutilisés partout</td><td>Contrôle qualité, images satellite, radiologie, contourage en radiothérapie</td></tr>
+          <tr><td>Séquence</td><td>RNN / LSTM</td><td>Mémoire transmise pas à pas</td><td>Prévision de ventes, vibrations de machines, ECG</td></tr>
+          <tr><td>Graphe</td><td>GNN</td><td>Échange de messages entre voisins</td><td>Fraude bancaire, trafic, molécules, parcours de soins</td></tr>
+          <tr><td>Texte, et presque tout</td><td>Transformer</td><td>Attention de chaque élément à tous les autres</td><td>LLM, traduction, comptes rendus, imagerie récente</td></tr>
+          <tr class="lvl-a"><td>Signal, avec peu de données ou de calcul</td><td>Reservoir computing</td><td>Réservoir aléatoire figé, seule la sortie est apprise</td><td>Capteurs, dispositifs embarqués</td></tr>
+          <tr class="lvl-a"><td>Données sans étiquette</td><td>SOM, GNG</td><td>Neurones en compétition qui se répartissent sur les données</td><td>Segments de clientèle, profils de patients</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <section class="quiz prose" data-module="m5">
+    <h2>Quiz : vérifiez vos acquis</h2>
+
+    <div class="q" data-answer="1">
+      <p>1. Quel est le principe d'une couche de convolution ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Relier chaque pixel à tous les neurones de la couche suivante</button>
+        <button class="opt" type="button">Faire glisser un petit filtre sur toute l'image pour repérer des motifs locaux</button>
+        <button class="opt" type="button">Lire l'image ligne par ligne en gardant une mémoire</button>
+      </div>
+      <div class="explain">Le même petit filtre est appliqué à chaque position : il détecte un motif local (un contour, une texture) où qu'il se trouve dans l'image.</div>
+    </div>
+
+    <div class="q" data-answer="2">
+      <p>2. Dans un vrai CNN, qui choisit les valeurs des filtres ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Des experts en traitement d'images</button>
+        <button class="opt" type="button">Des radiologues</button>
+        <button class="opt" type="button">Personne : ce sont des poids appris par descente de gradient</button>
+      </div>
+      <div class="explain">Les filtres sont des paramètres comme les autres. Les premières couches finissent d'ailleurs par apprendre des détecteurs de contours.</div>
+    </div>
+
+    <div class="q" data-answer="0">
+      <p>3. Après 3 couches d'un GNN, de quels nœuds un établissement a-t-il reçu de l'information ?</p>
+      <div class="opts">
+        <button class="opt" type="button">De ceux situés à 3 liaisons ou moins</button>
+        <button class="opt" type="button">De tous les nœuds du graphe</button>
+        <button class="opt" type="button">Seulement de ses voisins directs</button>
+      </div>
+      <div class="explain">Chaque couche étend la portée d'une liaison. C'est l'équivalent, sur un graphe, du champ de vision qui s'élargit couche après couche dans un CNN.</div>
+    </div>
+
+    <div class="q" data-answer="1">
+      <p>4. Quel avantage décisif les Transformers ont-ils sur les réseaux récurrents ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Ils n'ont pas besoin de données d'entraînement</button>
+        <button class="opt" type="button">Chaque mot accède directement à tous les autres, sans oubli lié à la distance, et tous sont traités en parallèle</button>
+        <button class="opt" type="button">Ils ont moins de paramètres</button>
+      </div>
+      <div class="explain">L'attention supprime l'effacement progressif de la mémoire et permet un calcul massivement parallèle sur GPU.</div>
+    </div>
+
+    <div class="q" data-answer="2">
+      <p>5. Pour prédire une propriété d'une molécule candidate, quelle architecture est la plus naturelle ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Un CNN</button>
+        <button class="opt" type="button">Un RNN</button>
+        <button class="opt" type="button">Un GNN</button>
+      </div>
+      <div class="explain">Une molécule est un graphe d'atomes reliés par des liaisons chimiques : c'est le terrain naturel des réseaux de graphes.</div>
+    </div>
+
+    <div class="q lvl-a" data-answer="1">
+      <p>6. Dans une carte de Kohonen, que se passe-t-il quand on présente un exemple ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Tous les poids sont corrigés par rétropropagation d'une erreur</button>
+        <button class="opt" type="button">Le neurone le plus proche et ses voisins sur la grille se rapprochent de l'exemple</button>
+        <button class="opt" type="button">Rien : la carte n'apprend pas, elle se contente de mesurer des distances</button>
+      </div>
+      <div class="explain">C'est un apprentissage compétitif, sans étiquette : les poids changent bien à chaque exemple. Entraîner les voisins avec le gagnant est ce qui rend la carte « ordonnée ».</div>
+    </div>
+
+    <div class="q lvl-a" data-answer="0">
+      <p>7. Quel avantage le gaz neuronal croissant (GNG) a-t-il sur les k-moyennes ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Il n'a pas besoin qu'on lui donne le nombre de groupes à chercher</button>
+        <button class="opt" type="button">Il connaît le nom des groupes</button>
+        <button class="opt" type="button">Il n'a pas besoin de données</button>
+      </div>
+      <div class="explain">Le GNG ajoute des neurones là où c'est utile et supprime les liens inutiles : les morceaux qui restent connectés forment les groupes, en nombre et en forme libres.</div>
+    </div>
+
+    <div class="q lvl-a" data-answer="2">
+      <p>8. Dans le reservoir computing, quels poids sont appris ?</p>
+      <div class="opts">
+        <button class="opt" type="button">Tous, par descente de gradient</button>
+        <button class="opt" type="button">Seulement ceux du réservoir</button>
+        <button class="opt" type="button">Seulement ceux de la couche de sortie ; le réservoir reste aléatoire</button>
+      </div>
+      <div class="explain">Le réservoir est tiré au hasard puis figé. Seule la sortie est apprise, par une simple régression : c'est ce qui le rend rapide et sobre.</div>
+    </div>
+
+    <p class="quiz-result" aria-live="polite"></p>
+  </section>
+
+  <nav class="pager prose">
+    <a href="04-reseaux.html">◀ 04-reseaux<small>Réseaux et descente de gradient</small></a>
+    <a href="06-llm.html">06-llm ▶<small>Les grands modèles de langage</small></a>
+  </nav>
+</main>
+
+<footer class="site"><div class="wrap">homelci/comprendre-l-ia<br>Données entièrement fictives.<br>conçu et hébergé par <a href="https://cv.homelci.fr" target="_blank" rel="noopener" title="Olivier Leuci : CV (s'ouvre dans un nouvel onglet)">olivier.leuci</a></div></footer>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/assistant.js"></script>
+<script src="../assets/js/architectures.js"></script>
+<script src="../assets/js/som-rc.js"></script>
+<script src="../assets/js/attention-calc.js"></script>
+</body>
+</html>

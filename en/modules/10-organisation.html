@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10. Deploying AI in the organisation | Understanding AI</title>
+<meta name="description" content="Deploying AI in an organisation: starting from real uses, governance, buying solutions, cybersecurity, the human dimension and the life of the tool after deployment.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Understanding AI">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="10. Deploying AI in the organisation | Understanding AI">
+<meta property="og:description" content="Deploying AI in an organisation: starting from real uses, governance, buying solutions, cybersecurity, the human dimension and the life of the tool after deployment.">
+<meta property="og:url" content="https://ai-course.homelci.fr/en/modules/10-organisation.html">
+<meta property="og:image" content="https://ai-course.homelci.fr/assets/img/og-en-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Understanding AI: ten modules to see how AI really works, by doing rather than reading.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="fr" href="https://ai-course.homelci.fr/modules/10-organisation.html">
+<link rel="alternate" hreflang="en" href="https://ai-course.homelci.fr/en/modules/10-organisation.html">
+<link rel="alternate" hreflang="x-default" href="https://ai-course.homelci.fr/modules/10-organisation.html">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/level.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <div class="brandbox"><a class="brand-mark" href="https://cv.homelci.fr" target="_blank" rel="noopener" aria-label="Olivier Leuci: CV (opens in a new tab)" title="Olivier Leuci: CV (opens in a new tab)">OL<span>_</span></a><a class="brand" href="../" aria-label="Understanding AI, course home"><span class="name">understanding-ai</span><span class="home" aria-hidden="true">~</span></a></div>
+    <div class="crumb"><a href="../#parcours">/ modules</a> / <b>10-organisation</b></div>
+    <div class="tools"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow"><span class="ps">$</span> module 10 / <span class="lvl-e">25</span><span class="lvl-a">30</span> minutes</div>
+    <h1>Deploying AI in the organisation<span class="cur few" aria-hidden="true">_</span></h1>
+    <div class="cli" role="img" aria-label="Command: git push origin production. Output: pending: 2 approvals required, business owner and DPO."><div aria-hidden="true"><span class="ps">$</span> <span class="cmd" style="--n:26">git push origin production</span></div><div class="out" aria-hidden="true"><span class="o">pending</span>: 2 approvals required (business, DPO)</div></div>
+    <p class="lede">Module 08 set out the principles and the legal framework, module 09 the technical choices. This last module is about putting them into practice in a company, a public body or a healthcare organisation: who decides, how to buy, what new security risks arise, how to involve the teams, and how to monitor a tool over time.</p>
+  </section>
+
+  <div class="prose">
+    <h2>1. AI is already here: start from real usage</h2>
+    <p>In most organisations, AI does not arrive through a big project: it is already being used, individually, with consumer tools installed on a phone or opened in a browser. This is known as <b>“shadow AI”</b>, by analogy with shadow IT. This usage often stems from good intentions (saving time), but it takes data out of the organisation with no contract, no compliant hosting and no record.</p>
+    <p>Banning it is not enough: if no approved solution exists, the usage carries on, simply less visibly. The effective approach combines three things:</p>
+    <ul>
+      <li><b>offering an alternative</b> that is approved and hosted in a trusted environment, for everyday uses (drafting, summarising, translating non-sensitive documents);</li>
+      <li><b>setting clear rules</b>, short and known to everyone;</li>
+      <li><b>training people</b>, which the AI Act has in fact required since February 2025 (Article 4 on AI literacy).</li>
+    </ul>
+
+    <h2>2. Governance: who decides, who is accountable</h2>
+    <p>An organisation that uses AI seriously puts a few simple things in place:</p>
+    <ul>
+      <li><b>An acceptable use policy</b>, enforceable and short: approved tools, prohibited data, an obligation to review, incident reporting. It fits in with the existing IT policy and security policy.</li>
+      <li><b>An AI committee or AI lead</b>, multidisciplinary: management, digital, security (CISO), the data protection officer, a lawyer, quality and risk management, and above all <b>business users</b> (in a hospital, doctors and nurses). It reviews projects, settles difficult cases and keeps the doctrine up to date.</li>
+      <li><b>An inventory of AI uses and tools</b>: who uses what, for what purpose, with what data, and <span class="lvl-e">at what level of risk.</span><span class="lvl-a">in which AI Act risk category. It complements the GDPR record of processing activities.</span></li>
+      <li><b>A classification of uses</b> into three levels that everyone understands: freely allowed, allowed within an approved framework, prohibited (see the exercise in module 08).</li>
+      <li><b>Written responsibilities</b>: for each tool, a business owner, a technical owner, and someone who knows whom to alert if there is a problem.</li>
+    </ul>
+    <div class="callout">
+      <strong>Accountability cannot be delegated to the tool</strong>
+      When an AI tool gets it wrong, responsibility is shared between the provider (who must deliver a compliant product), the organisation (which must use it according to its instructions, monitor it and train its teams) and the professional (who remains responsible for their decision). “The AI said so” is never an acceptable argument.<span class="lvl-a"> The European Directive (EU) 2024/2853 on defective products, to be transposed by the end of 2026, expressly classes software, AI included, among the products for whose damage the manufacturer is liable.</span>
+    </div>
+
+    <h2>3. Buying an AI solution: what to look for in the contract</h2>
+    <p>Most of an organisation's AI tools will be bought, often as an online service. Beyond price and features, a few points make the difference:</p>
+    <table class="recap">
+      <thead><tr><th>Topic</th><th>The question to ask</th></tr></thead>
+      <tbody>
+        <tr><td>Reuse of data</td><td>Can the provider use our data (documents, conversations, recordings) to train or improve its models? The expected answer is no, written into the contract.</td></tr>
+        <tr><td>Hosting</td><td>Where is the data, with whom, with what certification (health data hosting certification for health data)? Is the provider subject to foreign law that could force it to hand the data over?</td></tr>
+        <tr><td>Subcontractors</td><td>Which subcontractors are involved (including the provider of the model itself) and are we notified of any change?</td></tr>
+        <tr><td>Compliance</td><td>What is its AI Act risk category? Does it fall under sector-specific regulation (a CE-marked medical device, for example)? Are the instructions for use and the documentation provided?</td></tr>
+        <tr><td>Performance</td><td>On what data was it measured? Can we check it on our own cases before rolling it out?</td></tr>
+        <tr><td>Model changes</td><td>Can the provider change the model without notice? A version change can alter the tool's behaviour overnight.</td></tr>
+        <tr><td>Security and incidents</td><td>What security measures, what notification deadlines in the event of an incident or a leak?</td></tr>
+        <tr><td>Reversibility</td><td>Can we get our data back and change provider? Is the data deleted at the end of the contract?</td></tr>
+        <tr><td>Liability</td><td>What does the contract provide if the tool causes harm? Clauses that exclude all liability on the provider's side should raise a red flag.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>4. Cybersecurity: AI changes attacks too</h2>
+    <p>AI creates new risks in both directions:</p>
+    <ul>
+      <li><b>More convincing attacks.</b> Phishing emails are now free of mistakes and personalised. A director's voice can be imitated from a few seconds of recording, which breathes new life into <b>CEO fraud</b> (an “urgent” call asking for a transfer or access). Credible fake videos can be made in a few minutes.</li>
+      <li class="lvl-e"><b>Attacks against AI tools.</b> Slipping hidden instructions into a document (seen in module 07), or false information into the documents the tool consults, to deceive it; trying to make it reveal confidential information.</li>
+      <li class="lvl-a"><b>Attacks against AI tools.</b> Injecting hidden instructions into a document (seen in module 07), <b>poisoning</b> training data or the document bases of a RAG system, attempting to extract confidential data from a model.</li>
+      <li><b>Leaks through usage.</b> The number one risk is still copying and pasting sensitive data into an uncontrolled service.</li>
+    </ul>
+    <div class="callout warm">
+      <strong>The most effective defence is a procedure, not a tool</strong>
+      Any unusual and urgent request (a transfer, a change of bank details, access to a system, sending data) is checked through <b>another channel</b>: call the person back on a known number, never the one given in the message. A familiar voice or a video no longer proves anything.
+    </div>
+
+    <h2>5. The human dimension</h2>
+    <ul>
+      <li class="lvl-e"><b>Social dialogue.</b> A technology that changes working conditions is discussed with staff representatives, generally before it goes live. Human resources and legal advisers specify, project by project, what is mandatory.</li>
+      <li class="lvl-a"><b>Social dialogue.</b> Introducing a technology that changes working conditions generally requires consulting staff representative bodies, depending on the organisation's status (private sector or civil service). The AI Act also requires employers to inform staff representatives and the employees concerned before putting a high-risk system into service in the workplace. The exact arrangements need checking with your lawyers and human resources, project by project.</li>
+      <li><b>Jobs.</b> AI shifts tasks more than it eliminates jobs: less data entry and searching, more checking, relationships and decisions. This shift must be anticipated and supported, not discovered after the fact.</li>
+      <li><b>The real time saved.</b> A tool that quickly produces a text that then takes a long time to review does not save time. Measure the net gain, with the teams.</li>
+      <li><b>Skills.</b> By delegating too much, people can lose know-how (writing, interpreting, reasoning without the tool). Plan to keep these skills alive, especially among professionals in training.</li>
+      <li><b>Fairness between staff.</b> Train everyone, not just those most comfortable with digital tools, and do not turn AI into a tool for monitoring individuals.</li>
+    </ul>
+
+    <h2>6. Intellectual property</h2>
+    <ul>
+      <li>Under French law, copyright protects an original <b>human</b> creation. Content produced entirely by an AI is therefore in principle not protected by copyright; content you have genuinely reworked can be.</li>
+      <li>A model can reproduce passages from protected works, licensed code, or images close to existing works: before any external publication, check and cite your sources.</li>
+      <li>Do not hand an external service documents you do not own the rights to or that are confidential (contracts, working documents, unpublished research data).</li>
+      <li>State when a published document was produced with the help of AI, according to your organisation's rules. For some content (texts published to inform the public on matters of public interest, unless reviewed by a human under editorial responsibility; manipulated images or videos), the AI Act requires this transparency.</li>
+    </ul>
+
+    <h2>7. The life of an AI tool, after deployment</h2>
+    <p>An AI tool is not software you install and forget. Its performance can degrade when reality changes: new customers, new products, new fraud methods, a new patient population, a new imaging device. This is called <b>drift</b>.</p>
+    <ul>
+      <li><b>Before</b>: evaluation on our own cases, a pilot limited in time and scope, success criteria defined in advance, measured on what matters to the people concerned and the teams, not just on the tool's accuracy (module 08).</li>
+      <li class="lvl-e"><b>During</b>: tracking a few simple indicators (are the tool's suggestions accepted? what errors are found? does it work equally well for everyone?) and keeping the usage history.</li>
+      <li class="lvl-e"><b>In the event of an incident</b>: a reporting channel known to everyone. For a high-risk system, the provider must be notified; for a medical device, it goes through <b>medical device vigilance</b>, as for any faulty medical equipment.</li>
+      <li class="lvl-a"><b>During</b>: tracking simple indicators (acceptance rate of suggestions, errors found, performance by group), keeping usage logs (at least six months for a high-risk system under the AI Act).</li>
+      <li class="lvl-a"><b>In the event of an incident</b>: a reporting channel known to everyone. For a medical device, it goes through <b>medical device vigilance</b> (reporting to the national regulator, the ANSM in France); the AI Act adds an obligation to inform the provider and the authorities of any serious incident with a high-risk system.</li>
+      <li><b>Regularly</b>: a review of the tool (still useful? still performing? still compliant?) and, if needed, an <b>exit plan</b>.</li>
+    </ul>
+  </div>
+
+  <section class="demo" id="comite-demo">
+    <div class="demo-head">
+      <h3>Exercise: you sit on the AI committee</h3>
+      <span class="tag interactive">Interactive</span>
+    </div>
+    <p class="hint" style="min-height:0;margin-top:-.4rem">Three fictitious projects are put to the committee. Read each case and decide: accept, accept with conditions (adjust), or refuse.</p>
+    <div id="comitelist"></div>
+    <p class="quiz-result" id="comitescore" aria-live="polite"></p>
+  </section>
+
+  <div class="prose">
+    <h2>8. Before launching an AI project: the checklist</h2>
+    <p>For a project (buying a solution, an experiment, a tool developed in-house), here are the questions to ask before deployment. Tick the ones your project can answer.</p>
+  </div>
+
+  <section class="demo" id="grid-demo">
+    <div class="demo-head">
+      <h3>AI project assessment checklist</h3>
+      <span class="tag interactive">Interactive</span>
+    </div>
+    <div id="gridlist" class="checklist"></div>
+    <div class="stats" style="grid-template-columns:1fr 2fr;margin-top:1rem">
+      <div class="stat"><b id="gridscore">0 / 12</b><span>questions covered</span></div>
+      <div class="stat"><span id="gridverdict" style="font-size:.95rem;color:var(--ink)"></span></div>
+    </div>
+  </section>
+
+  <div class="prose">
+    <h2>In short: ten good practices for the organisation</h2>
+    <ol>
+      <li><b>Start from real usage</b>, including usage that is not declared.</li>
+      <li><b>Offer an approved solution</b> for everyday uses, rather than banning without an alternative.</li>
+      <li><b>Write a policy</b> that is short, known to everyone, and kept alive.</li>
+      <li><b>Set up a committee</b> that is multidisciplinary, includes business users, decides and takes ownership.</li>
+      <li><b>Keep the inventory</b> of tools and uses, with their level of risk.</li>
+      <li><b>Negotiate contracts</b>: no reuse of data, compliant hosting, reversibility.</li>
+      <li><b>Check through another channel</b> any urgent and unusual request.</li>
+      <li><b>Involve the teams</b> and their representatives from the start, and measure the real gain.</li>
+      <li><b>Train</b> everyone, on uses as well as limits.</li>
+      <li><b>Monitor over time</b>: indicators, incident reporting, periodic review, exit plan.</li>
+    </ol>
+
+    <details class="deeper">
+      <summary>Going further: texts and resources</summary>
+      <ul>
+        <li>Regulation (EU) 2024/1689 (AI Act): Article 4 on AI literacy, Article 26 on the obligations of deployers of high-risk systems (use in line with the instructions, human oversight, monitoring, logs, informing workers), Article 50 on transparency, Annex III on high-risk areas (including employment and recruitment).</li>
+        <li>GDPR: Article 22 on solely automated decisions, Article 35 on impact assessments.</li>
+        <li>ANSSI (French national cybersecurity agency): security recommendations for a generative AI system (2024). OWASP: Top 10 for LLM applications.</li>
+        <li>Directive (EU) 2024/2853 on liability for defective products, which covers software.</li>
+        <li>CNIL (French data protection authority): recommendations on the development and deployment of AI systems.</li>
+        <li>ANSM (French medicines and medical devices agency): vigilance for medical devices, including software.</li>
+      </ul>
+      <p>These benchmarks are for learning purposes and do not replace the advice of your lawyers, your data protection officer or your CISO.</p>
+    </details>
+  </div>
+
+  <section class="quiz prose" data-module="m10">
+    <h2>Final quiz</h2>
+
+    <div class="q" data-answer="2">
+      <p>1. Staff are using a consumer chatbot for their letters. What is the most effective response?</p>
+      <div class="opts">
+        <button class="opt" type="button">Ban it with an internal memo, with no other measure</button>
+        <button class="opt" type="button">Let it happen, since it saves time</button>
+        <button class="opt" type="button">Offer an approved tool, set clear rules and provide training</button>
+      </div>
+      <div class="explain">Without an alternative, a ban pushes usage out of sight. An approved tool, a policy and training bring it back within a controlled framework.</div>
+    </div>
+
+    <div class="q" data-answer="0">
+      <p>2. In the contract for an AI tool, which clause should raise the first red flag?</p>
+      <div class="opts">
+        <button class="opt" type="button">The provider may use our documents to improve its models</button>
+        <button class="opt" type="button">The provider offers user training</button>
+        <button class="opt" type="button">The data is returned at the end of the contract</button>
+      </div>
+      <div class="explain">Reusing data to train the provider's models takes our information out of our control. It must be excluded in writing.</div>
+    </div>
+
+    <div class="q" data-answer="1">
+      <p>3. You get a call in your director's voice, asking for an urgent transfer. What do you do?</p>
+      <div class="opts">
+        <button class="opt" type="button">Go ahead: you recognised their voice</button>
+        <button class="opt" type="button">Call the director back on a known number, through another channel, before doing anything</button>
+        <button class="opt" type="button">Ask for confirmation by replying to the same sender's email</button>
+      </div>
+      <div class="explain">A voice can be imitated from a few seconds of recording. Only a check through an independent channel is reliable.</div>
+    </div>
+
+    <div class="q" data-answer="2">
+      <p>4. An AI tool approved a year ago seems to perform less well. What is the most likely explanation?</p>
+      <div class="opts">
+        <button class="opt" type="button">The model wears out over time, like a mechanical part</button>
+        <button class="opt" type="button">The users were wrong to approve it</button>
+        <button class="opt" type="button">Drift: the real-world data (customers, patients, devices, practices) or the provider's model has changed</button>
+      </div>
+      <div class="explain">A model does not wear out, but the world around it changes, and the provider may change versions. Hence tracking indicators and periodic review.</div>
+    </div>
+
+    <div class="q" data-answer="0">
+      <p>5. A tool automatically sorts job applications and rejects the lowest scored. What does the European framework say?</p>
+      <div class="opts">
+        <button class="opt" type="button">Recruitment is a high-risk area, and a decision must not be taken entirely by a machine</button>
+        <button class="opt" type="button">Nothing in particular: it is an administrative use</button>
+        <button class="opt" type="button">It is allowed as long as the tool is free</button>
+      </div>
+      <div class="explain"><span class="lvl-e">The European AI Act classes employment among the high-risk areas, and the GDPR protects people against decisions taken solely by a machine. A human must review the applications.</span><span class="lvl-a">Employment is one of the high-risk areas in Annex III of the AI Act, and Article 22 of the GDPR protects against decisions based solely on automated processing.</span></div>
+    </div>
+
+    <p class="quiz-result" aria-live="polite"></p>
+  </section>
+
+  <section class="prose" id="bilan">
+    <h2>Your progress</h2>
+    <p>You have reached the end of the course. Here is your progress, saved only on this device.</p>
+    <div id="bilanlist" class="checklist"></div>
+    <p id="bilanmsg" style="font-weight:600;margin-top:1rem"></p>
+  </section>
+
+  <nav class="pager prose">
+    <a href="09-cloud-edge.html">◀ 09-cloud-edge<small>Cloud, local, edge: the right size</small></a>
+    <a href="../">course complete ▶<small>Back to home</small></a>
+  </nav>
+</main>
+
+<footer class="site"><div class="wrap">homelci/understanding-ai<br>Guidance for learning purposes: does not replace the advice of your legal advisers, data protection officer and CISO.<br>designed and hosted by <a href="https://cv.homelci.fr" target="_blank" rel="noopener" title="Olivier Leuci: CV (opens in a new tab)">olivier.leuci</a></div></footer>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/assistant.js"></script>
+<script src="../../assets/js/organisation.js"></script>
+</body>
+</html>
